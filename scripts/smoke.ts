@@ -1,9 +1,9 @@
 // Qualify each supported runner/environment/isolation combination before the long benchmark.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { parseTestCounts } from "./protocol.ts";
+import { parseTestCounts, runEnvironment } from "./protocol.ts";
 import { summarizeProfileDir } from "./profile.ts";
 import { ENVS, invocation, RUNNERS, SUPPORT, supports, type Invocation } from "./runners.ts";
 
@@ -22,9 +22,15 @@ function run(
   expectedCount = expected,
 ) {
   const { argv, env } = invocation(inv);
+  const requested: Record<string, string> = {
+    ...env,
+    ...variables,
+    FORCE_COLOR: "0",
+    NO_COLOR: "1",
+  };
   const result = spawnSync(argv[0], argv.slice(1), {
     cwd: ROOT,
-    env: { ...process.env, ...env, ...variables, FORCE_COLOR: "0", NO_COLOR: "1" },
+    env: runEnvironment(requested),
     encoding: "utf8",
     maxBuffer: 32 * 1024 * 1024,
     timeout: 180_000,
@@ -36,6 +42,7 @@ function run(
     label,
     argv,
     variables: { ...env, ...variables },
+    unsetVariables: requested.NODE_COMPILE_CACHE ? ["NODE_DISABLE_COMPILE_CACHE"] : [],
     exitCode: result.status,
     ...counts,
     expected: expectedCount,
@@ -120,7 +127,13 @@ for (const runner of ["vitest", "vp"] as const) {
   run(
     { runner, env: "happy-dom", isolate: true, suite: "mock", workers: 3, subset: "feature-00/" },
     `${runner}-compile-cache`,
-    { NODE_COMPILE_CACHE: join(OUT, "compile-cache", runner), NODE_DISABLE_COMPILE_CACHE: "" },
+    { NODE_COMPILE_CACHE: join(OUT, "compile-cache", runner) },
+  );
+  assert.ok(
+    readdirSync(join(OUT, "compile-cache", runner), { recursive: true, withFileTypes: true }).some(
+      (entry) => entry.isFile(),
+    ),
+    `${runner}: native compile cache wrote no files`,
   );
 }
 const experiments: Record<string, string>[] = [

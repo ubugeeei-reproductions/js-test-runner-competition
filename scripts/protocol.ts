@@ -7,6 +7,17 @@ export interface OrderedCase {
   experiment?: string;
 }
 
+/** Explicit cache experiments take precedence over an inherited disable variable. */
+export function runEnvironment(
+  variables: Record<string, string>,
+  inherited: NodeJS.ProcessEnv = process.env,
+): NodeJS.ProcessEnv {
+  const env = { ...inherited, ...variables };
+  // Node checks presence: even NODE_DISABLE_COMPILE_CACHE="" disables the compile cache.
+  if (variables.NODE_COMPILE_CACHE) delete env.NODE_DISABLE_COMPILE_CACHE;
+  return env;
+}
+
 /** Reporter summaries count assertions, except Deno's BDD summary, which also counts suites. */
 export function parseTestCounts(text: string, runner: string): { passed?: number; failed: number } {
   const output = text.replace(/\x1b\[[0-9;]*m/g, "");

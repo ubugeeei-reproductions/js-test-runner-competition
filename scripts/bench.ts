@@ -41,7 +41,7 @@ import {
   type Suite,
 } from "./runners.ts";
 import { UF_VERSION } from "./uf.ts";
-import { parseTestCounts, roundOrder } from "./protocol.ts";
+import { parseTestCounts, roundOrder, runEnvironment } from "./protocol.ts";
 
 const cpus = os.availableParallelism();
 const { values: args } = parseArgs({
@@ -88,6 +88,7 @@ interface Run {
   expectedTests?: number;
   command?: string[];
   variables?: Record<string, string>;
+  unsetVariables?: string[];
   passed?: number;
   failed?: number;
   /** Failed tests that got the real app context although it was mocked ("Guest", not "Test User"). */
@@ -192,7 +193,6 @@ if (args.experiments) {
           id: caseId(c),
           vars: {
             NODE_COMPILE_CACHE: join(OUT, "compile-cache", experiment, runner),
-            NODE_DISABLE_COMPILE_CACHE: "",
           },
         });
       }
@@ -399,7 +399,8 @@ function runOnce(
   const { argv, env: vars } = resolveCommand(c, extra.nodeOptions ?? "");
   if (c.experiment === "compile-cache-cold")
     rmSync(vars.NODE_COMPILE_CACHE, { recursive: true, force: true });
-  const env = { ...process.env, ...vars, ...extra.vars };
+  const requested: Record<string, string> = { ...vars, ...extra.vars };
+  const env = runEnvironment(requested);
   const start = performance.now();
   const child = spawn(TIME, ["-p", ...argv], {
     cwd: ROOT,
@@ -454,6 +455,7 @@ function runOnce(
           : environment.fixture.testCasesPerSuite,
         command: argv,
         variables: { ...vars, ...extra.vars },
+        unsetVariables: requested.NODE_COMPILE_CACHE ? ["NODE_DISABLE_COMPILE_CACHE"] : [],
         ...parseTestCounts(output, c.runner),
         cpuSec: { total: +total.toFixed(1), browser: +Math.min(browser, total).toFixed(1) },
         mockMisses: countMockMisses(output),
@@ -535,9 +537,9 @@ async function main(): Promise<void> {
   const warmups = new Map(cases.map((c) => [`${c.env}/${c.runner}`, c]));
   for (const [key, c] of warmups) {
     const isolate = SUPPORT[c.runner].isolate[0];
-    const suites = (["nomock", "mock", "mixed"] as const).filter((suite) =>
-      supports(c.runner, c.env, suite, isolate),
-    );
+    const suites = [
+      ...new Set(cases.filter((x) => x.runner === c.runner && x.env === c.env).map((x) => x.suite)),
+    ];
     const plan: Suite[] =
       c.env === "browser" ? [suites.includes("mock") ? "mock" : "nomock"] : suites;
     for (const suite of plan) {
@@ -554,6 +556,10 @@ async function main(): Promise<void> {
       const log = join(OUT, "logs", `${key.replace("/", "_")}-${suite}-warmup.log`);
       const r = await runOnce(warm, 0, log);
       warmupRuns.push(r);
+      writeFileSync(
+        join(OUT, "warmups.json"),
+        JSON.stringify({ environment, runs: warmupRuns }, null, 1) + "\n",
+      );
       if (!ok(r)) throw new Error(`Warm-up failed: ${log}`);
       console.log(`${r.wallSec}s (exit ${r.exitCode})`);
     }
@@ -564,8 +570,13 @@ async function main(): Promise<void> {
     const log = join(OUT, "logs", `${c.id.replace(/[/:=+]/g, "_")}-warmup.log`);
     const r = await runOnce(c, 0, log);
     warmupRuns.push(r);
+    writeFileSync(
+      join(OUT, "warmups.json"),
+      JSON.stringify({ environment, runs: warmupRuns }, null, 1) + "\n",
+    );
     if (!ok(r)) throw new Error(`Compile-cache warm-up failed: ${log}`);
     if (
+      !existsSync(c.vars.NODE_COMPILE_CACHE) ||
       !readdirSync(c.vars.NODE_COMPILE_CACHE, { recursive: true, withFileTypes: true }).some(
         (entry) => entry.isFile(),
       )

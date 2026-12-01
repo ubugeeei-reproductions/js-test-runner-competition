@@ -1,10 +1,47 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { parseTestCounts, roundOrder, type OrderedCase } from "./protocol.ts";
+import { parseTestCounts, roundOrder, runEnvironment, type OrderedCase } from "./protocol.ts";
+
+test("explicit compile-cache runs write native bytecode even when the parent disables caching", () => {
+  const dir = mkdtempSync(join(os.tmpdir(), "runner-cache-"));
+  try {
+    writeFileSync(join(dir, "dependency.mjs"), "export default 42;\n");
+    writeFileSync(
+      join(dir, "probe.mjs"),
+      'import value from "./dependency.mjs"; import { getCompileCacheDir } from "node:module"; console.log(JSON.stringify({ value, cache: getCompileCacheDir(), disabled: Object.hasOwn(process.env, "NODE_DISABLE_COMPILE_CACHE") }));\n',
+    );
+    for (const disabled of ["", "1"]) {
+      const cache = join(dir, disabled === "" ? "empty-disable" : "one-disable");
+      const result = JSON.parse(
+        execFileSync(process.execPath, [join(dir, "probe.mjs")], {
+          encoding: "utf8",
+          env: runEnvironment(
+            { NODE_COMPILE_CACHE: cache },
+            { ...process.env, NODE_DISABLE_COMPILE_CACHE: disabled },
+          ),
+        }),
+      );
+      assert.equal(result.value, 42);
+      assert.equal(result.disabled, false);
+      assert.ok(result.cache);
+      assert.ok(
+        readdirSync(cache, { recursive: true, withFileTypes: true }).some((entry) =>
+          entry.isFile(),
+        ),
+      );
+    }
+    assert.equal(
+      runEnvironment({}, { NODE_DISABLE_COMPILE_CACHE: "1" }).NODE_DISABLE_COMPILE_CACHE,
+      "1",
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
 
 function reportingFixture() {
   const cases = ["vitest", "rstest"].flatMap((runner) =>
