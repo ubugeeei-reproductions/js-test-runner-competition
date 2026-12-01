@@ -11,11 +11,13 @@ import { tasks } from "./scripts/runners.ts";
 const browser = process.env.REPRO_ENV !== "happy-dom";
 
 export default defineConfig({
+  cacheDir: "node_modules/.cache/repro/vp/vite",
   run: { tasks: tasks() },
   // results/ is written by the benchmark, fixture/ by the generator
   fmt: { ignorePatterns: ["results/**", "fixture/**"] },
   plugins: [hostPlugin()],
   test: {
+    fsModuleCachePath: "node_modules/.cache/repro/vp/modules",
     include: ["fixture/tests/**/*.test.ts"],
     // REPRO_ISOLATE=false: browser mode runs the files of a worker in the same iframe,
     // happy-dom keeps one module graph per worker.

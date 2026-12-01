@@ -29,6 +29,8 @@ The npm dependencies, uf and Chromium stay pinned; Node, Bun and Deno use the ve
 
 ## Results
 
+![Whole-run wall times, with observed minimum–maximum across rounds](results/ci/comparison.svg)
+
 <!-- results:start -->
 
 Wall-clock time of the whole run, each runner with its default isolation.

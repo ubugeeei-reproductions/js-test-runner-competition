@@ -14,7 +14,7 @@ The older results remain dated historical observations; runtimes and dependencie
 
 The same generated 500-file frontend workload runs as `nomock`, `mock`, and `mixed` suites.
 The last assertion in a mocked file checks that the module really came from its factory.
-Times, failed assertions and mock misses are all recorded. The [methodology](fairness.md)
+Times, failed tests and mock misses are all recorded. The [methodology](fairness.md)
 describes paired rounds, cache warm-up, isolation differences, and the limits of this workload.
 
 The extra browser comparisons keep the same Vitest release and select:

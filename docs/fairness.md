@@ -34,6 +34,9 @@ runner can't do something, the table says so instead of guessing.
   5.1.1, while standalone Vitest uses 5.1.2. Each uses its matching provider.
 - **Warm caches.** Jest and Deno keep compiled files on disk, so every runner runs each suite once
   before measuring. An empty Node compile cache does not clear these transform caches.
+- **Independent cache directories.** Standalone Vitest and Vite+ use separate Vite optimizer
+  and filesystem-module cache paths. Their cache enablement stays at runner defaults; alternating
+  the two versions cannot replace each other's warmed optimizer metadata.
 - **Explicit Node compile-cache comparison.** Main tables use runner defaults and record the
   inherited `NODE_COMPILE_CACHE` / `NODE_DISABLE_COMPILE_CACHE` settings. The extra happy-dom
   table opts both Vitest and Vite+ into a compile cache. It measures both an empty directory
@@ -49,15 +52,15 @@ not establish a universal ranking for small suites, real application repositorie
 coverage, or other operating systems. Three rounds provide a useful check on variation; small
 percentage differences need more evidence before attributing them to a change.
 
-Every sample, its range, passing-round count, failed assertions and mock misses are shown.
-Completed runs with failing assertions keep their measured time and a warning; they are
+Every sample, its range, passing-round count, failed tests and mock misses are shown.
+Completed runs with failing tests keep their measured time and a warning; they are
 excluded from the fastest highlighting. Incomplete or timed-out runs are excluded from timing
 medians. A timeout kills the whole process group to keep its workers out of later measurements.
 
 `runs.json` retains commands, benchmark variables, warm-ups, the source commit, fixture SHA-256,
 schedule seed and the Actions link. CPU profiles are separate diagnostic runs; profiling changes
-timings, so their wall times are not mixed into the main table. Total CPU time combines GNU
-`time` and process-tree samples. The Chromium subset is sampled twice a second and can miss
+timings, so their wall times are not mixed into the main table. Total CPU time uses the larger of GNU
+`time` and the process-tree estimate. The Chromium subset is sampled twice a second and can miss
 short-lived processes; the wall-clock samples are the primary comparison.
 
 ## Where runners differ

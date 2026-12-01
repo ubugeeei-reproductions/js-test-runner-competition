@@ -90,7 +90,7 @@ fig.suptitle(f"JavaScript test runners · {expected:,} tests per suite", x=0.08,
              ha="left", fontsize=18, fontweight="bold")
 status = "" if result["complete"] else "PARTIAL RESULTS · "
 fig.text(0.08, 0.905, f"{status}Default isolation · {environment['workers']} workers · medians of {rounds} rounds\n"
-         "Error bars show the observed minimum–maximum, not a confidence interval.",
+         "Error bars show the observed minimum–maximum across rounds.",
          ha="left", va="top", fontsize=10, color="#555555", linespacing=1.5)
 legend = [Patch(facecolor=colors["nomock"], label="No module mocks"),
           Patch(facecolor=colors["mock"], label="Module mocks")]
@@ -99,7 +99,7 @@ if flagged:
 fig.legend(handles=legend, loc="lower left", bbox_to_anchor=(0.075, 0.055), ncol=len(legend), frameon=False)
 versions = environment["versions"]
 version_text = " · ".join(f"{labels[r]} {environment['node'] if r == 'node' else versions.get({'vp': 'vite-plus', 'rstest': '@rstest/core'}.get(r, r), '?')}" for r in runners)
-fig.text(0.08, 0.025, version_text, ha="left", fontsize=8, color="#666666")
+fig.text(0.08, 0.025, environment["date"][:10] + " · " + version_text, ha="left", fontsize=8, color="#666666")
 fig.subplots_adjust(left=0.08, right=0.97, top=0.765, bottom=0.20, wspace=0.14)
 output = Path(args.output)
 output.parent.mkdir(parents=True, exist_ok=True)
