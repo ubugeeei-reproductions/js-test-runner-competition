@@ -32,7 +32,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: bench-${{ github.ref }}
+  group: bench-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -80,7 +80,7 @@ jobs:
         run: nix develop --command vp run bench --repeat "${{ inputs.repeat || '3' }}" --experiments --out ci --readme results
 
       - name: Profile (browser mode, profiling patches + V8 CPU profile, one round)
-        if: always()
+        if: ${{ !cancelled() }}
         timeout-minutes: 60
         run: nix develop --command vp run bench --envs browser --isolate true --experiments --profile --cpu-prof --out ci-profile --readme profile --readme-file docs/vi-mock-in-browser-mode.md
 
