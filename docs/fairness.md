@@ -33,7 +33,7 @@ runner can't do something, the table says so instead of guessing.
   7.x releases, matching the peer ranges of its syntax plugins. Vite+ 1.8.0 bundles Vitest
   5.1.1, while standalone Vitest uses 5.1.2. Each uses its matching provider.
 - **Warm caches.** Jest and Deno keep compiled files on disk, so every runner runs each suite once
-  before measuring.
+  before measuring. An empty Node compile cache does not clear these transform caches.
 - **Explicit Node compile-cache comparison.** Main tables use runner defaults and record the
   inherited `NODE_COMPILE_CACHE` / `NODE_DISABLE_COMPILE_CACHE` settings. The extra happy-dom
   table opts both Vitest and Vite+ into a compile cache. It measures both an empty directory
@@ -63,18 +63,19 @@ timings, so their wall times are not mixed into the main table.
 Some differences are part of the runner, so they stay in.
 
 - **Vitest serves modules one by one.** Every isolated test file loads its few hundred modules
-  again from the dev server. Rstest serves one bundle per file. That's why Vitest is slower even
-  without mocks. The `isolate: false` rows take this out.
+  again from the dev server. Rstest serves a bundle per file. The `isolate: false` rows show
+  runs that can reuse their module graphs across files.
 - **Isolation differs.** Rstest opens a browser context per file; Vitest uses an iframe and uf
   loads a page per file. In happy-dom, Node uses processes, Bun uses workers, and Jest resets
   its module registry. Equal worker limits do not make these isolation mechanisms equivalent.
-- **The "mocks cost" column** compares each runner with itself, so it doesn't depend on any of this.
+- **The "mocks cost" column** holds the runner configuration fixed while changing the suite.
 
-## What some runners can't do
+## Supported cases and limitations
 
 - **`deno test`** now runs both suites: its `node:test` compatibility layer implements
   [`mock.module`](https://docs.deno.com/runtime/test/), and the adapter hoists calls before imports.
 - **`node --test`** needs process isolation for mocks: without it, a mock from one file stays
   registered for the next. Without isolation, only `nomock` runs.
-- **`uf test --browser`** can't mock modules, and only serves JavaScript with relative imports. It
-  runs a JavaScript copy of `nomock` (see [host.md](host.md#uf-in-the-browser)).
+- **`uf test --browser`** cannot mock modules in the pinned release. This benchmark uses a
+  JavaScript copy of `nomock` with imports resolved beforehand, so uf avoids the TypeScript
+  transform inside the timed browser run (see [host.md](host.md#uf-in-the-browser)).

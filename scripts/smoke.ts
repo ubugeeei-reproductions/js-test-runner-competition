@@ -54,7 +54,7 @@ const probeDir = join(ROOT, "fixture/tests/nomock/__runtime-probe__");
 mkdirSync(probeDir, { recursive: true });
 writeFileSync(
   join(probeDir, "runtime.test.ts"),
-  `import { expect, it } from "#host";\nit("uses the shared Node runtime", () => expect(process.version).toBe(${JSON.stringify(process.version)}));\n`,
+  `import { expect, host, it } from "#host";\nit("uses the shared Node runtime", () => expect(process.version).toBe(${JSON.stringify(process.version)}));\n`,
 );
 try {
   for (const runner of ["vitest", "vp", "rstest", "jest", "node", "uf"] as const) {
