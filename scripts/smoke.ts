@@ -1,0 +1,97 @@
+// Qualify each supported runner/environment/isolation combination before the long benchmark.
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { parseTestCounts } from "./protocol.ts";
+import { summarizeProfileDir } from "./profile.ts";
+import { ENVS, invocation, RUNNERS, SUPPORT, supports, type Invocation } from "./runners.ts";
+
+const ROOT = new URL("..", import.meta.url).pathname;
+const OUT = join(ROOT, "results/smoke");
+rmSync(OUT, { recursive: true, force: true });
+mkdirSync(OUT, { recursive: true });
+const fixture = JSON.parse(readFileSync(join(ROOT, "fixture/summary.json"), "utf8"));
+const expected = fixture.args.FILES_PER_FEATURE * fixture.args.TESTS_PER_FILE;
+const runs: object[] = [];
+
+function run(inv: Invocation, label: string, variables: Record<string, string> = {}) {
+  const { argv, env } = invocation(inv);
+  const result = spawnSync(argv[0], argv.slice(1), {
+    cwd: ROOT,
+    env: { ...process.env, ...env, ...variables, FORCE_COLOR: "0", NO_COLOR: "1" },
+    encoding: "utf8",
+    maxBuffer: 32 * 1024 * 1024,
+    timeout: 180_000,
+  });
+  const output = `${result.stdout ?? ""}${result.stderr ?? ""}`;
+  writeFileSync(join(OUT, `${label}.log`), output);
+  const counts = parseTestCounts(output, inv.runner);
+  runs.push({
+    label,
+    argv,
+    variables: { ...env, ...variables },
+    exitCode: result.status,
+    ...counts,
+    expected,
+  });
+  writeFileSync(join(OUT, "runs.json"), JSON.stringify(runs, null, 2) + "\n");
+  if (result.status !== 0 || counts.passed !== expected || counts.failed !== 0)
+    process.stderr.write(output);
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, label);
+  assert.deepEqual(counts, { passed: expected, failed: 0 }, label);
+  console.log(`${label}: ${counts.passed}/${expected} passed`);
+}
+
+for (const runner of RUNNERS)
+  for (const env of ENVS)
+    for (const isolate of SUPPORT[runner].isolate) {
+      for (const suite of ["nomock", "mock"] as const) {
+        if (supports(runner, env, suite, isolate))
+          run(
+            { runner, env, isolate, suite, workers: 3, subset: "feature-00/" },
+            `${runner}-${env}-${suite}-${isolate}`,
+          );
+      }
+    }
+for (const runner of ["vitest", "vp"] as const) {
+  const dir = join(OUT, `profile-${runner}`);
+  run(
+    { runner, env: "browser", isolate: true, suite: "mock", workers: 3, subset: "feature-00/" },
+    `${runner}-profile`,
+    { REPRO_PROF_DIR: dir },
+  );
+  const profile = summarizeProfileDir(dir);
+  assert.ok(profile, `${runner}: profiling produced no summary`);
+  assert.equal(
+    profile.files,
+    fixture.args.FILES_PER_FEATURE,
+    `${runner}: browser import profiling`,
+  );
+  assert.ok(profile.routes.registers > 0, `${runner}: provider profiling`);
+  run(
+    { runner, env: "happy-dom", isolate: true, suite: "mock", workers: 3, subset: "feature-00/" },
+    `${runner}-compile-cache`,
+    { NODE_COMPILE_CACHE: join(OUT, "compile-cache", runner), NODE_DISABLE_COMPILE_CACHE: "" },
+  );
+}
+const experiments: Record<string, string>[] = [
+  { REPRO_EXP_PARALLEL_IMPORTS: "1" },
+  { REPRO_EXP_KEEP_CACHE: "1" },
+  { REPRO_EXP_PARALLEL_IMPORTS: "1", REPRO_EXP_KEEP_CACHE: "1" },
+];
+for (const variables of experiments) {
+  run(
+    {
+      runner: "vitest",
+      env: "browser",
+      isolate: true,
+      suite: "mock",
+      workers: 3,
+      subset: "feature-00/",
+    },
+    `vitest-${Object.keys(variables).join("+")}`,
+    variables,
+  );
+}

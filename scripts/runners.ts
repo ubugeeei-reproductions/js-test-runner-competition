@@ -46,8 +46,8 @@ export const SUPPORT: Record<Runner, Support> = {
     isolate: [true, false],
     noMocks: (isolate) => (isolate ? undefined : "mocks persist across files"),
   },
-  // `deno test` has no module mocking, and runs every test file in a worker of its own.
-  deno: { envs: ["happy-dom"], isolate: [true], noMocks: () => "no module mocking" },
+  // Every test file runs in a worker of its own. Deno supports node:test's module mocks.
+  deno: { envs: ["happy-dom"], isolate: [true] },
   // uf resets the module registry between files. `uf test --browser` cannot mock modules, and it
   // serves only JavaScript with relative imports, so it runs the JavaScript copy of the suite
   // (fixture/js/, types stripped; see scripts/generate.ts).

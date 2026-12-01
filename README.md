@@ -1,6 +1,6 @@
 # js-test-runner-competition
 
-Eight JavaScript test runners, one big frontend test suite.
+Eight JavaScript test runners, one generated frontend test suite.
 
 - **The same 5,000 tests** for every runner (500 files, about 960 modules)
 - **In a real browser** (Chromium) and **in happy-dom**
@@ -167,7 +167,7 @@ And the benchmark takes a few options:
 ```sh
 vp run bench --repeat 3
 vp run bench --runners vitest,rstest --envs browser
-vp run bench --experiments          # browser patches / mixed suite, plus warm Node compile caches
+vp run bench --experiments          # browser patches / mixed suite, plus empty and warm Node compile caches
 vp run bench --profile --cpu-prof
 vp run generate --features 20       # a smaller fixture
 ```

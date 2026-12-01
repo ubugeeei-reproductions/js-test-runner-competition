@@ -35,7 +35,7 @@ Jest has no `{ spy: true }`. It gets the `jest.requireActual` version a Jest use
 
 - **Bun** doesn't move mocks up, but `mock.module()` also replaces modules that were already
   imported. A plain object is enough.
-- **Node and uf** don't move mocks up either, and their mocks only affect later imports. A small
+- **Node, Deno and uf** don't move mocks up either, and their mocks only affect later imports. A small
   loader hook does what Vitest does: run the mocks first, then the imports, one by one
   (`host/hoisting-hook.ts`).
 

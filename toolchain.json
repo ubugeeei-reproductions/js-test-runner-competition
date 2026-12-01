@@ -1,0 +1,45 @@
+{
+  "checkedAt": "2026-12-01",
+  "node": {
+    "version": "26.14.0",
+    "platforms": {
+      "aarch64-darwin": {
+        "url": "https://nodejs.org/dist/v26.14.0/node-v26.14.0-darwin-arm64.tar.xz",
+        "hash": "sha256-V7aBUORpFUtVCzx8w3MRxT2u64UXZB1gHkDFPkyM4mo="
+      },
+      "x86_64-darwin": {
+        "url": "https://nodejs.org/dist/v26.14.0/node-v26.14.0-darwin-x64.tar.xz",
+        "hash": "sha256-Aar2DZw7HDH0VXdaqdVBJQWx3mKY5Qzh1dmts/IHaxo="
+      },
+      "aarch64-linux": {
+        "url": "https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-arm64.tar.xz",
+        "hash": "sha256-mQZBYttXXmpM93psNOoni0HVNYCAeHZuxuvYM5Fehys="
+      },
+      "x86_64-linux": {
+        "url": "https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-x64.tar.xz",
+        "hash": "sha256-nXHcF44V61kkfnrPyGOxrVAdDI/v++yB/3ddQ8+w6PE="
+      }
+    }
+  },
+  "bun": {
+    "version": "1.4.5",
+    "platforms": {
+      "aarch64-darwin": {
+        "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-aarch64.zip",
+        "hash": "sha256-tda8LhPK8U5XyJZh6J79Bz/xYWW0G/5DiCYWQQYJzRA="
+      },
+      "x86_64-darwin": {
+        "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-x64.zip",
+        "hash": "sha256-pJcud4zOS2oZTX0onzJqphV21x2At6U+naLzc5Vm5f0="
+      },
+      "aarch64-linux": {
+        "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-aarch64.zip",
+        "hash": "sha256-GGVqO/DqVkH1eWrkITt1JVV5pwoP3tLzN5M3hVaM34Q="
+      },
+      "x86_64-linux": {
+        "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64.zip",
+        "hash": "sha256-lFWbO1KJlaSUUvnyQEzsdPLv19BuCgAKjNIUsCw2Zus="
+      }
+    }
+  }
+}

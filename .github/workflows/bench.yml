@@ -1,7 +1,7 @@
 name: bench
 
-# Everything runs inside `nix develop` (flake.nix + flake.lock pin Node, pnpm, Bun, Deno, uf and
-# Chromium; `vp` and the test runners come from pnpm-lock.yaml),
+# Everything runs inside `nix develop` (flake.nix + flake.lock + toolchain.json pin the runtimes;
+# pnpm-lock.yaml pins the runners, Playwright and its Chromium revision),
 # and every runner is measured in the same job, i.e. on the same freshly provisioned runner VM, in
 # interleaved rounds (the order rotates every round). The median is reported.
 on:
@@ -17,6 +17,7 @@ on:
       - ".github/workflows/bench.yml"
       - "flake.nix"
       - "flake.lock"
+      - "toolchain.json"
       - "host/**"
       - "patches/**"
       - "scripts/**"
@@ -26,7 +27,6 @@ on:
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
-      - ".pnpmfile.cjs"
 
 permissions:
   contents: write
@@ -39,28 +39,25 @@ jobs:
   check:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v31
       - run: nix develop --command vp install --frozen-lockfile
+      - run: nix develop --command playwright install --with-deps chromium-headless-shell
       - run: nix develop --command vp run typecheck
-      - name: Smoke test both Vitest versions and environments
-        run: |
-          nix develop --command bash -euc '
-            for runner in vitest vp; do
-              command=(node_modules/.bin/"$runner")
-              config=vitest.config.ts
-              if [ "$runner" = vp ]; then command+=(test); config=vite.config.ts; fi
-              for env in browser happy-dom; do
-                for isolate in true false; do
-                  REPRO_ENV="$env" REPRO_ISOLATE="$isolate" "${command[@]}" run --config "$config" --maxWorkers=3 fixture/tests/mock/feature-00/
-                done
-              done
-            done
-          '
+      - run: nix develop --command node --test scripts/protocol.test.ts
+      - name: Qualify every supported case and both profiling providers
+        run: nix develop --command node scripts/smoke.ts
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: smoke
+          path: |
+            results/smoke/
+            !results/smoke/compile-cache/**
   bench:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
@@ -69,19 +66,21 @@ jobs:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v31
 
-      - name: Toolchain
-        run: nix develop --command bash -c 'vp --version; node --version; bun --version; deno --version; uf --version; ls "$PLAYWRIGHT_BROWSERS_PATH"'
       - run: nix develop --command vp install --frozen-lockfile
+      - run: nix develop --command playwright install --with-deps chromium-headless-shell
+      - name: Toolchain
+        run: nix develop --command bash -ec 'vp --version; node --version; bun --version; deno --version; uf --version; ls "$PLAYWRIGHT_BROWSERS_PATH"'
       - run: nix develop --command vp run typecheck
+      - run: nix develop --command node --test scripts/protocol.test.ts
 
       - name: Benchmark (every runner × browser / happy-dom × nomock / mock × isolate, + experiments)
         # A time limit of its own: if it is hit, the results so far are still committed below.
-        timeout-minutes: 270
+        timeout-minutes: 300
         run: nix develop --command vp run bench --repeat "${{ inputs.repeat || '3' }}" --experiments --out ci --readme results
 
       - name: Profile (browser mode, profiling patches + V8 CPU profile, one round)
         if: ${{ !cancelled() }}
-        timeout-minutes: 60
+        timeout-minutes: 45
         run: nix develop --command vp run bench --envs browser --isolate true --experiments --profile --cpu-prof --out ci-profile --readme profile --readme-file docs/vi-mock-in-browser-mode.md
 
       - name: Job summary

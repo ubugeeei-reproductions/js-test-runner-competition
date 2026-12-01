@@ -1,16 +1,16 @@
-diff --git a/dist/client/__vitest_browser__/tester-C2LTsndn.js b/dist/client/__vitest_browser__/tester-C2LTsndn.js
-index 54aeba9a4b8e65e95bbc2267427a91118eabc197..929ab365a9e0d333689987ecfa56b3ca82d88cbc 100644
---- a/dist/client/__vitest_browser__/tester-C2LTsndn.js
-+++ b/dist/client/__vitest_browser__/tester-C2LTsndn.js
-@@ -1000,13 +1000,18 @@ function createBrowserRunner(mocker, state, coverageModule) {
+diff --git a/dist/client/__vitest_browser__/tester-iacwziG_.js b/dist/client/__vitest_browser__/tester-iacwziG_.js
+--- a/dist/client/__vitest_browser__/tester-iacwziG_.js
++++ b/dist/client/__vitest_browser__/tester-iacwziG_.js
+@@ -1039,6 +1039,8 @@
  				const importpath = `${`/${/^\w:/.test(filepath) ? "@fs/" : ""}`}${filepath}?${`browserv=${hash}`}`.replace(/\/+/g, "/");
  				const trace = this.config.browser.trace;
  				if (mode === "collect" && trace !== "off") await this.commands.triggerCommand("__vitest_startTracing", []);
 +				const __reproT0 = performance.now();
 +				let __reproErr;
+ 				await mocker.prepare();
  				try {
  					await __vitePreload(() => import(
- 						/* @vite-ignore */
+@@ -1046,7 +1048,10 @@
  						importpath
  ), []);
  				} catch (err) {
@@ -21,7 +21,7 @@ index 54aeba9a4b8e65e95bbc2267427a91118eabc197..929ab365a9e0d333689987ecfa56b3ca
  				}
  				if (mode === "collect" && !this.sourceMapPrefetches.has(filepath)) this.sourceMapPrefetches.set(filepath, rpc$2().getBrowserFileSourceMap(filepath).catch(() => void 0));
  			});
-@@ -2034,6 +2039,58 @@ channel.addEventListener("message", async (e) => {
+@@ -2110,6 +2115,58 @@
  		});
  	}
  });
@@ -81,10 +81,9 @@ index 54aeba9a4b8e65e95bbc2267427a91118eabc197..929ab365a9e0d333689987ecfa56b3ca
  var iframeId = url.searchParams.get("iframeId");
  var commands = new CommandsManager();
 diff --git a/dist/index.js b/dist/index.js
-index ffc5e093742eb0381a9e57bcce73da3bb91cf55a..17cfdd305235437ed0d5ac1df2c68a2a3b744cfd 100644
 --- a/dist/index.js
 +++ b/dist/index.js
-@@ -18,6 +18,57 @@ import { platform } from 'node:os';
+@@ -18,6 +18,57 @@
  import { PNG } from 'pngjs';
  import { diff } from '@blazediff/core';
  import { WebSocketServer } from 'ws';
@@ -142,7 +141,7 @@ index ffc5e093742eb0381a9e57bcce73da3bb91cf55a..17cfdd305235437ed0d5ac1df2c68a2a
  
  const _DRIVE_LETTER_START_RE = /^[A-Za-z]:\//;
  function normalizeWindowsPath(input = "") {
-@@ -821,7 +872,7 @@ async function resolveTester(globalServer, url, res, next) {
+@@ -822,7 +873,7 @@
  		const indexhtml = await browserProject.testerHtmlTransformed;
  		const html = replacer(indexhtml, {
  			__VITEST_FAVICON__: globalServer.faviconUrl,
@@ -151,7 +150,7 @@ index ffc5e093742eb0381a9e57bcce73da3bb91cf55a..17cfdd305235437ed0d5ac1df2c68a2a
  		});
  		return html;
  	} catch (err) {
-@@ -3331,6 +3382,7 @@ body {
+@@ -3496,6 +3547,7 @@
  		configureServer(server) {
  			const parentServer = contribution.parent;
  			parentServer.setServer(server);

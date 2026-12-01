@@ -2,16 +2,23 @@ allowBuilds:
   # Jest's dependencies; their prebuilt binaries come as optional dependencies.
   "@parcel/watcher": false
   unrs-resolver: false
-minimumReleaseAgeExclude:
-  - vite@8.3.4
-  - "@happy-dom/global-registrator@20.14.6"
-  - happy-dom@20.14.6
-  - "@happy-dom/jest-environment@20.14.6"
 patchedDependencies:
   "@vitest/browser-playwright@5.1.2": patches/@vitest__browser-playwright@5.1.2.patch
   "@vitest/browser@5.1.2": patches/@vitest__browser@5.1.2.patch
   "@vitest/mocker@5.1.2": patches/@vitest__mocker@5.1.2.patch
-  "@vitest/browser-playwright@5.0.3": patches/@vitest__browser-playwright@5.0.3.patch
-  "@vitest/browser@5.0.3": patches/@vitest__browser@5.0.3.patch
-  "@vitest/mocker@5.0.3": patches/@vitest__mocker@5.0.3.patch
-  playwright-core@1.63.0: patches/playwright-core@1.63.0.patch
+  "@vitest/browser-playwright@5.1.1": patches/@vitest__browser-playwright@5.1.1.patch
+  "@vitest/browser@5.1.1": patches/@vitest__browser@5.1.1.patch
+  "@vitest/mocker@5.1.1": patches/@vitest__mocker@5.1.1.patch
+  playwright-core@1.65.1: patches/playwright-core@1.65.1.patch
+overrides:
+  # Replace optional peers with private dependencies to keep each Vitest/provider pair aligned.
+  "vite-plus@1.8.0>@vitest/browser-playwright:peer": "-"
+  "vitest@5.1.1>@vitest/browser-playwright:peer": "-"
+  "@vitest/browser-playwright@5.1.1>vitest:peer": "-"
+packageExtensions:
+  vite-plus@1.8.0:
+    dependencies:
+      "@vitest/browser-playwright": 5.1.1
+  "@vitest/browser-playwright@5.1.1":
+    dependencies:
+      vitest: 5.1.1
