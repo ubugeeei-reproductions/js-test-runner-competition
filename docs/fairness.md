@@ -26,6 +26,11 @@ runner can't do something, the table says so instead of guessing.
 - **Same happy-dom** for every runner without a browser.
 - **Warm caches.** Jest and Deno keep compiled files on disk, so every runner runs each suite once
   before measuring.
+- **Explicit Node compile-cache comparison.** Main tables use runner defaults and record the
+  inherited `NODE_COMPILE_CACHE` / `NODE_DISABLE_COMPILE_CACHE` settings. The extra happy-dom
+  table opts both Vitest and Vite+ into a compile cache, warms each suite before measurement,
+  and keeps a separate cache directory per runner. This is a warm persistent cache, rather than
+  the temporary cache introduced by the unreleased [#12135](https://github.com/vitest-dev/vitest/pull/12135).
 
 ## Where runners differ
 

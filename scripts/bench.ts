@@ -14,7 +14,15 @@
 // Results go to results/<out>/ (runs.json, summary.md, logs/). `--readme <section>` also writes the
 // summary into README.md between the `<!-- <section>:start -->` / `<!-- <section>:end -->` markers (CI).
 import { execFileSync, spawn } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import os from "node:os";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
@@ -114,9 +122,8 @@ for (const env of list(args.envs) as Env[]) {
     }
   }
 }
-// Extra cases, Vitest in a real browser with `isolate: true`: the experimental patches (patches/),
-// and the mixed suite (every other file mocks), unpatched and with vitest-dev/vitest#11083, which
-// was merged after 5.0.3 and keeps request interception on once a browser context saw a mock.
+// Extra cases: browser patches and the mixed suite, plus a warm Node compile cache in happy-dom.
+// #11083 is included in Vitest 5.1.2, so it is part of the baseline now.
 const EXPERIMENTS: Record<string, { label: string; vars: Record<string, string> }> = {
   "parallel-imports": {
     label: "parallel hoisted imports",
@@ -127,20 +134,50 @@ const EXPERIMENTS: Record<string, { label: string; vars: Record<string, string> 
     label: "both",
     vars: { REPRO_EXP_PARALLEL_IMPORTS: "1", REPRO_EXP_KEEP_CACHE: "1" },
   },
-  pr11083: { label: "with #11083 (unreleased)", vars: { REPRO_EXP_PR11083: "1" } },
+  // Retained only for rendering historical results.
+  pr11083: { label: "with #11083 (backport to 5.0.3)", vars: { REPRO_EXP_PR11083: "1" } },
+  "compile-cache": { label: "warm Node compile cache", vars: {} },
 };
 if (args.experiments) {
   const extra: Array<[Suite, string | undefined]> = [
     ["mock", "parallel-imports"],
     ["mock", "keep-cache"],
     ["mock", "parallel-imports+keep-cache"],
-    ["mock", "pr11083"],
     ["mixed", undefined],
-    ["mixed", "pr11083"],
   ];
-  for (const [suite, experiment] of extra) {
-    const c = { runner: "vitest", env: "browser", suite, isolate: true, experiment } as const;
-    cases.push({ ...c, id: caseId(c), vars: experiment ? EXPERIMENTS[experiment].vars : {} });
+  if (
+    list(args.runners).includes("vitest") &&
+    list(args.envs).includes("browser") &&
+    list(args.isolate).includes("true")
+  ) {
+    for (const [suite, experiment] of extra) {
+      const c = { runner: "vitest", env: "browser", suite, isolate: true, experiment } as const;
+      cases.push({ ...c, id: caseId(c), vars: experiment ? EXPERIMENTS[experiment].vars : {} });
+    }
+  }
+  // #12135 is not in 5.1.2. Measure its supported opt-in, NODE_COMPILE_CACHE, separately from
+  // runner defaults. Give Vitest and Vite+ independent directories, warmed before any timing.
+  for (const runner of ["vitest", "vp"] as const) {
+    if (!list(args.runners).includes(runner) || !list(args.envs).includes("happy-dom")) continue;
+    if (!list(args.isolate).includes("true")) continue;
+    for (const suite of ["nomock", "mock"] as const) {
+      if (!list(args.suites).includes(suite)) continue;
+      const c = {
+        runner,
+        env: "happy-dom",
+        suite,
+        isolate: true,
+        experiment: "compile-cache",
+      } as const;
+      cases.push({
+        ...c,
+        id: caseId(c),
+        vars: {
+          NODE_COMPILE_CACHE: join(OUT, "compile-cache", runner),
+          NODE_DISABLE_COMPILE_CACHE: "",
+        },
+      });
+    }
   }
 }
 
@@ -228,11 +265,15 @@ const environment = {
   pinned: process.env.REPRO_ENVIRONMENT === "nix",
   node: process.version,
   workers: WORKERS,
+  nodeCompileCache: process.env.NODE_COMPILE_CACHE ?? null,
+  nodeDisableCompileCache: process.env.NODE_DISABLE_COMPILE_CACHE ?? null,
   versions: {
     vitest: pkgVersion("vitest"),
+    "@vitest/browser-playwright": pkgVersion("@vitest/browser-playwright"),
     vite: pkgVersion("vite"),
     "vite-plus": pkgVersion("vite-plus"),
     "vite-plus's vitest": pkgVersion("vitest", "vite-plus"),
+    "vite-plus's browser provider": pkgVersion("@vitest/browser-playwright", "vite-plus"),
     "vite-plus's core": vitePlusCore(),
     "@rstest/core": pkgVersion("@rstest/core"),
     jest: pkgVersion("jest"),
@@ -473,6 +514,21 @@ async function main(): Promise<void> {
     }
   }
 
+  for (const c of cases.filter((c) => c.experiment === "compile-cache")) {
+    process.stdout.write(`warm-up ${c.id} … `);
+    const log = join(OUT, "logs", `${c.id.replace(/[/:=+]/g, "_")}-warmup.log`);
+    const r = await runOnce(c, 0, log);
+    if (!ok(r)) throw new Error(`Compile-cache warm-up failed: ${log}`);
+    if (
+      !readdirSync(c.vars.NODE_COMPILE_CACHE, { recursive: true, withFileTypes: true }).some(
+        (entry) => entry.isFile(),
+      )
+    ) {
+      throw new Error(`Compile-cache warm-up wrote no cache files: ${log}`);
+    }
+    console.log(`${r.wallSec}s (exit ${r.exitCode})`);
+  }
+
   const runs: Run[] = [];
   const rounds = Number(args.repeat);
   for (let round = 1; round <= rounds; round++) {
@@ -681,7 +737,9 @@ function renderSummary(result: {
     lines.push("", "</details>");
   }
 
-  const extra = profileOnly ? [] : result.cases.filter((c) => c.experiment || c.suite === "mixed");
+  const extra = profileOnly
+    ? []
+    : result.cases.filter((c) => c.env === "browser" && (c.experiment || c.suite === "mixed"));
   if (extra.length) {
     const vitest = (suite: Suite, experiment?: string) =>
       caseId({ runner: "vitest", env: "browser", suite, isolate: true, experiment });
@@ -719,6 +777,29 @@ function renderSummary(result: {
   }
 
   if (extra.length) lines.push("", "</details>");
+
+  const cached = profileOnly ? [] : result.cases.filter((c) => c.experiment === "compile-cache");
+  if (cached.length) {
+    lines.push(
+      "",
+      "<details>",
+      "<summary>happy-dom: warm Node compile cache</summary>",
+      "",
+      "`NODE_COMPILE_CACHE` is warmed once per suite before measuring, in a separate directory per runner. Isolation is on. Baseline uses each runner's defaults.",
+      "Vitest 5.1.2 does not yet include the automatic Linux forks cache from [#12135](https://github.com/vitest-dev/vitest/pull/12135). This measures the explicit opt-in, not a backport of that PR.",
+      "",
+      "| Runner | Suite | Baseline | Warm compile cache | Change |",
+      "| --- | --- | ---: | ---: | ---: |",
+    );
+    for (const c of cached) {
+      const baseline = caseId({ ...c, experiment: undefined });
+      const delta = wall(c.id) / wall(baseline) - 1;
+      lines.push(
+        `| ${LABEL[c.runner]} | ${c.suite} | ${cell(baseline)} | ${cell(c.id)} | ${Number.isFinite(delta) ? `${delta > 0 ? "+" : ""}${(delta * 100).toFixed(1)}%` : "–"} |`,
+      );
+    }
+    lines.push("", "</details>");
+  }
 
   const profiled = result.runs.filter((r) => r.profile && r.round === 1);
   if (profiled.length) {
@@ -781,6 +862,7 @@ function renderSummary(result: {
     "",
     `- ${env.machine}, ${env.os}${env.pinned ? ", toolchain from flake.nix" : ""}, ${env.date.slice(0, 10)}`,
     ...(chromium ? [`- ${chromium}`] : []),
+    `- Baseline Node compile cache: NODE_COMPILE_CACHE=${env.nodeCompileCache ?? "unset"}, NODE_DISABLE_COMPILE_CACHE=${env.nodeDisableCompileCache ?? "unset"}`,
     `- Node ${env.node}, ${Object.entries(env.versions)
       .map(([k, v]) => `${k} ${v}`)
       .join(", ")}`,

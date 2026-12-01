@@ -167,7 +167,7 @@ And the benchmark takes a few options:
 ```sh
 vp run bench --repeat 3
 vp run bench --runners vitest,rstest --envs browser
-vp run bench --experiments          # Vitest: the mixed suite, and the patches
+vp run bench --experiments          # browser patches / mixed suite, plus warm Node compile caches
 vp run bench --profile --cpu-prof
 vp run generate --features 20       # a smaller fixture
 ```

@@ -1,0 +1,27 @@
+diff --git a/dist/chunk-hoistMocks.js b/dist/chunk-hoistMocks.js
+--- a/dist/chunk-hoistMocks.js
++++ b/dist/chunk-hoistMocks.js
+@@ -716,14 +716,21 @@
+ 		}
+ 	}
+ 	// hoist actual dynamic imports last so they are inserted after all hoisted mocks
+-	for (const { node: importNode, id: importId } of imports) {
++	// Start the fixture's hoisted imports together only for the explicit experiment.
++	// Keep upstream ordering for imports that also provide exported local bindings.
++	const __reproParallel = !!process.env.REPRO_EXP_PARALLEL_IMPORTS && imports.length > 1 && !imports.some(({ node }) => node.specifiers.some((spec) => exportedLocalNames.has(spec.local.name)));
++	const __reproLast = imports.length - 1;
++	for (const [__reproIndex, { node: importNode, id: importId }] of imports.entries()) {
+ 		const source = importNode.source.value;
+ 		const sourceString = JSON.stringify(source);
+-		let importLine = `const ${importId} = await `;
++		let importLine = __reproParallel ? `const ${importId}__p = ` : `const ${importId} = await `;
+ 		if (options.globalThisAccessor) {
+ 			importLine += `globalThis[${options.globalThisAccessor}].wrapDynamicImport(() => import(${sourceString}));\n`;
+ 		} else {
+ 			importLine += `import(${sourceString});\n`;
++		}
++		if (__reproParallel && __reproIndex === __reproLast) {
++			importLine += `const [${imports.map((i) => i.id).join(", ")}] = await Promise.all([${imports.map((i) => `${i.id}__p`).join(", ")}]);\n`;
+ 		}
+ 		const exportedBindings = importNode.specifiers.map((spec) => spec.local.name).filter((name) => exportedLocalNames.has(name)).map((name) => `${name} = ${idToImportMap.get(name)}`);
+ 		if (exportedBindings.length) {

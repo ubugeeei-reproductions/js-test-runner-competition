@@ -5,6 +5,7 @@ name: bench
 # and every runner is measured in the same job, i.e. on the same freshly provisioned runner VM, in
 # interleaved rounds (the order rotates every round). The median is reported.
 on:
+  pull_request:
   workflow_dispatch:
     inputs:
       repeat:
@@ -25,16 +26,43 @@ on:
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
+      - ".pnpmfile.cjs"
 
 permissions:
   contents: write
 
 concurrency:
-  group: bench
+  group: bench-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v31
+      - run: nix develop --command vp install --frozen-lockfile
+      - run: nix develop --command vp run typecheck
+      - name: Smoke test both Vitest versions and environments
+        run: |
+          nix develop --command bash -euc '
+            for runner in vitest vp; do
+              command=(node_modules/.bin/"$runner")
+              config=vitest.config.ts
+              if [ "$runner" = vp ]; then command+=(test); config=vite.config.ts; fi
+              for env in browser happy-dom; do
+                for isolate in true false; do
+                  REPRO_ENV="$env" REPRO_ISOLATE="$isolate" "${command[@]}" run --config "$config" --maxWorkers=3 fixture/tests/mock/feature-00/
+                done
+              done
+            done
+          '
   bench:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 355
     steps:
@@ -64,7 +92,9 @@ jobs:
         if: always()
         with:
           name: results
-          path: results/
+          path: |
+            results/
+            !results/**/compile-cache/**
           retention-days: 30
 
       - name: Commit results

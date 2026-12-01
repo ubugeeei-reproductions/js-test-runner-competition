@@ -8,6 +8,9 @@ minimumReleaseAgeExclude:
   - happy-dom@20.14.6
   - "@happy-dom/jest-environment@20.14.6"
 patchedDependencies:
+  "@vitest/browser-playwright@5.1.2": patches/@vitest__browser-playwright@5.1.2.patch
+  "@vitest/browser@5.1.2": patches/@vitest__browser@5.1.2.patch
+  "@vitest/mocker@5.1.2": patches/@vitest__mocker@5.1.2.patch
   "@vitest/browser-playwright@5.0.3": patches/@vitest__browser-playwright@5.0.3.patch
   "@vitest/browser@5.0.3": patches/@vitest__browser@5.0.3.patch
   "@vitest/mocker@5.0.3": patches/@vitest__mocker@5.0.3.patch
