@@ -49,6 +49,8 @@ jobs:
       - run: nix develop --command playwright install --with-deps chromium-headless-shell
       - run: nix develop --command vp run typecheck
       - run: nix develop --command node --test scripts/protocol.test.ts
+      - name: Render the recorded benchmark figure
+        run: nix develop --command python scripts/plot.py --output /tmp/comparison.svg
       - name: Qualify every supported case and both profiling providers
         run: nix develop --command node scripts/smoke.ts
       - uses: actions/upload-artifact@v7
@@ -75,7 +77,7 @@ jobs:
 
       - name: Benchmark (every runner × browser / happy-dom × nomock / mock × isolate, + experiments)
         id: benchmark
-        # A time limit of its own: if it is hit, the results so far are still committed below.
+        # A time limit of its own: partial results are retained in the artifact.
         timeout-minutes: 300
         run: nix develop --command vp run bench --repeat "${{ inputs.repeat || '3' }}" --experiments --out ci --readme results
 
@@ -88,6 +90,10 @@ jobs:
         if: always()
         run: cat results/ci/summary.md results/ci-profile/summary.md >> "$GITHUB_STEP_SUMMARY" || true
 
+      - name: Comparison figure
+        if: ${{ !cancelled() && (steps.benchmark.outcome == 'success' || steps.benchmark.outcome == 'failure') && hashFiles('results/ci/runs.json') != '' }}
+        run: nix develop --command python scripts/plot.py
+
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -98,11 +104,11 @@ jobs:
           retention-days: 30
 
       - name: Commit results
-        if: always() && github.ref == 'refs/heads/main'
+        if: success() && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md docs/vi-mock-in-browser-mode.md results/ci/summary.md results/ci/runs.json results/ci-profile/summary.md results/ci-profile/runs.json
+          git add README.md docs/vi-mock-in-browser-mode.md results/ci/summary.md results/ci/runs.json results/ci/comparison.svg results/ci-profile/summary.md results/ci-profile/runs.json
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "chore: update benchmark results from CI run ${{ github.run_id }}"
           git push

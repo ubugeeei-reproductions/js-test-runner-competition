@@ -104,6 +104,7 @@
               own.uf
               # `time -p`: total CPU time of a benchmark run, waited-for child processes included
               pkgs.time
+              (pkgs.python3.withPackages (p: [ p.matplotlib ]))
             ];
             # The lockfile pins Playwright and its exact Chromium revision. Its download is shared
             # by every runner, including uf, rather than using an older nixpkgs browser revision.

@@ -13,8 +13,9 @@ explains the new transport and links the older 5.0.3 measurements.
 ## Try it
 
 ```sh
-nix develop      # pinned toolchain; installs the dependencies the first time
-vp run bench     # runs everything and prints the tables below
+nix develop                       # pinned runtimes
+vp install --frozen-lockfile        # install the pinned runner versions
+vp run bench                       # run every supported case
 ```
 
 Or just one case:
@@ -24,7 +25,7 @@ vpr vitest:browser:mock
 ```
 
 No Nix? Install Node 24+, Bun, Deno and [Vite+](https://viteplus.dev), then run `vp install`.
-It works the same, but nothing is pinned.
+The npm dependencies, uf and Chromium stay pinned; Node, Bun and Deno use the versions on your PATH.
 
 ## Results
 

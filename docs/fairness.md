@@ -56,7 +56,9 @@ medians. A timeout kills the whole process group to keep its workers out of late
 
 `runs.json` retains commands, benchmark variables, warm-ups, the source commit, fixture SHA-256,
 schedule seed and the Actions link. CPU profiles are separate diagnostic runs; profiling changes
-timings, so their wall times are not mixed into the main table.
+timings, so their wall times are not mixed into the main table. Total CPU time combines GNU
+`time` and process-tree samples. The Chromium subset is sampled twice a second and can miss
+short-lived processes; the wall-clock samples are the primary comparison.
 
 ## Where runners differ
 
