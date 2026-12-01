@@ -13,7 +13,7 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
-export const UF_VERSION = "0.36.0";
+export const UF_VERSION = "0.51.1";
 
 const TARGETS: Record<string, string> = {
   "darwin-arm64": "aarch64-apple-darwin",

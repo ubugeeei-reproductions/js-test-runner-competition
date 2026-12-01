@@ -1,27 +1,27 @@
-diff --git a/dist/client/__vitest_browser__/tester-C2LTsndn.js b/dist/client/__vitest_browser__/tester-C2LTsndn.js
-index 54aeba9a4b8e65e95bbc2267427a91118eabc197..929ab365a9e0d333689987ecfa56b3ca82d88cbc 100644
---- a/dist/client/__vitest_browser__/tester-C2LTsndn.js
-+++ b/dist/client/__vitest_browser__/tester-C2LTsndn.js
-@@ -1000,13 +1000,18 @@ function createBrowserRunner(mocker, state, coverageModule) {
+diff --git a/dist/client/__vitest_browser__/tester-BWO3p9lp.js b/dist/client/__vitest_browser__/tester-BWO3p9lp.js
+--- a/dist/client/__vitest_browser__/tester-BWO3p9lp.js
++++ b/dist/client/__vitest_browser__/tester-BWO3p9lp.js
+@@ -1039,6 +1039,8 @@
  				const importpath = `${`/${/^\w:/.test(filepath) ? "@fs/" : ""}`}${filepath}?${`browserv=${hash}`}`.replace(/\/+/g, "/");
  				const trace = this.config.browser.trace;
  				if (mode === "collect" && trace !== "off") await this.commands.triggerCommand("__vitest_startTracing", []);
-+				const __reproT0 = performance.now();
++				const __reproT0 = window.__REPRO_PROF__ ? performance.now() : 0;
 +				let __reproErr;
+ 				await mocker.prepare();
  				try {
  					await __vitePreload(() => import(
- 						/* @vite-ignore */
+@@ -1046,7 +1048,10 @@
  						importpath
  ), []);
  				} catch (err) {
 +					__reproErr = err;
  					throw new Error(`Failed to import test file ${filepath}`, { cause: err });
 +				} finally {
-+					__reproReport(filepath, mode, __reproT0, performance.now(), __reproErr);
++					if (window.__REPRO_PROF__) __reproReport(filepath, mode, __reproT0, performance.now(), __reproErr);
  				}
  				if (mode === "collect" && !this.sourceMapPrefetches.has(filepath)) this.sourceMapPrefetches.set(filepath, rpc$2().getBrowserFileSourceMap(filepath).catch(() => void 0));
  			});
-@@ -2034,6 +2039,58 @@ channel.addEventListener("message", async (e) => {
+@@ -2141,6 +2146,58 @@
  		});
  	}
  });
@@ -81,10 +81,9 @@ index 54aeba9a4b8e65e95bbc2267427a91118eabc197..929ab365a9e0d333689987ecfa56b3ca
  var iframeId = url.searchParams.get("iframeId");
  var commands = new CommandsManager();
 diff --git a/dist/index.js b/dist/index.js
-index ffc5e093742eb0381a9e57bcce73da3bb91cf55a..17cfdd305235437ed0d5ac1df2c68a2a3b744cfd 100644
 --- a/dist/index.js
 +++ b/dist/index.js
-@@ -18,6 +18,57 @@ import { platform } from 'node:os';
+@@ -18,6 +18,58 @@
  import { PNG } from 'pngjs';
  import { diff } from '@blazediff/core';
  import { WebSocketServer } from 'ws';
@@ -97,6 +96,7 @@ index ffc5e093742eb0381a9e57bcce73da3bb91cf55a..17cfdd305235437ed0d5ac1df2c68a2a
 +// 2. Samples how busy the Node main thread is (event loop utilization + delay) once a second,
 +//    because Vite, the Vitest RPC and the Playwright client all share that one thread (node-<pid>.json).
 +let __reproProfStarted = false;
++const __reproMockTransports = { importMaps: 0, providerRoutes: 0, serverRegistry: 0 };
 +function __reproProfServer(server) {
 +	const dir = process.env.REPRO_PROF_DIR;
 +	mkdirSync(dir, { recursive: true });
@@ -136,13 +136,13 @@ index ffc5e093742eb0381a9e57bcce73da3bb91cf55a..17cfdd305235437ed0d5ac1df2c68a2a
 +	timer.unref();
 +	process.once("exit", () => {
 +		const busy = timeline.filter((t) => t.elu >= 0.9).length;
-+		writeFileSync(__reproJoin(dir, `node-${process.pid}.json`), JSON.stringify({ http, seconds: timeline.length, secondsAbove90PercentBusy: busy, meanElu: +(timeline.reduce((a, t) => a + t.elu, 0) / Math.max(1, timeline.length)).toFixed(3), timeline }));
++		writeFileSync(__reproJoin(dir, `node-${process.pid}.json`), JSON.stringify({ http, mocking: __reproMockTransports, seconds: timeline.length, secondsAbove90PercentBusy: busy, meanElu: +(timeline.reduce((a, t) => a + t.elu, 0) / Math.max(1, timeline.length)).toFixed(3), timeline }));
 +	});
 +}
  
  const _DRIVE_LETTER_START_RE = /^[A-Za-z]:\//;
  function normalizeWindowsPath(input = "") {
-@@ -821,7 +872,7 @@ async function resolveTester(globalServer, url, res, next) {
+@@ -822,7 +874,7 @@
  		const indexhtml = await browserProject.testerHtmlTransformed;
  		const html = replacer(indexhtml, {
  			__VITEST_FAVICON__: globalServer.faviconUrl,
@@ -151,7 +151,18 @@ index ffc5e093742eb0381a9e57bcce73da3bb91cf55a..17cfdd305235437ed0d5ac1df2c68a2a
  		});
  		return html;
  	} catch (err) {
-@@ -3331,6 +3382,7 @@ body {
+@@ -2829,6 +2881,10 @@
+ 		async registerMock(sessionId, module, { importer, testFile }) {
+ 			const option = project.config.browser.importMapMocks;
+ 			const state = project.browser.state;
++			if (process.env.REPRO_PROF_DIR) {
++				const transport = state.usesImportMaps(project.config) ? "importMaps" : mocker ? "providerRoutes" : "serverRegistry";
++				__reproMockTransports[transport]++;
++			}
+ 			if (option === true && state.lateImportMaps === false) {
+ 				throw new Error("\"browser.importMapMocks\" is enabled, but this browser does not accept an import map after a module has loaded. " + "Firefox needs the \"dom.multiple_import_maps.enabled\" preference.");
+ 			}
+@@ -3515,6 +3571,7 @@
  		configureServer(server) {
  			const parentServer = contribution.parent;
  			parentServer.setServer(server);

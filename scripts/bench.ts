@@ -14,7 +14,16 @@
 // Results go to results/<out>/ (runs.json, summary.md, logs/). `--readme <section>` also writes the
 // summary into README.md between the `<!-- <section>:start -->` / `<!-- <section>:end -->` markers (CI).
 import { execFileSync, spawn } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import os from "node:os";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
@@ -22,6 +31,7 @@ import { summarizeCpuProfile, type CpuProfileSummary } from "./cpuprofile.ts";
 import { summarizeProfileDir, type ProfileSummary } from "./profile.ts";
 import {
   defaultWorkers,
+  chromiumHeadlessShell,
   invocation,
   LABEL,
   SUPPORT,
@@ -31,6 +41,7 @@ import {
   type Suite,
 } from "./runners.ts";
 import { UF_VERSION } from "./uf.ts";
+import { parseTestCounts, roundOrder, runEnvironment } from "./protocol.ts";
 
 const cpus = os.availableParallelism();
 const { values: args } = parseArgs({
@@ -41,6 +52,7 @@ const { values: args } = parseArgs({
     isolate: { type: "string", default: "true,false" },
     workers: { type: "string", default: String(defaultWorkers()) },
     repeat: { type: "string", default: "1" },
+    seed: { type: "string", default: "42" },
     experiments: { type: "boolean", default: false },
     profile: { type: "boolean", default: false },
     "cpu-prof": { type: "boolean", default: false },
@@ -72,6 +84,11 @@ interface Run {
   round: number;
   wallSec: number;
   exitCode: number | null;
+  timedOut?: boolean;
+  expectedTests?: number;
+  command?: string[];
+  variables?: Record<string, string>;
+  unsetVariables?: string[];
   passed?: number;
   failed?: number;
   /** Failed tests that got the real app context although it was mocked ("Guest", not "Test User"). */
@@ -91,6 +108,7 @@ interface Run {
 const ROOT = new URL("..", import.meta.url).pathname;
 const BIN = join(ROOT, "node_modules/.bin");
 const OUT = join(ROOT, "results", args.out);
+const warmupRuns: Run[] = [];
 const list = (s: string) =>
   s
     .split(",")
@@ -114,33 +132,71 @@ for (const env of list(args.envs) as Env[]) {
     }
   }
 }
-// Extra cases, Vitest in a real browser with `isolate: true`: the experimental patches (patches/),
-// and the mixed suite (every other file mocks), unpatched and with vitest-dev/vitest#11083, which
-// was merged after 5.0.3 and keeps request interception on once a browser context saw a mock.
+// Extra cases: browser patches and the mixed suite, plus a warm Node compile cache in happy-dom.
+// #11083 is included in Vitest 5.1.2, so it is part of the baseline now.
 const EXPERIMENTS: Record<string, { label: string; vars: Record<string, string> }> = {
   "parallel-imports": {
     label: "parallel hoisted imports",
     vars: { REPRO_EXP_PARALLEL_IMPORTS: "1" },
   },
-  "keep-cache": { label: "HTTP cache kept while routed", vars: { REPRO_EXP_KEEP_CACHE: "1" } },
+  "keep-cache": {
+    label: "request interception, HTTP cache kept",
+    vars: { REPRO_IMPORT_MAP_MOCKS: "false", REPRO_EXP_KEEP_CACHE: "1" },
+  },
+  "route-mocks": {
+    label: "request interception (import maps disabled)",
+    vars: { REPRO_IMPORT_MAP_MOCKS: "false" },
+  },
   "parallel-imports+keep-cache": {
     label: "both",
     vars: { REPRO_EXP_PARALLEL_IMPORTS: "1", REPRO_EXP_KEEP_CACHE: "1" },
   },
-  pr11083: { label: "with #11083 (unreleased)", vars: { REPRO_EXP_PR11083: "1" } },
+  // Retained only for rendering historical results.
+  pr11083: { label: "with #11083 (backport to 5.0.3)", vars: { REPRO_EXP_PR11083: "1" } },
+  "compile-cache": { label: "warm Node compile cache", vars: {} },
+  "compile-cache-cold": { label: "empty Node compile cache per run", vars: {} },
 };
 if (args.experiments) {
   const extra: Array<[Suite, string | undefined]> = [
-    ["mock", "parallel-imports"],
+    ["mock", "route-mocks"],
     ["mock", "keep-cache"],
-    ["mock", "parallel-imports+keep-cache"],
-    ["mock", "pr11083"],
     ["mixed", undefined],
-    ["mixed", "pr11083"],
+    ["mixed", "route-mocks"],
   ];
-  for (const [suite, experiment] of extra) {
-    const c = { runner: "vitest", env: "browser", suite, isolate: true, experiment } as const;
-    cases.push({ ...c, id: caseId(c), vars: experiment ? EXPERIMENTS[experiment].vars : {} });
+  if (
+    list(args.runners).includes("vitest") &&
+    list(args.envs).includes("browser") &&
+    list(args.isolate).includes("true")
+  ) {
+    for (const [suite, experiment] of extra) {
+      const c = { runner: "vitest", env: "browser", suite, isolate: true, experiment } as const;
+      cases.push({ ...c, id: caseId(c), vars: experiment ? EXPERIMENTS[experiment].vars : {} });
+    }
+  }
+  // #12135 is not in 5.1.2. Measure its supported opt-in, NODE_COMPILE_CACHE, separately from
+  // runner defaults. Give Vitest and Vite+ independent directories, warmed before any timing.
+  for (const runner of ["vitest", "vp"] as const) {
+    if (!list(args.runners).includes(runner) || !list(args.envs).includes("happy-dom")) continue;
+    if (!list(args.isolate).includes("true")) continue;
+    for (const experiment of ["compile-cache", "compile-cache-cold"] as const) {
+      for (const suite of ["nomock", "mock"] as const) {
+        if (!list(args.suites).includes(suite)) continue;
+        const c = {
+          runner,
+          env: "happy-dom",
+          suite,
+          isolate: true,
+          experiment,
+        } as const;
+        cases.push({
+          ...c,
+          id: caseId(c),
+          vars: {
+            NODE_COMPILE_CACHE: join(OUT, "compile-cache", experiment, runner),
+          },
+        });
+      }
+    }
   }
 }
 
@@ -228,11 +284,24 @@ const environment = {
   pinned: process.env.REPRO_ENVIRONMENT === "nix",
   node: process.version,
   workers: WORKERS,
+  rounds: Number(args.repeat),
+  seed: Number(args.seed),
+  sourceCommit:
+    process.env.GITHUB_SHA ??
+    execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
+  workflowRun: process.env.GITHUB_RUN_ID
+    ? `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`
+    : null,
+  fixtureSha256: fixtureHash(),
+  nodeCompileCache: process.env.NODE_COMPILE_CACHE ?? null,
+  nodeDisableCompileCache: process.env.NODE_DISABLE_COMPILE_CACHE ?? null,
   versions: {
     vitest: pkgVersion("vitest"),
+    "@vitest/browser-playwright": pkgVersion("@vitest/browser-playwright"),
     vite: pkgVersion("vite"),
     "vite-plus": pkgVersion("vite-plus"),
     "vite-plus's vitest": pkgVersion("vitest", "vite-plus"),
+    "vite-plus's browser provider": pkgVersion("@vitest/browser-playwright", "vite-plus"),
     "vite-plus's core": vitePlusCore(),
     "@rstest/core": pkgVersion("@rstest/core"),
     jest: pkgVersion("jest"),
@@ -251,6 +320,22 @@ const environment = {
   },
   loadAvgAtStart: os.loadavg().map((x) => +x.toFixed(2)),
 };
+
+function fixtureHash(): string {
+  const hash = createHash("sha256");
+  for (const dir of ["src", "tests"]) {
+    const base = join(ROOT, "fixture", dir);
+    for (const entry of readdirSync(base, { recursive: true })
+      .filter((name) => String(name).endsWith(".ts"))
+      .map(String)
+      .sort()) {
+      hash.update(`${dir}/${entry}\0`);
+      hash.update(readFileSync(join(base, entry)));
+      hash.update("\0");
+    }
+  }
+  return hash.digest("hex");
+}
 
 // ---------------------------------------------------------------------------
 // CPU sampling: cumulative CPU time of the run's process tree, sampled once a second.
@@ -312,19 +397,35 @@ function runOnce(
   extra: { vars?: Record<string, string>; nodeOptions?: string } = {},
 ): Promise<Run> {
   const { argv, env: vars } = resolveCommand(c, extra.nodeOptions ?? "");
-  const env = { ...process.env, ...vars, ...extra.vars };
+  if (c.experiment === "compile-cache-cold")
+    rmSync(vars.NODE_COMPILE_CACHE, { recursive: true, force: true });
+  const requested: Record<string, string> = { ...vars, ...extra.vars };
+  const env = runEnvironment(requested);
   const start = performance.now();
   const child = spawn(TIME, ["-p", ...argv], {
     cwd: ROOT,
     env,
     stdio: ["ignore", "pipe", "pipe"],
+    detached: process.platform !== "win32",
   });
   let output = "";
   child.stdout.on("data", (d) => (output += d));
   child.stderr.on("data", (d) => (output += d));
   const seen: Sample = new Map();
   const sampler = setInterval(() => sampleTree(child.pid!, seen), 500);
-  const timeout = setTimeout(() => child.kill("SIGKILL"), Number(args["timeout-min"]) * 60_000);
+  let timedOut = false;
+  const timeout = setTimeout(
+    () => {
+      timedOut = true;
+      // Kill the whole process group so a timed-out browser or worker cannot affect later cases.
+      try {
+        process.platform === "win32" ? child.kill("SIGKILL") : process.kill(-child.pid!, "SIGKILL");
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "ESRCH") throw error;
+      }
+    },
+    Number(args["timeout-min"]) * 60_000,
+  );
   return new Promise((resolve) => {
     child.on("close", (code) => {
       const wallSec = (performance.now() - start) / 1000;
@@ -340,41 +441,22 @@ function runOnce(
       const last = (re: RegExp) => Number([...output.matchAll(re)].at(-1)?.[1] ?? NaN);
       const timed = last(/^user\s+([\d.]+)$/gm) + last(/^sys\s+([\d.]+)$/gm);
       const total = Math.max(Number.isFinite(timed) ? timed : 0, sampled);
-      const num = (...res: RegExp[]) => {
-        for (const re of res) {
-          const m = output.match(re);
-          if (m) return Number(m[1]);
-        }
-        return undefined;
-      };
       resolve({
         case: c.id,
         round,
         wallSec: +wallSec.toFixed(2),
         exitCode: code,
-        // Vitest / vp / Rstest, Jest, Bun, Node, uf; Deno reports each `describe` as a test and its
-        // `it`s (plus the `describe` itself) as steps.
-        passed:
-          c.runner === "deno"
-            ? (([, describes, steps]) => Number(steps) - Number(describes))(
-                output.match(/(\d+) passed \((\d+) steps\)/) ?? [],
-              ) || undefined
-            : num(
-                /Tests\s+(?:\d+ failed \| )?(\d+) passed/,
-                /Tests:\s+(?:\d+ failed, )?(\d+) passed/,
-                /^\s*(\d+) pass$/m,
-                /^ℹ pass (\d+)$/m,
-                /^\s*passed\s+(\d+)$/m,
-              ),
-        failed:
-          num(
-            /Tests\s+(\d+) failed/,
-            /Tests:\s+(\d+) failed/,
-            /^\s*(\d+) fail$/m,
-            /^ℹ fail (\d+)$/m,
-            /^\s*failed\s+(\d+)$/m,
-            /\| (\d+) failed/,
-          ) ?? 0,
+        timedOut,
+        expectedTests: c.subset
+          ? readdirSync(join(ROOT, "fixture/tests", c.suite, c.subset)).filter((name) =>
+              name.endsWith(".test.ts"),
+            ).length *
+            (environment.fixture.testCasesPerSuite / environment.fixture.testFilesPerSuite)
+          : environment.fixture.testCasesPerSuite,
+        command: argv,
+        variables: { ...vars, ...extra.vars },
+        unsetVariables: requested.NODE_COMPILE_CACHE ? ["NODE_DISABLE_COMPILE_CACHE"] : [],
+        ...parseTestCounts(output, c.runner),
         cpuSec: { total: +total.toFixed(1), browser: +Math.min(browser, total).toFixed(1) },
         mockMisses: countMockMisses(output),
         browserExecutables:
@@ -405,10 +487,14 @@ function countMockMisses(output: string): number {
 
 let expectedTests = environment.fixture.testCasesPerSuite;
 /** Every test passed. */
-const ok = (r: Run) => r.exitCode === 0 && r.passed === expectedTests;
+const ok = (r: Run) =>
+  !r.timedOut && r.exitCode === 0 && r.passed === (r.expectedTests ?? expectedTests);
 /** Every test ran (some may have failed): the time counts, the failures are reported. */
 const completed = (r: Run) =>
-  r.passed !== undefined && r.passed + (r.failed ?? 0) === expectedTests;
+  !r.timedOut &&
+  r.exitCode !== null &&
+  r.passed !== undefined &&
+  r.passed + (r.failed ?? 0) === (r.expectedTests ?? expectedTests);
 
 async function main(): Promise<void> {
   if (!existsSync(join(ROOT, "fixture/summary.json"))) {
@@ -419,7 +505,7 @@ async function main(): Promise<void> {
       { stdio: "inherit" },
     );
   }
-  if (cases.some((c) => c.env === "browser") && !process.env.PLAYWRIGHT_BROWSERS_PATH) {
+  if (cases.some((c) => c.env === "browser") && !existsSync(chromiumHeadlessShell())) {
     execFileSync(join(BIN, "playwright"), ["install", "chromium-headless-shell"], {
       stdio: "inherit",
     });
@@ -451,9 +537,9 @@ async function main(): Promise<void> {
   const warmups = new Map(cases.map((c) => [`${c.env}/${c.runner}`, c]));
   for (const [key, c] of warmups) {
     const isolate = SUPPORT[c.runner].isolate[0];
-    const suites = (["nomock", "mock", "mixed"] as const).filter((suite) =>
-      supports(c.runner, c.env, suite, isolate),
-    );
+    const suites = [
+      ...new Set(cases.filter((x) => x.runner === c.runner && x.env === c.env).map((x) => x.suite)),
+    ];
     const plan: Suite[] =
       c.env === "browser" ? [suites.includes("mock") ? "mock" : "nomock"] : suites;
     for (const suite of plan) {
@@ -469,15 +555,42 @@ async function main(): Promise<void> {
       };
       const log = join(OUT, "logs", `${key.replace("/", "_")}-${suite}-warmup.log`);
       const r = await runOnce(warm, 0, log);
+      warmupRuns.push(r);
+      writeFileSync(
+        join(OUT, "warmups.json"),
+        JSON.stringify({ environment, runs: warmupRuns }, null, 1) + "\n",
+      );
+      if (!ok(r)) throw new Error(`Warm-up failed: ${log}`);
       console.log(`${r.wallSec}s (exit ${r.exitCode})`);
     }
+  }
+
+  for (const c of cases.filter((c) => c.experiment === "compile-cache")) {
+    process.stdout.write(`warm-up ${c.id} … `);
+    const log = join(OUT, "logs", `${c.id.replace(/[/:=+]/g, "_")}-warmup.log`);
+    const r = await runOnce(c, 0, log);
+    warmupRuns.push(r);
+    writeFileSync(
+      join(OUT, "warmups.json"),
+      JSON.stringify({ environment, runs: warmupRuns }, null, 1) + "\n",
+    );
+    if (!ok(r)) throw new Error(`Compile-cache warm-up failed: ${log}`);
+    if (
+      !existsSync(c.vars.NODE_COMPILE_CACHE) ||
+      !readdirSync(c.vars.NODE_COMPILE_CACHE, { recursive: true, withFileTypes: true }).some(
+        (entry) => entry.isFile(),
+      )
+    ) {
+      throw new Error(`Compile-cache warm-up wrote no cache files: ${log}`);
+    }
+    console.log(`${r.wallSec}s (exit ${r.exitCode})`);
   }
 
   const runs: Run[] = [];
   const rounds = Number(args.repeat);
   for (let round = 1; round <= rounds; round++) {
     // Rotate the order each round so no case always runs first / last.
-    const order = cases.map((_, i) => cases[(i + round - 1) % cases.length]);
+    const order = roundOrder(cases, round, rounds, Number(args.seed));
     for (const c of order) {
       const slug = c.id.replace(/[/:=+]/g, "_");
       const profDir = join(OUT, "profile", `${slug}-r${round}`);
@@ -517,6 +630,7 @@ function save(runs: Run[], complete: boolean): string {
     complete,
     loadAvgAtEnd: os.loadavg().map((x) => +x.toFixed(2)),
     cases,
+    warmups: warmupRuns,
     runs,
   };
   writeFileSync(join(OUT, "runs.json"), JSON.stringify(result, null, 1) + "\n");
@@ -558,6 +672,13 @@ function renderSummary(result: {
   const wall = (id: string) => median(good(id).map((r) => r.wallSec));
   const cpu = (id: string, k: "total" | "browser") => median(good(id).map((r) => r.cpuSec[k]));
   const total = (id: string) => cpu(id, "total");
+  const ratioOf = (a: string, b: string) =>
+    median(
+      good(b).flatMap((r) => {
+        const baseline = good(a).find((x) => x.round === r.round);
+        return baseline ? [r.wallSec / baseline.wallSec] : [];
+      }),
+    );
   const flagged = (id: string) => runsOf(id).some((r) => !ok(r));
   const cell = (id: string) => {
     if (runsOf(id).length === 0) return "–";
@@ -604,12 +725,18 @@ function renderSummary(result: {
     const glanceId = (runner: Runner, e: Env, suite: Suite) =>
       caseId({ runner, env: e, suite, isolate: defaultIsolation(runner) });
     const best = columns.map(({ e, suite }) =>
-      Math.min(...glanceRunners.map((r) => wall(glanceId(r, e, suite))).filter(Number.isFinite)),
+      Math.min(
+        ...glanceRunners
+          .map((r) => glanceId(r, e, suite))
+          .filter((id) => !flagged(id))
+          .map(wall)
+          .filter(Number.isFinite),
+      ),
     );
     lines.push(
       "",
       "Wall-clock time of the whole run, each runner with its default isolation.",
-      "**Bold**: the fastest in its column. **(×N)**: what the mocks cost that runner.",
+      "**Bold**: the fastest in its column among cases passing every round. **(×N)**: the median of the within-round mock / no-mock ratios.",
       "",
       `| Runner | ${columns.map(({ e, suite }) => `${e === "browser" ? "Browser" : "happy-dom"}, ${suite === "mock" ? "with mocks" : "no mocks"}`).join(" | ")} |`,
       `| --- | ${columns.map(() => "---:").join(" | ")} |`,
@@ -624,8 +751,8 @@ function renderSummary(result: {
         if (runsOf(id).length === 0) return "–";
         if (good(id).length === 0) return "did not finish";
         const time = `${fmt(wall(id))} s${flagged(id) ? " ⚠" : ""}`;
-        const shown = wall(id) === best[i] ? `**${time}**` : time;
-        const ratio = wall(id) / wall(glanceId(runner, e, "nomock"));
+        const shown = !flagged(id) && wall(id) === best[i] ? `**${time}**` : time;
+        const ratio = ratioOf(glanceId(runner, e, "nomock"), id);
         return suite === "mock" && Number.isFinite(ratio)
           ? `${shown} (×${ratio.toFixed(2)})`
           : shown;
@@ -665,7 +792,7 @@ function renderSummary(result: {
         const [runner, isolate] = key.split("|") as [Runner, string];
         const a = caseId({ runner, env: e, suite: "nomock", isolate: isolate === "true" });
         const b = caseId({ runner, env: e, suite: "mock", isolate: isolate === "true" });
-        const ratio = wall(b) / wall(a);
+        const ratio = ratioOf(a, b);
         const cpuCell =
           e === "browser"
             ? `${fmt(total(a))} → ${fmt(total(b))} s (${fmt(cpu(a, "browser"))} → ${fmt(cpu(b, "browser"))} s)`
@@ -681,17 +808,21 @@ function renderSummary(result: {
     lines.push("", "</details>");
   }
 
-  const extra = profileOnly ? [] : result.cases.filter((c) => c.experiment || c.suite === "mixed");
+  const extra = profileOnly
+    ? []
+    : result.cases.filter((c) => c.env === "browser" && (c.experiment || c.suite === "mixed"));
   if (extra.length) {
     const vitest = (suite: Suite, experiment?: string) =>
       caseId({ runner: "vitest", env: "browser", suite, isolate: true, experiment });
     lines.push(
       "",
       "<details>",
-      "<summary>Vitest in a browser: the mixed suite, and the experimental patches</summary>",
+      "<summary>Vitest in a browser: default mocks and request interception</summary>",
       "",
-      "| Suite | Variant | time | vs. unpatched | CPU (of which Chromium) |",
-      "| --- | --- | ---: | ---: | ---: |",
+      "Defaults use import maps in supported browsers with isolation on. Request interception is selected explicitly with `browser.importMapMocks: false` on the same Vitest release.",
+      "",
+      "| Suite | Variant | time | Reference | Change | CPU (of which Chromium) |",
+      "| --- | --- | ---: | --- | ---: | ---: |",
     );
     const rows: Array<[Suite, string | undefined]> = [
       ["nomock", undefined],
@@ -706,19 +837,67 @@ function renderSummary(result: {
     ];
     for (const [suite, experiment] of rows) {
       const id = vitest(suite, experiment);
-      const delta = wall(id) / wall(vitest(suite)) - 1;
+      const reference = experiment === "keep-cache" ? "route-mocks" : undefined;
+      const delta = ratioOf(vitest(suite, reference), id) - 1;
       const vs =
         !experiment || !Number.isFinite(delta)
           ? "–"
           : `${delta > 0 ? "+" : ""}${(delta * 100).toFixed(0)}%`;
-      const label = experiment ? EXPERIMENTS[experiment].label : "unpatched";
+      const label = experiment ? EXPERIMENTS[experiment].label : "default";
       lines.push(
-        `| ${suite} | ${label} | ${cell(id)} | ${vs} | ${fmt(total(id))} s (${fmt(cpu(id, "browser"))} s) |`,
+        `| ${suite} | ${label} | ${cell(id)} | ${experiment ? (reference ? "request interception" : "default") : "–"} | ${vs} | ${fmt(total(id))} s (${fmt(cpu(id, "browser"))} s) |`,
       );
     }
   }
 
   if (extra.length) lines.push("", "</details>");
+
+  const cached = profileOnly
+    ? []
+    : result.cases.filter((c) => c.experiment?.startsWith("compile-cache"));
+  if (cached.length) {
+    lines.push(
+      "",
+      "<details>",
+      "<summary>happy-dom: empty and warm Node compile caches</summary>",
+      "",
+      "Isolation is on. Baseline uses runner defaults. Empty caches are deleted before each timed run; warm caches are warmed once per suite before timing. Each runner and mode has a separate directory. The reset itself is outside the timed interval.",
+      "Vitest 5.1.2 does not yet include the automatic Linux forks cache from [#12135](https://github.com/vitest-dev/vitest/pull/12135). This measures the explicit opt-in, not a backport of that PR.",
+      "",
+      "| Runner | Suite | Cache | Baseline | With cache | Change |",
+      "| --- | --- | --- | ---: | ---: | ---: |",
+    );
+    for (const c of cached) {
+      const baseline = caseId({ ...c, experiment: undefined });
+      const delta = ratioOf(baseline, c.id) - 1;
+      lines.push(
+        `| ${LABEL[c.runner]} | ${c.suite} | ${c.experiment === "compile-cache" ? "warm" : "empty per run"} | ${cell(baseline)} | ${cell(c.id)} | ${Number.isFinite(delta) ? `${delta > 0 ? "+" : ""}${(delta * 100).toFixed(1)}%` : "–"} |`,
+      );
+    }
+    lines.push("", "</details>");
+  }
+
+  if (!profileOnly) {
+    lines.push(
+      "",
+      "<details>",
+      "<summary>Every sample, spread and correctness</summary>",
+      "",
+      "These are observations from one machine and a small number of rounds; small differences are not evidence of a general speed advantage. Completed runs with failing tests remain visible with ⚠. Incomplete and timed-out runs are excluded from timing medians.",
+      "",
+      "| Case | Samples (s) | Min–max (s) | Passing rounds | Failed tests per round | Mock misses per round |",
+      "| --- | --- | --- | ---: | --- | --- |",
+    );
+    for (const c of result.cases) {
+      const rs = runsOf(c.id);
+      if (!rs.length) continue;
+      const times = good(c.id).map((r) => r.wallSec);
+      lines.push(
+        `| ${caseName(c.id, result.cases)} | ${rs.map((r) => `${fmt(r.wallSec)}${ok(r) ? "" : " ⚠"}`).join(" / ")} | ${times.length ? `${fmt(Math.min(...times))}–${fmt(Math.max(...times))}` : "–"} | ${rs.filter(ok).length}/${env.rounds ?? rounds} | ${rs.map((r) => (completed(r) ? String(r.failed ?? 0) : "incomplete")).join(" / ")} | ${rs.map((r) => r.mockMisses ?? "?").join(" / ")} |`,
+      );
+    }
+    lines.push("", "</details>");
+  }
 
   const profiled = result.runs.filter((r) => r.profile && r.round === 1);
   if (profiled.length) {
@@ -726,13 +905,13 @@ function renderSummary(result: {
       "",
       "Per test file, unless noted:",
       "",
-      "| Run | test file import, p50 | requests per file | answered with 304 | `context.route()` registrations | route predicate calls | Node event loop busy |",
-      "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+      "| Run | test file import, p50 | requests per file | answered with 304 | mock registrations, import maps / provider routes | `context.route()` registrations | route predicate calls | Node event loop busy |",
+      "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     );
     for (const r of profiled) {
       const p = r.profile!;
       lines.push(
-        `| ${caseName(r.case, result.cases)} | ${fmt(p.importMsP50, 0)} ms | ${fmt(p.requestsPerFile, 0)} | ${fmt(p.http.share304 * 100, 0)}% | ` +
+        `| ${caseName(r.case, result.cases)} | ${fmt(p.importMsP50, 0)} ms | ${fmt(p.requestsPerFile, 0)} | ${fmt(p.http.share304 * 100, 0)}% | ${p.mocking ? `${p.mocking.importMaps.toLocaleString("en-US")} / ${p.mocking.providerRoutes.toLocaleString("en-US")}` : "–"} | ` +
           `${p.routes.registers.toLocaleString("en-US")} | ${p.routes.predicateCalls.toLocaleString("en-US")} | ${fmt(p.node.meanElu * 100, 0)}% |`,
       );
     }
@@ -781,6 +960,16 @@ function renderSummary(result: {
     "",
     `- ${env.machine}, ${env.os}${env.pinned ? ", toolchain from flake.nix" : ""}, ${env.date.slice(0, 10)}`,
     ...(chromium ? [`- ${chromium}`] : []),
+    ...(env.workflowRun
+      ? [`- [Actions run](${env.workflowRun}), source commit \`${env.sourceCommit}\``]
+      : []),
+    ...(env.fixtureSha256 ? [`- Fixture SHA-256: \`${env.fixtureSha256}\``] : []),
+    ...(env.seed !== undefined
+      ? [
+          `- Schedule seed: ${env.seed}; matched suites run adjacently, suite order alternates, and runner groups rotate across rounds`,
+        ]
+      : []),
+    `- Baseline Node compile cache: NODE_COMPILE_CACHE=${env.nodeCompileCache ?? "unset"}, NODE_DISABLE_COMPILE_CACHE=${env.nodeDisableCompileCache ?? "unset"}`,
     `- Node ${env.node}, ${Object.entries(env.versions)
       .map(([k, v]) => `${k} ${v}`)
       .join(", ")}`,

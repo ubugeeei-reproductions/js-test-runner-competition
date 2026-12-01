@@ -28,6 +28,7 @@ interface RouteStats {
 }
 
 export interface ProfileSummary {
+  mocking?: { importMaps: number; providerRoutes: number; serverRegistry: number };
   files: number;
   importMsP50: number;
   importMsP90: number;
@@ -109,6 +110,7 @@ export function summarizeProfileDir(dir: string): ProfileSummary | undefined {
   for (const k of Object.keys(byClass))
     byClass[k] = +(byClass[k] / Math.max(1, imports.length)).toFixed(1);
   return {
+    mocking: nodeData?.mocking,
     files: imports.length,
     importMsP50: quantile(
       imports.map((r) => r.importMs),

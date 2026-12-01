@@ -20,33 +20,34 @@
     "postinstall": "node --disable-warning=ExperimentalWarning scripts/generate.ts"
   },
   "devDependencies": {
-    "@babel/core": "8.0.7",
-    "@babel/preset-env": "8.0.7",
-    "@babel/preset-typescript": "8.0.7",
+    "@babel/core": "7.29.16",
+    "@babel/preset-env": "7.29.14",
+    "@babel/preset-typescript": "7.29.16",
     "@happy-dom/global-registrator": "20.14.6",
     "@happy-dom/jest-environment": "20.14.6",
     "@jest/globals": "30.5.2",
-    "@rstest/browser": "0.12.3",
-    "@rstest/core": "0.12.3",
+    "@rstest/browser": "0.12.6",
+    "@rstest/core": "0.12.6",
     "@std/expect": "jsr:^1",
     "@std/testing": "jsr:^1",
-    "@types/bun": "^1.4.2",
-    "@types/node": "^26.6.4",
-    "@uniflowed/host": "0.36.0",
-    "@uniflowed/test": "0.36.0",
-    "@vitest/browser-playwright": "5.0.3",
+    "@types/bun": "1.4.5",
+    "@types/node": "26.6.11",
+    "@uniflowed/host": "0.51.1",
+    "@uniflowed/test": "0.51.1",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vitest/browser-preview": "5.1.2",
     "babel-jest": "30.5.2",
     "expect": "30.5.2",
     "happy-dom": "20.14.6",
     "jest": "30.5.2",
-    "playwright": "1.63.0",
-    "typescript": "^7.0.2",
-    "vite": "8.3.4",
-    "vite-plus": "1.1.0",
-    "vitest": "5.0.3"
+    "playwright": "1.65.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vite-plus": "1.8.0",
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": ">=24"
   },
-  "packageManager": "pnpm@12.9.0"
+  "packageManager": "pnpm@12.25.1"
 }

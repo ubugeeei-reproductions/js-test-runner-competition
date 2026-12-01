@@ -6,8 +6,11 @@ import { hostPlugin } from "./host/vitest/plugin.ts";
 const browser = process.env.REPRO_ENV !== "happy-dom";
 
 export default defineConfig({
+  // Keep another runner's Vite/transform cache from replacing this one's warm state.
+  cacheDir: "node_modules/.cache/repro/vitest/vite",
   plugins: [hostPlugin()],
   test: {
+    fsModuleCachePath: "node_modules/.cache/repro/vitest/modules",
     include: ["fixture/tests/**/*.test.ts"],
     // REPRO_ISOLATE=false: browser mode runs the files of a worker in the same iframe,
     // happy-dom keeps one module graph per worker.
@@ -17,6 +20,9 @@ export default defineConfig({
           browser: {
             enabled: true,
             headless: true,
+            ...(process.env.REPRO_IMPORT_MAP_MOCKS === undefined
+              ? {}
+              : { importMapMocks: process.env.REPRO_IMPORT_MAP_MOCKS === "true" }),
             provider: playwright(),
             instances: [{ browser: "chromium" }],
           },

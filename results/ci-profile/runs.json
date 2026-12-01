@@ -1,24 +1,33 @@
 {
  "environment": {
-  "date": "2026-10-15T06:55:43.544Z",
-  "machine": "AMD EPYC 7763 64-Core Processor, 4 logical CPUs, 16 GiB RAM",
-  "os": "Linux 6.17.0-1022-azure (x64)",
+  "date": "2026-12-01T17:30:37.769Z",
+  "machine": "Intel(R) Xeon(R) 6975P-C, 4 logical CPUs, 15 GiB RAM",
+  "os": "Linux 7.0.0-1018-aws (x64)",
   "pinned": true,
-  "node": "v26.10.0",
+  "node": "v26.14.0",
   "workers": 3,
+  "rounds": 1,
+  "seed": 42,
+  "sourceCommit": "efaf8c1e0326ed66e254b0e877006e3ef47fc888",
+  "workflowRun": "https://github.com/ubugeeei-reproductions/js-test-runner-competition/actions/runs/46678402105",
+  "fixtureSha256": "fd2624c860d8843f21de0cbc701f771002ecd57bdbd7066dda88b1b10963902e",
+  "nodeCompileCache": null,
+  "nodeDisableCompileCache": null,
   "versions": {
-   "vitest": "5.0.3",
-   "vite": "8.3.4",
-   "vite-plus": "1.1.0",
-   "vite-plus's vitest": "5.0.3",
-   "vite-plus's core": "1.1.0 (Vite 8.3.3)",
-   "@rstest/core": "0.12.3",
+   "vitest": "5.1.2",
+   "@vitest/browser-playwright": "5.1.2",
+   "vite": "8.4.0",
+   "vite-plus": "1.8.0",
+   "vite-plus's vitest": "5.1.1",
+   "vite-plus's browser provider": "5.1.1",
+   "vite-plus's core": "8.3.8001 (Vite 8.3.8)",
+   "@rstest/core": "0.12.6",
    "jest": "30.5.2",
-   "bun": "1.4.2",
-   "deno": "2.9.7",
-   "uf": "0.36.0",
-   "playwright": "1.63.0",
-   "chromium (headless shell)": "153.0.8010.12",
+   "bun": "1.4.5",
+   "deno": "2.9.8",
+   "uf": "0.51.1",
+   "playwright": "1.65.1",
+   "chromium (headless shell)": "159.0.8154.6",
    "happy-dom": "20.14.6"
   },
   "fixture": {
@@ -34,16 +43,16 @@
    }
   },
   "loadAvgAtStart": [
-   7.68,
-   7.2,
-   6.8
+   5.86,
+   6.28,
+   6.72
   ]
  },
  "complete": true,
  "loadAvgAtEnd": [
-  7.24,
-  7.45,
-  7.67
+  8.15,
+  7.82,
+  7.4
  ],
  "cases": [
   {
@@ -107,10 +116,10 @@
    "env": "browser",
    "suite": "mock",
    "isolate": true,
-   "experiment": "parallel-imports",
-   "id": "browser/vitest/mock/isolate=true/parallel-imports",
+   "experiment": "route-mocks",
+   "id": "browser/vitest/mock/isolate=true/route-mocks",
    "vars": {
-    "REPRO_EXP_PARALLEL_IMPORTS": "1"
+    "REPRO_IMPORT_MAP_MOCKS": "false"
    }
   },
   {
@@ -121,30 +130,8 @@
    "experiment": "keep-cache",
    "id": "browser/vitest/mock/isolate=true/keep-cache",
    "vars": {
+    "REPRO_IMPORT_MAP_MOCKS": "false",
     "REPRO_EXP_KEEP_CACHE": "1"
-   }
-  },
-  {
-   "runner": "vitest",
-   "env": "browser",
-   "suite": "mock",
-   "isolate": true,
-   "experiment": "parallel-imports+keep-cache",
-   "id": "browser/vitest/mock/isolate=true/parallel-imports+keep-cache",
-   "vars": {
-    "REPRO_EXP_PARALLEL_IMPORTS": "1",
-    "REPRO_EXP_KEEP_CACHE": "1"
-   }
-  },
-  {
-   "runner": "vitest",
-   "env": "browser",
-   "suite": "mock",
-   "isolate": true,
-   "experiment": "pr11083",
-   "id": "browser/vitest/mock/isolate=true/pr11083",
-   "vars": {
-    "REPRO_EXP_PR11083": "1"
    }
   },
   {
@@ -160,215 +147,210 @@
    "env": "browser",
    "suite": "mixed",
    "isolate": true,
-   "experiment": "pr11083",
-   "id": "browser/vitest/mixed/isolate=true/pr11083",
+   "experiment": "route-mocks",
+   "id": "browser/vitest/mixed/isolate=true/route-mocks",
    "vars": {
-    "REPRO_EXP_PR11083": "1"
+    "REPRO_IMPORT_MAP_MOCKS": "false"
    }
+  }
+ ],
+ "warmups": [
+  {
+   "case": "browser/vitest/mock/warm-up",
+   "round": 0,
+   "wallSec": 2.26,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 100,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/feature-00/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 100,
+   "failed": 0,
+   "cpuSec": {
+    "total": 3.9,
+    "browser": 0
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/vp/mock/warm-up",
+   "round": 0,
+   "wallSec": 2.27,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 100,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/feature-00/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 100,
+   "failed": 0,
+   "cpuSec": {
+    "total": 4,
+    "browser": 0
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/rstest/mock/warm-up",
+   "round": 0,
+   "wallSec": 1.92,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 100,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/mock/feature-00/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 100,
+   "failed": 0,
+   "cpuSec": {
+    "total": 2.6,
+    "browser": 0
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/uf/nomock/warm-up",
+   "round": 0,
+   "wallSec": 2.43,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 100,
+   "command": [
+    "/nix/store/wlvz2sfxhhrfp6gh916jxsk0b27jgj65-nodejs-26.14.0/bin/node",
+    "scripts/uf.ts",
+    "test",
+    "--browser",
+    "--color",
+    "never",
+    "-j",
+    "3",
+    "fixture/js/tests/nomock/feature-00/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "UF_BROWSER": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/host/uf/chromium.sh",
+    "REPRO_CHROMIUM": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 100,
+   "failed": 0,
+   "cpuSec": {
+    "total": 1.4,
+    "browser": 0
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
   }
  ],
  "runs": [
   {
-   "case": "browser/vitest/nomock/isolate=true",
+   "case": "browser/vitest/mock/isolate=true/keep-cache",
    "round": 1,
-   "wallSec": 109.39,
+   "wallSec": 88.93,
    "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "REPRO_IMPORT_MAP_MOCKS": "false",
+    "REPRO_EXP_KEEP_CACHE": "1",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser",
+    "NODE_OPTIONS": "--cpu-prof --cpu-prof-dir=/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vitest_mock_isolate_true_keep-cache-r1/cpu",
+    "REPRO_PROF_DIR": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vitest_mock_isolate_true_keep-cache-r1"
+   },
+   "unsetVariables": [],
    "passed": 5000,
    "failed": 0,
    "cpuSec": {
-    "total": 368,
-    "browser": 301
+    "total": 290,
+    "browser": 206
    },
    "mockMisses": 0,
    "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
    ],
    "profile": {
+    "mocking": {
+     "importMaps": 0,
+     "providerRoutes": 1883,
+     "serverRegistry": 0
+    },
     "files": 500,
-    "importMsP50": 541.7999999988824,
-    "importMsP90": 671.9000000003725,
-    "requestsPerFile": 222.166,
+    "importMsP50": 491.90000000037253,
+    "importMsP90": 560,
+    "requestsPerFile": 213.704,
     "memoryCacheShare": 0,
-    "networkBusyMsP50": 533,
-    "requestsPerFileByClass": {
-     "test-file": 1,
-     "src:other": 19.8,
-     "src:features": 5.4,
-     "src:ui": 196
-    },
-    "http": {
-     "requests": 121116,
-     "conditional": 117761,
-     "status": {
-      "200": 3355,
-      "304": 117761
-     },
-     "share304": 0.972299283331682
-    },
-    "routes": {
-     "registers": 0,
-     "registersByType": {},
-     "predicateCalls": 0,
-     "predicateMatched": 0,
-     "predicateMs": 0,
-     "handlerCalls": 0,
-     "ops": {}
-    },
-    "node": {
-     "seconds": 108,
-     "meanElu": 0.672,
-     "secondsAbove90PercentBusy": 3
-    }
-   },
-   "cpuProfile": {
-    "file": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vitest_nomock_isolate_true-r1/cpu/CPU.20261015.065605.202745.0.001.cpuprofile",
-    "busySec": 51.915735,
-    "byPackage": [
-     {
-      "name": "playwright-core",
-      "sec": 16.7,
-      "share": 0.3226132115821918
-     },
-     {
-      "name": "node: internals",
-      "sec": 12.5,
-      "share": 0.24033707699602058
-     },
-     {
-      "name": "(native)",
-      "sec": 7.3,
-      "share": 0.1402808994228821
-     },
-     {
-      "name": "vite",
-      "sec": 4.5,
-      "share": 0.08718227720362622
-     },
-     {
-      "name": "(program)",
-      "sec": 4.4,
-      "share": 0.0852367976683755
-     },
-     {
-      "name": "(gc)",
-      "sec": 2.3,
-      "share": 0.04419178501469737
-     },
-     {
-      "name": "rolldown",
-      "sec": 1.7,
-      "share": 0.03292227298717817
-     },
-     {
-      "name": "@vitest/browser",
-      "sec": 1.2,
-      "share": 0.02380592319457675
-     },
-     {
-      "name": "vitest",
-      "sec": 0.6,
-      "share": 0.010643304963321814
-     },
-     {
-      "name": "picomatch",
-      "sec": 0.3,
-      "share": 0.0057438077299685735
-     },
-     {
-      "name": "ws",
-      "sec": 0.2,
-      "share": 0.003252809576903804
-     },
-     {
-      "name": "@vitest/mocker",
-      "sec": 0.1,
-      "share": 0.0012524911763264067
-     },
-     {
-      "name": "@jridgewell/trace-mapping",
-      "sec": 0,
-      "share": 0.000020552535758185838
-     },
-     {
-      "name": "es-module-lexer",
-      "sec": 0,
-      "share": 0.00002068736963851133
-     },
-     {
-      "name": "pathe",
-      "sec": 0,
-      "share": 0.000020860727484644106
-     },
-     {
-      "name": "tinyglobby",
-      "sec": 0,
-      "share": 0.00026870466150580357
-     },
-     {
-      "name": "fdir",
-      "sec": 0,
-      "share": 0.00009288128156136093
-     },
-     {
-      "name": "totalist",
-      "sec": 0,
-      "share": 0.000019416078766870967
-     },
-     {
-      "name": "(project)",
-      "sec": 0,
-      "share": 0.0008565611177420487
-     },
-     {
-      "name": "@vitest/browser-playwright",
-      "sec": 0,
-      "share": 0.0000422222665247829
-     },
-     {
-      "name": "@rolldown/pluginutils",
-      "sec": 0,
-      "share": 0.000020860727484644106
-     },
-     {
-      "name": "estree-walker",
-      "sec": 0,
-      "share": 0.0003277041151396585
-     },
-     {
-      "name": "magic-string",
-      "sec": 0,
-      "share": 0.0006283644062826039
-     },
-     {
-      "name": ".vite-temp",
-      "sec": 0,
-      "share": 0.0002185271960418166
-     }
-    ]
-   }
-  },
-  {
-   "case": "browser/vitest/mock/isolate=true",
-   "round": 1,
-   "wallSec": 197.56,
-   "exitCode": 1,
-   "passed": 4999,
-   "failed": 1,
-   "cpuSec": {
-    "total": 675,
-    "browser": 516
-   },
-   "mockMisses": 1,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ],
-   "profile": {
-    "files": 500,
-    "importMsP50": 1148.9000000003725,
-    "importMsP90": 1256.3999999985099,
-    "requestsPerFile": 213.714,
-    "memoryCacheShare": 0,
-    "networkBusyMsP50": 1078.0000000018626,
+    "networkBusyMsP50": 435.70000000018626,
     "requestsPerFileByClass": {
      "test-file": 1,
      "src:other": 11.3,
@@ -376,13 +358,13 @@
      "src:ui": 196
     },
     "http": {
-     "requests": 115391,
-     "conditional": 9458,
+     "requests": 112900,
+     "conditional": 109790,
      "status": {
-      "200": 105933,
-      "304": 9458
+      "200": 3262,
+      "304": 109638
      },
-     "share304": 0.08196479794784689
+     "share304": 0.9711071744906997
     },
     "routes": {
      "registers": 1883,
@@ -390,738 +372,137 @@
       "manual": 1500,
       "autospy": 383
      },
-     "predicateCalls": 401575,
-     "predicateMatched": 1812,
-     "predicateMs": 613,
-     "handlerCalls": 1812,
+     "predicateCalls": 401605,
+     "predicateMatched": 1813,
+     "predicateMs": 267,
+     "handlerCalls": 1813,
      "ops": {
       "route": {
        "n": 1883,
-       "totalMs": 9263,
-       "maxMs": 77
+       "totalMs": 3294,
+       "maxMs": 60
       },
       "clear": {
        "n": 500,
-       "totalMs": 6662,
-       "maxMs": 147
+       "totalMs": 716,
+       "maxMs": 16
       }
      }
     },
     "node": {
-     "seconds": 195,
-     "meanElu": 0.832,
-     "secondsAbove90PercentBusy": 8
+     "seconds": 88,
+     "meanElu": 0.868,
+     "secondsAbove90PercentBusy": 11
     }
    },
    "cpuProfile": {
-    "file": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vitest_mock_isolate_true-r1/cpu/CPU.20261015.065754.203107.0.001.cpuprofile",
-    "busySec": 141.05908,
+    "file": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vitest_mock_isolate_true_keep-cache-r1/cpu/CPU.20261201.173046.319104.0.001.cpuprofile",
+    "busySec": 68.093788,
     "byPackage": [
      {
       "name": "playwright-core",
-      "sec": 70.7,
-      "share": 0.501233773820161
-     },
-     {
-      "name": "vite",
-      "sec": 18.8,
-      "share": 0.13355986016639268
+      "sec": 33.4,
+      "share": 0.4909075846977407
      },
      {
       "name": "node: internals",
-      "sec": 17.4,
-      "share": 0.12352049935388774
+      "sec": 8.3,
+      "share": 0.12182262499480863
      },
      {
       "name": "(native)",
-      "sec": 16,
-      "share": 0.11361386307070767
-     },
-     {
-      "name": "(gc)",
-      "sec": 7.7,
-      "share": 0.05427676119821567
-     },
-     {
-      "name": "(program)",
-      "sec": 4.2,
-      "share": 0.02998737124898305
-     },
-     {
-      "name": "rolldown",
-      "sec": 2.5,
-      "share": 0.017743678747940226
-     },
-     {
-      "name": "@vitest/browser",
-      "sec": 1.4,
-      "share": 0.010070227311846923
-     },
-     {
-      "name": "vitest",
-      "sec": 0.6,
-      "share": 0.0044141362612034616
-     },
-     {
-      "name": "@vitest/mocker",
-      "sec": 0.6,
-      "share": 0.004337182689692858
-     },
-     {
-      "name": "magic-string",
-      "sec": 0.3,
-      "share": 0.0018015288345847712
-     },
-     {
-      "name": "@vitest/browser-playwright",
-      "sec": 0.2,
-      "share": 0.0015122599693688631
-     },
-     {
-      "name": "estree-walker",
-      "sec": 0.2,
-      "share": 0.0015975575624057664
-     },
-     {
-      "name": "ws",
-      "sec": 0.2,
-      "share": 0.0016259073857563795
-     },
-     {
-      "name": "obug",
-      "sec": 0,
-      "share": 0.00001531982202067389
-     },
-     {
-      "name": "tinyrainbow",
-      "sec": 0,
-      "share": 0.000007798150959158389
-     },
-     {
-      "name": "pngjs",
-      "sec": 0,
-      "share": 0.000007727258677711495
-     },
-     {
-      "name": "@blazediff/core",
-      "sec": 0,
-      "share": 0.00000767054485255398
-     },
-     {
-      "name": "picomatch",
-      "sec": 0,
-      "share": 0.00021765348249825535
-     },
-     {
-      "name": "fdir",
-      "sec": 0,
-      "share": 0.000032369415708652006
-     },
-     {
-      "name": "tinyglobby",
-      "sec": 0,
-      "share": 0.000015376535845831407
-     },
-     {
-      "name": "sirv",
-      "sec": 0,
-      "share": 0.000007628009483685843
-     },
-     {
-      "name": "(project)",
-      "sec": 0,
-      "share": 0.00024827894808331373
-     },
-     {
-      "name": ".vite-temp",
-      "sec": 0,
-      "share": 0.00009024587428189664
-     },
-     {
-      "name": "@vitest/utils",
-      "sec": 0,
-      "share": 0.00005532433644115643
-     }
-    ]
-   }
-  },
-  {
-   "case": "browser/vp/nomock/isolate=true",
-   "round": 1,
-   "wallSec": 111.59,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 378,
-    "browser": 308
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ],
-   "profile": {
-    "files": 500,
-    "importMsP50": 552.1000000014901,
-    "importMsP90": 642.9000000003725,
-    "requestsPerFile": 222.166,
-    "memoryCacheShare": 0,
-    "networkBusyMsP50": 542.8000000007451,
-    "requestsPerFileByClass": {
-     "test-file": 1,
-     "src:other": 19.8,
-     "src:features": 5.4,
-     "src:ui": 196
-    },
-    "http": {
-     "requests": 121616,
-     "conditional": 118279,
-     "status": {
-      "200": 3337,
-      "304": 118279
-     },
-     "share304": 0.9725611761610314
-    },
-    "routes": {
-     "registers": 0,
-     "registersByType": {},
-     "predicateCalls": 0,
-     "predicateMatched": 0,
-     "predicateMs": 0,
-     "handlerCalls": 0,
-     "ops": {}
-    },
-    "node": {
-     "seconds": 110,
-     "meanElu": 0.68,
-     "secondsAbove90PercentBusy": 3
-    }
-   },
-   "cpuProfile": {
-    "file": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vp_nomock_isolate_true-r1/cpu/CPU.20261015.070112.203654.0.001.cpuprofile",
-    "busySec": 54.203754,
-    "byPackage": [
-     {
-      "name": "playwright-core",
-      "sec": 17.5,
-      "share": 0.32196679587911936
-     },
-     {
-      "name": "node: internals",
-      "sec": 13.3,
-      "share": 0.2456841273392245
-     },
-     {
-      "name": "(native)",
-      "sec": 7.5,
-      "share": 0.13821893221639225
-     },
-     {
-      "name": "@voidzero-dev/vite-plus-core",
-      "sec": 6.7,
-      "share": 0.12435837931077615
-     },
-     {
-      "name": "(program)",
-      "sec": 4.6,
-      "share": 0.08492834278599966
-     },
-     {
-      "name": "(gc)",
-      "sec": 2.3,
-      "share": 0.04241230229183019
-     },
-     {
-      "name": "@vitest/browser",
-      "sec": 1.3,
-      "share": 0.024382296473414
-     },
-     {
-      "name": "vitest",
-      "sec": 0.6,
-      "share": 0.010188851495414875
-     },
-     {
-      "name": "ws",
-      "sec": 0.2,
-      "share": 0.0029321400875666286
-     },
-     {
-      "name": "vite-plus",
-      "sec": 0.1,
-      "share": 0.0010007793925121864
-     },
-     {
-      "name": "@vitest/mocker",
-      "sec": 0.1,
-      "share": 0.0014106034058083874
-     },
-     {
-      "name": "std-env",
-      "sec": 0,
-      "share": 0.000020183103923023486
-     },
-     {
-      "name": "obug",
-      "sec": 0,
-      "share": 0.000020275348456492517
-     },
-     {
-      "name": "rolldown",
-      "sec": 0,
-      "share": 0.00012128311260507897
+      "sec": 7.4,
+      "share": 0.10819028014714059
      },
      {
       "name": "vite",
-      "sec": 0,
-      "share": 0.00018666603792792655
-     },
-     {
-      "name": "@vitest/browser-playwright",
-      "sec": 0,
-      "share": 0.00008003135723772933
-     },
-     {
-      "name": ".vite-temp",
-      "sec": 0,
-      "share": 0.0001971081191166206
-     },
-     {
-      "name": "tinyglobby",
-      "sec": 0,
-      "share": 0.00008230057276106744
-     },
-     {
-      "name": "picomatch",
-      "sec": 0,
-      "share": 0.00012021307601683825
-     },
-     {
-      "name": "fdir",
-      "sec": 0,
-      "share": 0.00014364318751797155
-     },
-     {
-      "name": "sirv",
-      "sec": 0,
-      "share": 0.000020330695176573933
-     },
-     {
-      "name": "(project)",
-      "sec": 0,
-      "share": 0.0005733366733234012
-     },
-     {
-      "name": "estree-walker",
-      "sec": 0,
-      "share": 0.00040340379376675647
-     },
-     {
-      "name": "magic-string",
-      "sec": 0,
-      "share": 0.000527583384722763
-     },
-     {
-      "name": "@vitest/utils",
-      "sec": 0,
-      "share": 0.00002009085938955446
-     }
-    ]
-   }
-  },
-  {
-   "case": "browser/vp/mock/isolate=true",
-   "round": 1,
-   "wallSec": 208.55,
-   "exitCode": 1,
-   "passed": 4999,
-   "failed": 1,
-   "cpuSec": {
-    "total": 709,
-    "browser": 528
-   },
-   "mockMisses": 1,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ],
-   "profile": {
-    "files": 500,
-    "importMsP50": 1195.199999999255,
-    "importMsP90": 1316.7999999988824,
-    "requestsPerFile": 213.714,
-    "memoryCacheShare": 0,
-    "networkBusyMsP50": 1122.4000000040978,
-    "requestsPerFileByClass": {
-     "test-file": 1,
-     "src:other": 11.3,
-     "src:features": 5.4,
-     "src:ui": 196
-    },
-    "http": {
-     "requests": 115891,
-     "conditional": 9955,
-     "status": {
-      "200": 105936,
-      "304": 9955
-     },
-     "share304": 0.08589968159736304
-    },
-    "routes": {
-     "registers": 1883,
-     "registersByType": {
-      "manual": 1500,
-      "autospy": 383
-     },
-     "predicateCalls": 401580,
-     "predicateMatched": 1812,
-     "predicateMs": 593,
-     "handlerCalls": 1812,
-     "ops": {
-      "route": {
-       "n": 1883,
-       "totalMs": 10391,
-       "maxMs": 179
-      },
-      "clear": {
-       "n": 500,
-       "totalMs": 8398,
-       "maxMs": 199
-      }
-     }
-    },
-    "node": {
-     "seconds": 206,
-     "meanElu": 0.863,
-     "secondsAbove90PercentBusy": 23
-    }
-   },
-   "cpuProfile": {
-    "file": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vp_mock_isolate_true-r1/cpu/CPU.20261015.070303.204033.0.001.cpuprofile",
-    "busySec": 158.999139,
-    "byPackage": [
-     {
-      "name": "playwright-core",
-      "sec": 70.4,
-      "share": 0.4430171033819246
-     },
-     {
-      "name": "@voidzero-dev/vite-plus-core",
-      "sec": 35.7,
-      "share": 0.22468799029157008
-     },
-     {
-      "name": "node: internals",
-      "sec": 18.1,
-      "share": 0.11411648587606503
-     },
-     {
-      "name": "(native)",
-      "sec": 17.3,
-      "share": 0.10862407877567186
-     },
-     {
-      "name": "(gc)",
-      "sec": 9.4,
-      "share": 0.059094930067514394
-     },
-     {
-      "name": "(program)",
-      "sec": 4,
-      "share": 0.025292401111681493
-     },
-     {
-      "name": "@vitest/browser",
-      "sec": 1.7,
-      "share": 0.010814064848489525
-     },
-     {
-      "name": "vitest",
-      "sec": 0.6,
-      "share": 0.0036841268681335436
-     },
-     {
-      "name": "@vitest/mocker",
-      "sec": 0.6,
-      "share": 0.003525396448844921
-     },
-     {
-      "name": "magic-string",
-      "sec": 0.3,
-      "share": 0.0017100281278881642
-     },
-     {
-      "name": "estree-walker",
-      "sec": 0.3,
-      "share": 0.0015863167661555701
-     },
-     {
-      "name": "@vitest/browser-playwright",
-      "sec": 0.2,
-      "share": 0.0015145993966671732
-     },
-     {
-      "name": "ws",
-      "sec": 0.2,
-      "share": 0.0014411210113534011
-     },
-     {
-      "name": "std-env",
-      "sec": 0,
-      "share": 0.000006805068296627694
-     },
-     {
-      "name": "picomatch",
-      "sec": 0,
-      "share": 0.00008231491115181448
-     },
-     {
-      "name": "obug",
-      "sec": 0,
-      "share": 0.000013805106202493335
-     },
-     {
-      "name": "rolldown",
-      "sec": 0,
-      "share": 0.00003398760542973758
-     },
-     {
-      "name": "vite",
-      "sec": 0,
-      "share": 0.00009219546780061494
-     },
-     {
-      "name": ".vite-temp",
-      "sec": 0,
-      "share": 0.00009065457895341181
-     },
-     {
-      "name": "tinyglobby",
-      "sec": 0,
-      "share": 0.000027308323977779527
-     },
-     {
-      "name": "vite-plus",
-      "sec": 0,
-      "share": 0.0002341899474059416
-     },
-     {
-      "name": "fdir",
-      "sec": 0,
-      "share": 0.000013786238175792888
-     },
-     {
-      "name": "(project)",
-      "sec": 0,
-      "share": 0.00025346049200933096
-     },
-     {
-      "name": "@vitest/utils",
-      "sec": 0,
-      "share": 0.00003600648428668535
-     },
-     {
-      "name": "convert-source-map",
-      "sec": 0,
-      "share": 0.000006842804350028587
-     }
-    ]
-   }
-  },
-  {
-   "case": "browser/rstest/nomock/isolate=true",
-   "round": 1,
-   "wallSec": 77.57,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 94,
-    "browser": 47
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ],
-   "cpuProfile": {
-    "file": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_rstest_nomock_isolate_true-r1/cpu/CPU.20261015.070632.204583.0.001.cpuprofile",
-    "busySec": 37.302863,
-    "byPackage": [
-     {
-      "name": "playwright-core",
-      "sec": 19.2,
-      "share": 0.5138474759966816
-     },
-     {
-      "name": "node: internals",
       "sec": 7.3,
-      "share": 0.19506154259526942
-     },
-     {
-      "name": "(native)",
-      "sec": 5.5,
-      "share": 0.1486248656034793
+      "share": 0.10743323605377923
      },
      {
       "name": "(gc)",
-      "sec": 1.4,
-      "share": 0.038472730631962486
-     },
-     {
-      "name": "(program)",
-      "sec": 1.2,
-      "share": 0.03303985005118776
-     },
-     {
-      "name": "@rsbuild/core",
-      "sec": 1.1,
-      "share": 0.030726140242908432
-     },
-     {
-      "name": "@rstest/core",
-      "sec": 0.9,
-      "share": 0.024670304796712252
-     },
-     {
-      "name": "@rstest/browser",
-      "sec": 0.3,
-      "share": 0.008658531115962868
-     },
-     {
-      "name": "@rspack/core",
-      "sec": 0.2,
-      "share": 0.004228495812774478
-     },
-     {
-      "name": "pathe",
-      "sec": 0.1,
-      "share": 0.0019271711128446092
-     },
-     {
-      "name": "(project)",
-      "sec": 0,
-      "share": 0.0006542393274210614
-     },
-     {
-      "name": "figures",
-      "sec": 0,
-      "share": 0.000029541968400656005
-     },
-     {
-      "name": "human-signals",
-      "sec": 0,
-      "share": 0.000029702813963635982
-     },
-     {
-      "name": "execa",
-      "sec": 0,
-      "share": 0.000029407930431506023
-     }
-    ]
-   }
-  },
-  {
-   "case": "browser/rstest/mock/isolate=true",
-   "round": 1,
-   "wallSec": 78.27,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 95,
-    "browser": 47
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ],
-   "cpuProfile": {
-    "file": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_rstest_mock_isolate_true-r1/cpu/CPU.20261015.070749.209882.0.001.cpuprofile",
-    "busySec": 37.530264,
-    "byPackage": [
-     {
-      "name": "playwright-core",
-      "sec": 19.1,
-      "share": 0.5101163157285544
-     },
-     {
-      "name": "node: internals",
-      "sec": 7.3,
-      "share": 0.19438941330122272
-     },
-     {
-      "name": "(native)",
       "sec": 5.6,
-      "share": 0.14831385145598763
-     },
-     {
-      "name": "(gc)",
-      "sec": 1.8,
-      "share": 0.047537022388118556
+      "share": 0.081878452701148
      },
      {
       "name": "(program)",
-      "sec": 1.2,
-      "share": 0.03072149985409109
+      "sec": 1.9,
+      "share": 0.027616469214489875
      },
      {
-      "name": "@rsbuild/core",
-      "sec": 1.1,
-      "share": 0.028339315705319845
+      "name": "rolldown",
+      "sec": 1.5,
+      "share": 0.02172823753027222
      },
      {
-      "name": "@rstest/core",
-      "sec": 1,
-      "share": 0.025942156974968256
+      "name": "@vitest/browser",
+      "sec": 1.5,
+      "share": 0.02160642025084579
      },
      {
-      "name": "@rstest/browser",
+      "name": "vitest",
+      "sec": 0.4,
+      "share": 0.005193381222968533
+     },
+     {
+      "name": "@vitest/mocker",
       "sec": 0.3,
-      "share": 0.007119880638196417
-     },
-     {
-      "name": "@rspack/core",
-      "sec": 0.2,
-      "share": 0.004451207697339939
-     },
-     {
-      "name": "pathe",
-      "sec": 0.1,
-      "share": 0.0022904448527193946
-     },
-     {
-      "name": "@rspack/binding",
-      "sec": 0,
-      "share": 0.00002867019533888704
-     },
-     {
-      "name": "(project)",
-      "sec": 0,
-      "share": 0.0006055379733006941
-     },
-     {
-      "name": "figures",
-      "sec": 0,
-      "share": 0.000028963292131384953
-     },
-     {
-      "name": "human-signals",
-      "sec": 0,
-      "share": 0.00002864355017593268
-     },
-     {
-      "name": "signal-exit",
-      "sec": 0,
-      "share": 0.00002877677599070446
-     },
-     {
-      "name": "convert-source-map",
-      "sec": 0,
-      "share": 0.000028936646968430596
+      "share": 0.004266424420389126
      },
      {
       "name": "ws",
+      "sec": 0.2,
+      "share": 0.0022227137664892426
+     },
+     {
+      "name": "magic-string",
+      "sec": 0.2,
+      "share": 0.0028662232742875165
+     },
+     {
+      "name": "(project)",
+      "sec": 0.1,
+      "share": 0.000870931133982442
+     },
+     {
+      "name": "estree-walker",
+      "sec": 0.1,
+      "share": 0.0009338884187203684
+     },
+     {
+      "name": "@vitest/browser-playwright",
+      "sec": 0.1,
+      "share": 0.002008993830685407
+     },
+     {
+      "name": "obug",
       "sec": 0,
-      "share": 0.000029362969575700293
+      "share": 0.000015669564454249483
+     },
+     {
+      "name": "picomatch",
+      "sec": 0,
+      "share": 0.00023674699959414801
+     },
+     {
+      "name": "fdir",
+      "sec": 0,
+      "share": 0.000028592916581465552
+     },
+     {
+      "name": "tinyglobby",
+      "sec": 0,
+      "share": 0.0000275355514074206
+     },
+     {
+      "name": ".vite-temp",
+      "sec": 0,
+      "share": 0.00011412201065976826
+     },
+     {
+      "name": "@vitest/utils",
+      "sec": 0,
+      "share": 0.00003147129955525459
      }
     ]
    }
@@ -1129,67 +510,90 @@
   {
    "case": "browser/uf/nomock/isolate=true",
    "round": 1,
-   "wallSec": 103.56,
+   "wallSec": 54.54,
    "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/wlvz2sfxhhrfp6gh916jxsk0b27jgj65-nodejs-26.14.0/bin/node",
+    "scripts/uf.ts",
+    "test",
+    "--browser",
+    "--color",
+    "never",
+    "-j",
+    "3",
+    "fixture/js/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "UF_BROWSER": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/host/uf/chromium.sh",
+    "REPRO_CHROMIUM": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
    "passed": 5000,
    "failed": 0,
    "cpuSec": {
-    "total": 383,
-    "browser": 338
+    "total": 200,
+    "browser": 182
    },
    "mockMisses": 0,
    "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ],
-   "cpuProfile": {
-    "file": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_uf_nomock_isolate_true-r1/cpu/CPU.20261015.070908.215234.0.001.cpuprofile",
-    "busySec": 103.483704,
-    "byPackage": [
-     {
-      "name": "node: internals",
-      "sec": 103.4,
-      "share": 0.999623013107455
-     },
-     {
-      "name": "(native)",
-      "sec": 0,
-      "share": 0.00011550610905848519
-     },
-     {
-      "name": "(project)",
-      "sec": 0,
-      "share": 0.00022992025874914567
-     },
-     {
-      "name": "(gc)",
-      "sec": 0,
-      "share": 0.0000315605247373055
-     }
-    ]
-   }
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
   },
   {
-   "case": "browser/vitest/mock/isolate=true/parallel-imports",
+   "case": "browser/vitest/mock/isolate=true/route-mocks",
    "round": 1,
-   "wallSec": 198.52,
-   "exitCode": 1,
-   "passed": 4999,
-   "failed": 1,
-   "cpuSec": {
-    "total": 686,
-    "browser": 521
+   "wallSec": 89.99,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "REPRO_IMPORT_MAP_MOCKS": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser",
+    "NODE_OPTIONS": "--cpu-prof --cpu-prof-dir=/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vitest_mock_isolate_true_route-mocks-r1/cpu",
+    "REPRO_PROF_DIR": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vitest_mock_isolate_true_route-mocks-r1"
    },
-   "mockMisses": 1,
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 297,
+    "browser": 210
+   },
+   "mockMisses": 0,
    "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
    ],
    "profile": {
+    "mocking": {
+     "importMaps": 0,
+     "providerRoutes": 1883,
+     "serverRegistry": 0
+    },
     "files": 500,
-    "importMsP50": 1097.9000000003725,
-    "importMsP90": 1243.300000000745,
-    "requestsPerFile": 213.714,
+    "importMsP50": 477.29999999981374,
+    "importMsP90": 565.5999999996275,
+    "requestsPerFile": 213.704,
     "memoryCacheShare": 0,
-    "networkBusyMsP50": 1058.9000000003725,
+    "networkBusyMsP50": 425.6000000005588,
     "requestsPerFileByClass": {
      "test-file": 1,
      "src:other": 11.3,
@@ -1197,13 +601,13 @@
      "src:ui": 196
     },
     "http": {
-     "requests": 115391,
-     "conditional": 9458,
+     "requests": 112927,
+     "conditional": 94108,
      "status": {
-      "200": 105933,
-      "304": 9458
+      "200": 18979,
+      "304": 93948
      },
-     "share304": 0.08196479794784689
+     "share304": 0.8319356752592383
     },
     "routes": {
      "registers": 1883,
@@ -1211,681 +615,975 @@
       "manual": 1500,
       "autospy": 383
      },
-     "predicateCalls": 401480,
-     "predicateMatched": 1812,
-     "predicateMs": 601,
-     "handlerCalls": 1812,
+     "predicateCalls": 401596,
+     "predicateMatched": 1813,
+     "predicateMs": 287,
+     "handlerCalls": 1813,
      "ops": {
       "route": {
        "n": 1883,
-       "totalMs": 10268,
-       "maxMs": 164
+       "totalMs": 3350,
+       "maxMs": 31
       },
       "clear": {
        "n": 500,
-       "totalMs": 8877,
-       "maxMs": 230
+       "totalMs": 846,
+       "maxMs": 21
       }
      }
     },
     "node": {
-     "seconds": 196,
-     "meanElu": 0.857,
-     "secondsAbove90PercentBusy": 25
+     "seconds": 89,
+     "meanElu": 0.881,
+     "secondsAbove90PercentBusy": 15
     }
    },
    "cpuProfile": {
-    "file": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vitest_mock_isolate_true_parallel-imports-r1/cpu/CPU.20261015.071051.215720.0.001.cpuprofile",
-    "busySec": 148.708149,
+    "file": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vitest_mock_isolate_true_route-mocks-r1/cpu/CPU.20261201.173310.320144.0.001.cpuprofile",
+    "busySec": 70.467026,
     "byPackage": [
      {
       "name": "playwright-core",
-      "sec": 72.8,
-      "share": 0.48943565964229707
-     },
-     {
-      "name": "vite",
-      "sec": 20.2,
-      "share": 0.13567479076079414
+      "sec": 34,
+      "share": 0.4829770167964801
      },
      {
       "name": "node: internals",
-      "sec": 18.2,
-      "share": 0.12269191784506712
+      "sec": 8.5,
+      "share": 0.12127930586995399
      },
      {
       "name": "(native)",
-      "sec": 17.3,
-      "share": 0.11614701760560546
-     },
-     {
-      "name": "(gc)",
-      "sec": 8.4,
-      "share": 0.056350166795499555
-     },
-     {
-      "name": "(program)",
-      "sec": 4.6,
-      "share": 0.030720912274955423
-     },
-     {
-      "name": "rolldown",
-      "sec": 3.1,
-      "share": 0.020822739176183276
-     },
-     {
-      "name": "@vitest/browser",
-      "sec": 1.6,
-      "share": 0.010659234283119212
-     },
-     {
-      "name": "vitest",
-      "sec": 0.6,
-      "share": 0.0042005431726542435
-     },
-     {
-      "name": "@vitest/mocker",
-      "sec": 0.5,
-      "share": 0.003420377453558379
-     },
-     {
-      "name": "picomatch",
-      "sec": 0.3,
-      "share": 0.0019524552080868143
-     },
-     {
-      "name": "@vitest/browser-playwright",
-      "sec": 0.3,
-      "share": 0.00177973434394641
-     },
-     {
-      "name": "estree-walker",
-      "sec": 0.3,
-      "share": 0.00210005303744316
-     },
-     {
-      "name": "magic-string",
-      "sec": 0.3,
-      "share": 0.00185157304324997
-     },
-     {
-      "name": "ws",
-      "sec": 0.2,
-      "share": 0.0014475131420000392
-     },
-     {
-      "name": "(project)",
-      "sec": 0.1,
-      "share": 0.0003557572356038135
-     },
-     {
-      "name": "tinyglobby",
-      "sec": 0,
-      "share": 0.0001766614686327647
-     },
-     {
-      "name": "fdir",
-      "sec": 0,
-      "share": 0.0000754632484868062
-     },
-     {
-      "name": ".vite-temp",
-      "sec": 0,
-      "share": 0.00010456051066845032
-     },
-     {
-      "name": "@vitest/utils",
-      "sec": 0,
-      "share": 0.00003286975214787994
-     }
-    ]
-   }
-  },
-  {
-   "case": "browser/vitest/mock/isolate=true/keep-cache",
-   "round": 1,
-   "wallSec": 163.08,
-   "exitCode": 1,
-   "passed": 4998,
-   "failed": 2,
-   "cpuSec": {
-    "total": 552,
-    "browser": 408
-   },
-   "mockMisses": 2,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ],
-   "profile": {
-    "files": 500,
-    "importMsP50": 923.2999999988824,
-    "importMsP90": 1061.5,
-    "requestsPerFile": 213.724,
-    "memoryCacheShare": 0,
-    "networkBusyMsP50": 851.7999999988824,
-    "requestsPerFileByClass": {
-     "test-file": 1,
-     "src:other": 11.3,
-     "src:features": 5.4,
-     "src:ui": 196
-    },
-    "http": {
-     "requests": 115397,
-     "conditional": 112285,
-     "status": {
-      "200": 3218,
-      "304": 112179
-     },
-     "share304": 0.9721136598005148
-    },
-    "routes": {
-     "registers": 1883,
-     "registersByType": {
-      "manual": 1500,
-      "autospy": 383
-     },
-     "predicateCalls": 401594,
-     "predicateMatched": 1811,
-     "predicateMs": 559,
-     "handlerCalls": 1811,
-     "ops": {
-      "route": {
-       "n": 1883,
-       "totalMs": 9320,
-       "maxMs": 164
-      },
-      "clear": {
-       "n": 500,
-       "totalMs": 6176,
-       "maxMs": 125
-      }
-     }
-    },
-    "node": {
-     "seconds": 161,
-     "meanElu": 0.866,
-     "secondsAbove90PercentBusy": 14
-    }
-   },
-   "cpuProfile": {
-    "file": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vitest_mock_isolate_true_keep-cache-r1/cpu/CPU.20261015.071410.216260.0.001.cpuprofile",
-    "busySec": 125.311097,
-    "byPackage": [
-     {
-      "name": "playwright-core",
-      "sec": 65.1,
-      "share": 0.519629829750832
-     },
-     {
-      "name": "node: internals",
-      "sec": 15.2,
-      "share": 0.12104418812964346
+      "sec": 8.1,
+      "share": 0.11469608494617042
      },
      {
       "name": "vite",
-      "sec": 15.1,
-      "share": 0.1203999115896336
-     },
-     {
-      "name": "(native)",
-      "sec": 13.7,
-      "share": 0.10952101073698206
+      "sec": 7.9,
+      "share": 0.11162041945689605
      },
      {
       "name": "(gc)",
-      "sec": 6.9,
-      "share": 0.05475611629191946
+      "sec": 5.8,
+      "share": 0.08192491336302457
      },
      {
       "name": "(program)",
-      "sec": 3.3,
-      "share": 0.026396010243210942
+      "sec": 2,
+      "share": 0.02796333422670626
      },
      {
       "name": "rolldown",
-      "sec": 2.4,
-      "share": 0.019344296379433978
+      "sec": 1.4,
+      "share": 0.01941141946305496
      },
      {
       "name": "@vitest/browser",
       "sec": 1.4,
-      "share": 0.011032765916972222
+      "share": 0.020426674456220133
      },
      {
       "name": "vitest",
-      "sec": 0.6,
-      "share": 0.004841558445538147
+      "sec": 0.4,
+      "share": 0.006105153352150834
      },
      {
       "name": "@vitest/mocker",
-      "sec": 0.6,
-      "share": 0.0045804243498083815
-     },
-     {
-      "name": "@vitest/browser-playwright",
       "sec": 0.3,
-      "share": 0.002032102551939195
+      "share": 0.004162954173771999
      },
      {
       "name": "ws",
       "sec": 0.2,
-      "share": 0.001786154661147049
-     },
-     {
-      "name": "estree-walker",
-      "sec": 0.2,
-      "share": 0.001942333965841828
+      "share": 0.002333971068964937
      },
      {
       "name": "magic-string",
       "sec": 0.2,
-      "share": 0.0018186817086119674
-     },
-     {
-      "name": "std-env",
-      "sec": 0,
-      "share": 0.000008690371611701715
-     },
-     {
-      "name": "tinyrainbow",
-      "sec": 0,
-      "share": 0.000008706331890143775
-     },
-     {
-      "name": "pngjs",
-      "sec": 0,
-      "share": 0.000008746232586248927
-     },
-     {
-      "name": "picomatch",
-      "sec": 0,
-      "share": 0.000234560232123736
-     },
-     {
-      "name": "tinyglobby",
-      "sec": 0,
-      "share": 0.000024562868522330467
-     },
-     {
-      "name": "fdir",
-      "sec": 0,
-      "share": 0.00005433676795599355
-     },
-     {
-      "name": "sirv",
-      "sec": 0,
-      "share": 0.000008538748966502145
-     },
-     {
-      "name": "(project)",
-      "sec": 0,
-      "share": 0.00036224245966021666
-     },
-     {
-      "name": ".vite-temp",
-      "sec": 0,
-      "share": 0.00010904860245537552
-     },
-     {
-      "name": "@vitest/utils",
-      "sec": 0,
-      "share": 0.000046484310962499996
-     },
-     {
-      "name": "convert-source-map",
-      "sec": 0,
-      "share": 0.000008698351750922745
-     }
-    ]
-   }
-  },
-  {
-   "case": "browser/vitest/mock/isolate=true/parallel-imports+keep-cache",
-   "round": 1,
-   "wallSec": 162.53,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 560,
-    "browser": 415
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ],
-   "profile": {
-    "files": 500,
-    "importMsP50": 859.0999999996275,
-    "importMsP90": 1020.5999999996275,
-    "requestsPerFile": 213.704,
-    "memoryCacheShare": 0,
-    "networkBusyMsP50": 802.2999999988824,
-    "requestsPerFileByClass": {
-     "test-file": 1,
-     "src:other": 11.3,
-     "src:features": 5.4,
-     "src:ui": 196
-    },
-    "http": {
-     "requests": 115385,
-     "conditional": 112289,
-     "status": {
-      "200": 3199,
-      "304": 112186
-     },
-     "share304": 0.9722754257485808
-    },
-    "routes": {
-     "registers": 1883,
-     "registersByType": {
-      "manual": 1500,
-      "autospy": 383
-     },
-     "predicateCalls": 401435,
-     "predicateMatched": 1813,
-     "predicateMs": 560,
-     "handlerCalls": 1813,
-     "ops": {
-      "route": {
-       "n": 1883,
-       "totalMs": 13204,
-       "maxMs": 127
-      },
-      "clear": {
-       "n": 500,
-       "totalMs": 10363,
-       "maxMs": 152
-      }
-     }
-    },
-    "node": {
-     "seconds": 160,
-     "meanElu": 0.882,
-     "secondsAbove90PercentBusy": 41
-    }
-   },
-   "cpuProfile": {
-    "file": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vitest_mock_isolate_true_parallel-imports_keep-cache-r1/cpu/CPU.20261015.071653.216751.0.001.cpuprofile",
-    "busySec": 128.556658,
-    "byPackage": [
-     {
-      "name": "playwright-core",
-      "sec": 66.4,
-      "share": 0.5167213976579883
-     },
-     {
-      "name": "node: internals",
-      "sec": 15.5,
-      "share": 0.12086713548511817
-     },
-     {
-      "name": "vite",
-      "sec": 15.5,
-      "share": 0.1206001325890099
-     },
-     {
-      "name": "(native)",
-      "sec": 14.1,
-      "share": 0.1096330615564073
-     },
-     {
-      "name": "(gc)",
-      "sec": 7.5,
-      "share": 0.0582015363218294
-     },
-     {
-      "name": "(program)",
-      "sec": 3.2,
-      "share": 0.02518507442842828
-     },
-     {
-      "name": "rolldown",
-      "sec": 2.6,
-      "share": 0.020312429092548438
-     },
-     {
-      "name": "@vitest/browser",
-      "sec": 1.6,
-      "share": 0.01208078231156258
-     },
-     {
-      "name": "vitest",
-      "sec": 0.6,
-      "share": 0.004335240264257648
-     },
-     {
-      "name": "@vitest/mocker",
-      "sec": 0.5,
-      "share": 0.003842554774564846
-     },
-     {
-      "name": "magic-string",
-      "sec": 0.3,
-      "share": 0.0021119870742128347
+      "share": 0.002947591402537692
      },
      {
       "name": "@vitest/browser-playwright",
-      "sec": 0.2,
-      "share": 0.0016275391975419896
-     },
-     {
-      "name": "estree-walker",
-      "sec": 0.2,
-      "share": 0.0019157389732393324
-     },
-     {
-      "name": "ws",
-      "sec": 0.2,
-      "share": 0.0017925403754662011
-     },
-     {
-      "name": "(project)",
       "sec": 0.1,
-      "share": 0.0003955298837964503
+      "share": 0.0019436608549366053
+     },
+     {
+      "name": "estree-walker",
+      "sec": 0.1,
+      "share": 0.0009770243461104772
      },
      {
       "name": "obug",
       "sec": 0,
-      "share": 0.000008556538549718678
-     },
-     {
-      "name": "tinyrainbow",
-      "sec": 0,
-      "share": 0.0000085176451926745
+      "share": 0.000015283744201153033
      },
      {
       "name": "picomatch",
       "sec": 0,
-      "share": 0.00014830037040944235
-     },
-     {
-      "name": "tinyglobby",
-      "sec": 0,
-      "share": 0.000025086215293493394
+      "share": 0.0003433520807306385
      },
      {
       "name": "fdir",
       "sec": 0,
-      "share": 0.0000767210361053412
+      "share": 0.00007396367203009249
+     },
+     {
+      "name": "tinyglobby",
+      "sec": 0,
+      "share": 0.000015085069717572585
+     },
+     {
+      "name": "(project)",
+      "sec": 0,
+      "share": 0.0005736158072003777
      },
      {
       "name": ".vite-temp",
       "sec": 0,
-      "share": 0.00011013820847769704
+      "share": 0.00019411916149263912
+     },
+     {
+      "name": "@vitest/utils",
+      "sec": 0,
+      "share": 0.000015056687648489663
      }
     ]
    }
   },
   {
-   "case": "browser/vitest/mock/isolate=true/pr11083",
+   "case": "browser/vitest/mixed/isolate=true/route-mocks",
    "round": 1,
-   "wallSec": 177.19,
+   "wallSec": 85.18,
    "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mixed/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "REPRO_IMPORT_MAP_MOCKS": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser",
+    "NODE_OPTIONS": "--cpu-prof --cpu-prof-dir=/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vitest_mixed_isolate_true_route-mocks-r1/cpu",
+    "REPRO_PROF_DIR": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vitest_mixed_isolate_true_route-mocks-r1"
+   },
+   "unsetVariables": [],
    "passed": 5000,
    "failed": 0,
    "cpuSec": {
-    "total": 599,
-    "browser": 446
+    "total": 282,
+    "browser": 213
    },
    "mockMisses": 0,
    "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
    ],
    "profile": {
+    "mocking": {
+     "importMaps": 0,
+     "providerRoutes": 936,
+     "serverRegistry": 0
+    },
     "files": 500,
-    "importMsP50": 917.7000000011176,
-    "importMsP90": 1176.300000000745,
-    "requestsPerFile": 213.704,
+    "importMsP50": 401.80000000074506,
+    "importMsP90": 569.5999999996275,
+    "requestsPerFile": 217.962,
     "memoryCacheShare": 0,
-    "networkBusyMsP50": 846.7999999970198,
+    "networkBusyMsP50": 387.20000000018626,
     "requestsPerFileByClass": {
      "test-file": 1,
-     "src:other": 11.3,
+     "src:other": 15.6,
      "src:features": 5.4,
      "src:ui": 196
     },
     "http": {
-     "requests": 115397,
-     "conditional": 60461,
+     "requests": 115806,
+     "conditional": 95454,
      "status": {
-      "200": 55032,
-      "304": 60365
+      "200": 20448,
+      "304": 95358
      },
-     "share304": 0.5231071864953162
+     "share304": 0.8234288378840474
     },
     "routes": {
-     "registers": 1883,
+     "registers": 936,
      "registersByType": {
-      "manual": 1500,
-      "autospy": 383
+      "manual": 750,
+      "autospy": 186
      },
-     "predicateCalls": 401584,
-     "predicateMatched": 1813,
-     "predicateMs": 559,
-     "handlerCalls": 1813,
+     "predicateCalls": 201779,
+     "predicateMatched": 907,
+     "predicateMs": 152,
+     "handlerCalls": 907,
      "ops": {
       "route": {
-       "n": 1883,
-       "totalMs": 4965,
-       "maxMs": 30
+       "n": 936,
+       "totalMs": 1664,
+       "maxMs": 22
       },
       "clear": {
-       "n": 500,
-       "totalMs": 2177,
-       "maxMs": 36
+       "n": 250,
+       "totalMs": 418,
+       "maxMs": 19
       }
      }
     },
     "node": {
-     "seconds": 175,
-     "meanElu": 0.858,
-     "secondsAbove90PercentBusy": 13
+     "seconds": 84,
+     "meanElu": 0.795,
+     "secondsAbove90PercentBusy": 8
     }
    },
    "cpuProfile": {
-    "file": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vitest_mock_isolate_true_pr11083-r1/cpu/CPU.20261015.071935.217245.0.001.cpuprofile",
-    "busySec": 134.239928,
+    "file": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vitest_mixed_isolate_true_route-mocks-r1/cpu/CPU.20261201.173440.320460.0.001.cpuprofile",
+    "busySec": 55.666753,
     "byPackage": [
      {
       "name": "playwright-core",
-      "sec": 67.2,
-      "share": 0.500255862771321
-     },
-     {
-      "name": "vite",
-      "sec": 18.1,
-      "share": 0.13502079649506368
+      "sec": 23.4,
+      "share": 0.4209119759508876
      },
      {
       "name": "node: internals",
-      "sec": 16.3,
-      "share": 0.12120568181472803
+      "sec": 8.6,
+      "share": 0.1550407834996232
      },
      {
       "name": "(native)",
-      "sec": 16,
-      "share": 0.11888483730414397
+      "sec": 7.5,
+      "share": 0.13453665961080935
+     },
+     {
+      "name": "vite",
+      "sec": 5.8,
+      "share": 0.10390009634655717
      },
      {
       "name": "(gc)",
-      "sec": 7,
-      "share": 0.05248927874871923
+      "sec": 4.2,
+      "share": 0.07569248739907643
      },
      {
       "name": "(program)",
-      "sec": 3.8,
-      "share": 0.02799429391827445
+      "sec": 2.1,
+      "share": 0.0376974924332303
      },
      {
       "name": "rolldown",
-      "sec": 2.3,
-      "share": 0.017382048953423157
+      "sec": 1.6,
+      "share": 0.028251764567622618
      },
      {
       "name": "@vitest/browser",
-      "sec": 1.5,
-      "share": 0.011176652299753915
+      "sec": 1.3,
+      "share": 0.02399177117443872
      },
      {
       "name": "vitest",
-      "sec": 0.6,
-      "share": 0.0043998161262422605
+      "sec": 0.4,
+      "share": 0.0073507251267197135
      },
      {
       "name": "@vitest/mocker",
-      "sec": 0.5,
-      "share": 0.0037580696556988617
+      "sec": 0.2,
+      "share": 0.0032571147090256908
      },
      {
       "name": "ws",
       "sec": 0.2,
-      "share": 0.0016244272717428753
+      "share": 0.0028127022246115197
      },
      {
       "name": "@vitest/browser-playwright",
-      "sec": 0.2,
-      "share": 0.0017396984897071757
+      "sec": 0.1,
+      "share": 0.0011973035323256595
      },
      {
-      "name": "estree-walker",
-      "sec": 0.2,
-      "share": 0.0015908679569613595
+      "name": "(project)",
+      "sec": 0.1,
+      "share": 0.0011977167053375648
      },
      {
       "name": "magic-string",
-      "sec": 0.2,
-      "share": 0.0018469393100389625
+      "sec": 0.1,
+      "share": 0.0023608346619390574
      },
      {
-      "name": "fdir",
+      "name": "estree-walker",
+      "sec": 0.1,
+      "share": 0.0009499386465023386
+     },
+     {
+      "name": "std-env",
       "sec": 0,
-      "share": 0.00005950539544389505
+      "share": 0.00001799997208387563
+     },
+     {
+      "name": "obug",
+      "sec": 0,
+      "share": 0.000019095778767624544
+     },
+     {
+      "name": "tinyrainbow",
+      "sec": 0,
+      "share": 0.000018844282151682174
+     },
+     {
+      "name": "pngjs",
+      "sec": 0,
+      "share": 0.00001949098773553399
      },
      {
       "name": ".vite-temp",
       "sec": 0,
-      "share": 0.0001365540064949975
+      "share": 0.00021337691458310853
      },
      {
       "name": "picomatch",
       "sec": 0,
-      "share": 0.00011047383756046114
+      "share": 0.00033380786553151396
      },
      {
       "name": "tinyglobby",
       "sec": 0,
-      "share": 0.00002399435136764972
+      "share": 0.00004156879780647526
      },
      {
       "name": "sirv",
       "sec": 0,
-      "share": 0.000008216631343842795
+      "share": 0.000019149670899612198
+     },
+     {
+      "name": "fdir",
+      "sec": 0,
+      "share": 0.0000901615368153411
+     },
+     {
+      "name": "@vitest/utils",
+      "sec": 0,
+      "share": 0.0000771376049183253
+     }
+    ]
+   }
+  },
+  {
+   "case": "browser/rstest/nomock/isolate=true",
+   "round": 1,
+   "wallSec": 53.71,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser",
+    "NODE_OPTIONS": "--cpu-prof --cpu-prof-dir=/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_rstest_nomock_isolate_true-r1/cpu"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 62,
+    "browser": 29
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ],
+   "cpuProfile": {
+    "file": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_rstest_nomock_isolate_true-r1/cpu/CPU.20261201.173605.320771.0.001.cpuprofile",
+    "busySec": 25.637605,
+    "byPackage": [
+     {
+      "name": "playwright-core",
+      "sec": 10.5,
+      "share": 0.4110161616110397
+     },
+     {
+      "name": "node: internals",
+      "sec": 5.8,
+      "share": 0.22636451415801126
+     },
+     {
+      "name": "(native)",
+      "sec": 5.2,
+      "share": 0.20225847929243002
+     },
+     {
+      "name": "(gc)",
+      "sec": 1.3,
+      "share": 0.04911211480167512
+     },
+     {
+      "name": "(program)",
+      "sec": 0.9,
+      "share": 0.03328953699068224
+     },
+     {
+      "name": "@rstest/core",
+      "sec": 0.8,
+      "share": 0.02933366825801396
+     },
+     {
+      "name": "@rsbuild/core",
+      "sec": 0.7,
+      "share": 0.028973182167367037
+     },
+     {
+      "name": "@rstest/browser",
+      "sec": 0.3,
+      "share": 0.011637436492215244
+     },
+     {
+      "name": "@rspack/core",
+      "sec": 0.1,
+      "share": 0.002916419064885351
+     },
+     {
+      "name": "pathe",
+      "sec": 0.1,
+      "share": 0.00438859246017715
+     },
+     {
+      "name": "@rspack/binding",
+      "sec": 0,
+      "share": 0.00004212561976830519
      },
      {
       "name": "(project)",
       "sec": 0,
-      "share": 0.0002919846619703193
+      "share": 0.0005840249118433644
+     },
+     {
+      "name": "figures",
+      "sec": 0,
+      "share": 0.000041969598954348505
+     },
+     {
+      "name": "human-signals",
+      "sec": 0,
+      "share": 0.00004177457293690265
+     }
+    ]
+   }
+  },
+  {
+   "case": "browser/rstest/mock/isolate=true",
+   "round": 1,
+   "wallSec": 54.1,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser",
+    "NODE_OPTIONS": "--cpu-prof --cpu-prof-dir=/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_rstest_mock_isolate_true-r1/cpu"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 62.5,
+    "browser": 28
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ],
+   "cpuProfile": {
+    "file": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_rstest_mock_isolate_true-r1/cpu/CPU.20261201.173659.326848.0.001.cpuprofile",
+    "busySec": 26.342257,
+    "byPackage": [
+     {
+      "name": "playwright-core",
+      "sec": 10.5,
+      "share": 0.39855339654457095
+     },
+     {
+      "name": "node: internals",
+      "sec": 6.2,
+      "share": 0.23387236712480636
+     },
+     {
+      "name": "(native)",
+      "sec": 5.2,
+      "share": 0.1981211784548302
+     },
+     {
+      "name": "(gc)",
+      "sec": 1.3,
+      "share": 0.05101836945862308
+     },
+     {
+      "name": "(program)",
+      "sec": 1,
+      "share": 0.038021001769134664
+     },
+     {
+      "name": "@rstest/core",
+      "sec": 0.8,
+      "share": 0.02974832414701595
+     },
+     {
+      "name": "@rsbuild/core",
+      "sec": 0.8,
+      "share": 0.030337909162453314
+     },
+     {
+      "name": "@rstest/browser",
+      "sec": 0.3,
+      "share": 0.011785588455841123
+     },
+     {
+      "name": "@rspack/core",
+      "sec": 0.1,
+      "share": 0.0031892483624315106
+     },
+     {
+      "name": "pathe",
+      "sec": 0.1,
+      "share": 0.004825934239423752
+     },
+     {
+      "name": "(project)",
+      "sec": 0,
+      "share": 0.000405394268228421
+     },
+     {
+      "name": "figures",
+      "sec": 0,
+      "share": 0.00004046729936618567
+     },
+     {
+      "name": "human-signals",
+      "sec": 0,
+      "share": 0.00004054322300477138
+     },
+     {
+      "name": "ws",
+      "sec": 0,
+      "share": 0.00004027749026972138
+     }
+    ]
+   }
+  },
+  {
+   "case": "browser/vitest/nomock/isolate=true",
+   "round": 1,
+   "wallSec": 23.2,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser",
+    "NODE_OPTIONS": "--cpu-prof --cpu-prof-dir=/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vitest_nomock_isolate_true-r1/cpu",
+    "REPRO_PROF_DIR": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vitest_nomock_isolate_true-r1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 79,
+    "browser": 61
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ],
+   "profile": {
+    "mocking": {
+     "importMaps": 0,
+     "providerRoutes": 0,
+     "serverRegistry": 0
+    },
+    "files": 500,
+    "importMsP50": 57.90000000037253,
+    "importMsP90": 78.90000000037253,
+    "requestsPerFile": 222.166,
+    "memoryCacheShare": 0.9751447116120379,
+    "networkBusyMsP50": 7.6000000005587935,
+    "requestsPerFileByClass": {
+     "test-file": 1,
+     "src:other": 19.8,
+     "src:features": 5.4,
+     "src:ui": 196
+    },
+    "http": {
+     "requests": 4842,
+     "conditional": 1506,
+     "status": {
+      "200": 3336,
+      "304": 1506
+     },
+     "share304": 0.3110285006195787
+    },
+    "routes": {
+     "registers": 0,
+     "registersByType": {},
+     "predicateCalls": 0,
+     "predicateMatched": 0,
+     "predicateMs": 0,
+     "handlerCalls": 0,
+     "ops": {}
+    },
+    "node": {
+     "seconds": 22,
+     "meanElu": 0.802,
+     "secondsAbove90PercentBusy": 2
+    }
+   },
+   "cpuProfile": {
+    "file": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vitest_nomock_isolate_true-r1/cpu/CPU.20261201.173753.332921.0.001.cpuprofile",
+    "busySec": 14.693282,
+    "byPackage": [
+     {
+      "name": "playwright-core",
+      "sec": 4.8,
+      "share": 0.32827049804121367
+     },
+     {
+      "name": "node: internals",
+      "sec": 3.4,
+      "share": 0.23445953055280638
+     },
+     {
+      "name": "(native)",
+      "sec": 1.9,
+      "share": 0.125934900044796
+     },
+     {
+      "name": "vite",
+      "sec": 1.1,
+      "share": 0.07209042880957434
+     },
+     {
+      "name": "rolldown",
+      "sec": 1,
+      "share": 0.0700652856182846
+     },
+     {
+      "name": "(gc)",
+      "sec": 0.7,
+      "share": 0.05024180438379935
+     },
+     {
+      "name": "(program)",
+      "sec": 0.6,
+      "share": 0.04413282206112971
+     },
+     {
+      "name": "@vitest/browser",
+      "sec": 0.6,
+      "share": 0.03845587391571196
+     },
+     {
+      "name": "vitest",
+      "sec": 0.3,
+      "share": 0.0221363069190396
+     },
+     {
+      "name": "ws",
+      "sec": 0.1,
+      "share": 0.005742556360110696
+     },
+     {
+      "name": "std-env",
+      "sec": 0,
+      "share": 0.00007255016272062293
+     },
+     {
+      "name": "obug",
+      "sec": 0,
+      "share": 0.00007261822103461977
+     },
+     {
+      "name": "@vitest/browser-playwright",
+      "sec": 0,
+      "share": 0.00021234193967011592
+     },
+     {
+      "name": "picomatch",
+      "sec": 0,
+      "share": 0.0006453969916319581
+     },
+     {
+      "name": "fdir",
+      "sec": 0,
+      "share": 0.0002178546631038593
+     },
+     {
+      "name": "sirv",
+      "sec": 0,
+      "share": 0.00007261822103461977
+     },
+     {
+      "name": "(project)",
+      "sec": 0,
+      "share": 0.0018343757371566134
+     },
+     {
+      "name": "@vitest/mocker",
+      "sec": 0,
+      "share": 0.002524963449282468
+     },
+     {
+      "name": "magic-string",
+      "sec": 0,
+      "share": 0.0015720789950128228
+     },
+     {
+      "name": ".vite-temp",
+      "sec": 0,
+      "share": 0.0003682635370368581
+     },
+     {
+      "name": "estree-walker",
+      "sec": 0,
+      "share": 0.0008041770381865672
+     },
+     {
+      "name": "@vitest/utils",
+      "sec": 0,
+      "share": 0.00007275433766261343
+     }
+    ]
+   }
+  },
+  {
+   "case": "browser/vitest/mock/isolate=true",
+   "round": 1,
+   "wallSec": 25.56,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser",
+    "NODE_OPTIONS": "--cpu-prof --cpu-prof-dir=/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vitest_mock_isolate_true-r1/cpu",
+    "REPRO_PROF_DIR": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vitest_mock_isolate_true-r1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 84,
+    "browser": 62
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ],
+   "profile": {
+    "mocking": {
+     "importMaps": 1883,
+     "providerRoutes": 0,
+     "serverRegistry": 0
+    },
+    "files": 500,
+    "importMsP50": 77.3999999994412,
+    "importMsP90": 97.29999999981374,
+    "requestsPerFile": 213.704,
+    "memoryCacheShare": 0.9621251824954142,
+    "networkBusyMsP50": 23.200000000186265,
+    "requestsPerFileByClass": {
+     "test-file": 1,
+     "virtual": 3,
+     "src:features": 4.4,
+     "src:ui": 195.4,
+     "src:other": 9.3,
+     "automock": 0.6
+    },
+    "http": {
+     "requests": 6128,
+     "conditional": 2854,
+     "status": {
+      "200": 3274,
+      "304": 2854
+     },
+     "share304": 0.46573107049608353
+    },
+    "routes": {
+     "registers": 0,
+     "registersByType": {},
+     "predicateCalls": 0,
+     "predicateMatched": 0,
+     "predicateMs": 0,
+     "handlerCalls": 0,
+     "ops": {
+      "clear": {
+       "n": 500,
+       "totalMs": 0,
+       "maxMs": 0
+      }
+     }
+    },
+    "node": {
+     "seconds": 24,
+     "meanElu": 0.836,
+     "secondsAbove90PercentBusy": 2
+    }
+   },
+   "cpuProfile": {
+    "file": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vitest_mock_isolate_true-r1/cpu/CPU.20261201.173816.333117.0.001.cpuprofile",
+    "busySec": 17.73218,
+    "byPackage": [
+     {
+      "name": "playwright-core",
+      "sec": 5,
+      "share": 0.2819883962378004
+     },
+     {
+      "name": "node: internals",
+      "sec": 3.4,
+      "share": 0.1930921071182449
+     },
+     {
+      "name": "(native)",
+      "sec": 2.2,
+      "share": 0.12163106848678504
+     },
+     {
+      "name": "vite",
+      "sec": 1.9,
+      "share": 0.1083625363604475
+     },
+     {
+      "name": "rolldown",
+      "sec": 1.7,
+      "share": 0.09380126978183168
+     },
+     {
+      "name": "(program)",
+      "sec": 0.9,
+      "share": 0.04994349256549392
+     },
+     {
+      "name": "(gc)",
+      "sec": 0.8,
+      "share": 0.045417427524421704
+     },
+     {
+      "name": "@vitest/browser",
+      "sec": 0.7,
+      "share": 0.04128589942127815
+     },
+     {
+      "name": "vitest",
+      "sec": 0.3,
+      "share": 0.019685509621490422
+     },
+     {
+      "name": "@vitest/mocker",
+      "sec": 0.3,
+      "share": 0.01786029692908599
+     },
+     {
+      "name": "magic-string",
+      "sec": 0.2,
+      "share": 0.009506670922582559
+     },
+     {
+      "name": "(project)",
+      "sec": 0.1,
+      "share": 0.003699657910082122
+     },
+     {
+      "name": "ws",
+      "sec": 0.1,
+      "share": 0.0073809311658239425
+     },
+     {
+      "name": "estree-walker",
+      "sec": 0.1,
+      "share": 0.0030301970767271707
+     },
+     {
+      "name": "sirv",
+      "sec": 0,
+      "share": 0.00012012059430932913
+     },
+     {
+      "name": "picomatch",
+      "sec": 0,
+      "share": 0.0014365407975781884
+     },
+     {
+      "name": "fdir",
+      "sec": 0,
+      "share": 0.00026606993612742483
+     },
+     {
+      "name": "@vitest/browser-playwright",
+      "sec": 0,
+      "share": 0.00023843655997175757
+     },
+     {
+      "name": ".vite-temp",
+      "sec": 0,
+      "share": 0.0011322352919945545
+     },
+     {
+      "name": "@vitest/utils",
+      "sec": 0,
+      "share": 0.0001211356979232108
      }
     ]
    }
@@ -1893,360 +1591,589 @@
   {
    "case": "browser/vitest/mixed/isolate=true",
    "round": 1,
-   "wallSec": 154.39,
-   "exitCode": 1,
-   "passed": 4999,
-   "failed": 1,
-   "cpuSec": {
-    "total": 529,
-    "browser": 416
+   "wallSec": 24.87,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mixed/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser",
+    "NODE_OPTIONS": "--cpu-prof --cpu-prof-dir=/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vitest_mixed_isolate_true-r1/cpu",
+    "REPRO_PROF_DIR": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vitest_mixed_isolate_true-r1"
    },
-   "mockMisses": 1,
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 82,
+    "browser": 62
+   },
+   "mockMisses": 0,
    "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
    ],
    "profile": {
+    "mocking": {
+     "importMaps": 936,
+     "providerRoutes": 0,
+     "serverRegistry": 0
+    },
     "files": 500,
-    "importMsP50": 600.9000000003725,
-    "importMsP90": 1240,
-    "requestsPerFile": 217.972,
-    "memoryCacheShare": 0,
-    "networkBusyMsP50": 587.9000000003725,
+    "importMsP50": 67.70000000018626,
+    "importMsP90": 98.6000000005588,
+    "requestsPerFile": 217.962,
+    "memoryCacheShare": 0.967755847349538,
+    "networkBusyMsP50": 17.600000000558794,
     "requestsPerFileByClass": {
      "test-file": 1,
-     "src:other": 15.6,
-     "src:features": 5.4,
-     "src:ui": 196
+     "virtual": 1.5,
+     "src:features": 4.9,
+     "src:ui": 195.7,
+     "src:other": 14.6,
+     "automock": 0.3
     },
     "http": {
-     "requests": 118270,
-     "conditional": 63990,
+     "requests": 5595,
+     "conditional": 2117,
      "status": {
-      "200": 54280,
-      "304": 63990
+      "200": 3478,
+      "304": 2117
      },
-     "share304": 0.5410501395112878
+     "share304": 0.3783735478105451
     },
     "routes": {
-     "registers": 936,
-     "registersByType": {
-      "manual": 750,
-      "autospy": 186
-     },
-     "predicateCalls": 201798,
-     "predicateMatched": 906,
-     "predicateMs": 311,
-     "handlerCalls": 906,
+     "registers": 0,
+     "registersByType": {},
+     "predicateCalls": 0,
+     "predicateMatched": 0,
+     "predicateMs": 0,
+     "handlerCalls": 0,
      "ops": {
-      "route": {
-       "n": 936,
-       "totalMs": 3930,
-       "maxMs": 73
-      },
       "clear": {
        "n": 250,
-       "totalMs": 2936,
-       "maxMs": 118
+       "totalMs": 0,
+       "maxMs": 0
       }
      }
     },
     "node": {
-     "seconds": 153,
-     "meanElu": 0.775,
-     "secondsAbove90PercentBusy": 11
+     "seconds": 24,
+     "meanElu": 0.833,
+     "secondsAbove90PercentBusy": 2
     }
    },
    "cpuProfile": {
-    "file": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vitest_mixed_isolate_true-r1/cpu/CPU.20261015.072233.217745.0.001.cpuprofile",
-    "busySec": 97.947214,
+    "file": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vitest_mixed_isolate_true-r1/cpu/CPU.20261201.173842.333305.0.001.cpuprofile",
+    "busySec": 16.913641,
     "byPackage": [
      {
       "name": "playwright-core",
-      "sec": 44.2,
-      "share": 0.4515549773574979
+      "sec": 4.9,
+      "share": 0.2910287028085792
      },
      {
       "name": "node: internals",
-      "sec": 15,
-      "share": 0.15324873865222954
-     },
-     {
-      "name": "vite",
-      "sec": 12.1,
-      "share": 0.12396059575517891
+      "sec": 3.4,
+      "share": 0.20171694551161398
      },
      {
       "name": "(native)",
-      "sec": 12,
-      "share": 0.12285871653276427
+      "sec": 2.2,
+      "share": 0.12944439343367878
      },
      {
-      "name": "(gc)",
-      "sec": 5.2,
-      "share": 0.05351439602968187
-     },
-     {
-      "name": "(program)",
-      "sec": 4,
-      "share": 0.040657246259194264
+      "name": "vite",
+      "sec": 1.7,
+      "share": 0.09807758128483395
      },
      {
       "name": "rolldown",
-      "sec": 2.2,
-      "share": 0.022611628340955158
+      "sec": 1.4,
+      "share": 0.08349804752270668
+     },
+     {
+      "name": "(gc)",
+      "sec": 0.8,
+      "share": 0.047331677431252085
+     },
+     {
+      "name": "(program)",
+      "sec": 0.8,
+      "share": 0.04779041957908413
      },
      {
       "name": "@vitest/browser",
-      "sec": 1.4,
-      "share": 0.014157013184673124
+      "sec": 0.8,
+      "share": 0.0445391385568607
      },
      {
       "name": "vitest",
-      "sec": 0.6,
-      "share": 0.005678231950527965
+      "sec": 0.4,
+      "share": 0.023675268973723636
      },
      {
       "name": "@vitest/mocker",
-      "sec": 0.4,
-      "share": 0.003616498984851167
+      "sec": 0.2,
+      "share": 0.01186066323626001
+     },
+     {
+      "name": "(project)",
+      "sec": 0.1,
+      "share": 0.003403702372540602
      },
      {
       "name": "magic-string",
-      "sec": 0.2,
-      "share": 0.001995983265026813
+      "sec": 0.1,
+      "share": 0.006423158680026376
      },
      {
       "name": "ws",
-      "sec": 0.2,
-      "share": 0.0021459722172393796
-     },
-     {
-      "name": "@vitest/browser-playwright",
       "sec": 0.1,
-      "share": 0.0014450334442386488
+      "share": 0.005555693182798429
      },
      {
       "name": "estree-walker",
       "sec": 0.1,
-      "share": 0.001481399971213066
+      "share": 0.003484702081592012
      },
      {
-      "name": "obug",
+      "name": "std-env",
       "sec": 0,
-      "share": 0.000011220329350051754
-     },
-     {
-      "name": "@vitest/utils",
-      "sec": 0,
-      "share": 0.00008228922162094371
+      "share": 0.00006302605098452781
      },
      {
       "name": "picomatch",
       "sec": 0,
-      "share": 0.000225835928319513
+      "share": 0.000927357982825815
      },
      {
-      "name": "fdir",
+      "name": "@vitest/ui",
       "sec": 0,
-      "share": 0.000053130658723993925
+      "share": 0.00006338079423584786
      },
      {
       "name": "tinyglobby",
       "sec": 0,
-      "share": 0.000011628712583902591
+      "share": 0.0002347809084986491
      },
      {
-      "name": "(project)",
+      "name": "fdir",
       "sec": 0,
-      "share": 0.0004868438626544294
+      "share": 0.00013285134761935647
+     },
+     {
+      "name": "sirv",
+      "sec": 0,
+      "share": 0.00007798439141518967
+     },
+     {
+      "name": "@vitest/browser-playwright",
+      "sec": 0,
+      "share": 0.00015289434131893895
      },
      {
       "name": ".vite-temp",
       "sec": 0,
-      "share": 0.0002026193414750929
+      "share": 0.0005176295275511641
      }
     ]
    }
   },
   {
-   "case": "browser/vitest/mixed/isolate=true/pr11083",
+   "case": "browser/vp/nomock/isolate=true",
    "round": 1,
-   "wallSec": 169.29,
+   "wallSec": 23.56,
    "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser",
+    "NODE_OPTIONS": "--cpu-prof --cpu-prof-dir=/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vp_nomock_isolate_true-r1/cpu",
+    "REPRO_PROF_DIR": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vp_nomock_isolate_true-r1"
+   },
+   "unsetVariables": [],
    "passed": 5000,
    "failed": 0,
    "cpuSec": {
-    "total": 573,
-    "browser": 449
+    "total": 78,
+    "browser": 60
    },
    "mockMisses": 0,
    "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
    ],
    "profile": {
+    "mocking": {
+     "importMaps": 0,
+     "providerRoutes": 0,
+     "serverRegistry": 0
+    },
     "files": 500,
-    "importMsP50": 870,
-    "importMsP90": 1154.4000000003725,
-    "requestsPerFile": 217.962,
-    "memoryCacheShare": 0,
-    "networkBusyMsP50": 818.9000000003725,
+    "importMsP50": 56.700000000186265,
+    "importMsP90": 79.79999999981374,
+    "requestsPerFile": 222.166,
+    "memoryCacheShare": 0.9748026250641413,
+    "networkBusyMsP50": 7.5,
     "requestsPerFileByClass": {
      "test-file": 1,
-     "src:other": 15.6,
+     "src:other": 19.8,
      "src:features": 5.4,
      "src:ui": 196
     },
     "http": {
-     "requests": 118276,
-     "conditional": 61875,
+     "requests": 4880,
+     "conditional": 1506,
      "status": {
-      "200": 56463,
-      "304": 61813
+      "200": 3374,
+      "304": 1506
      },
-     "share304": 0.5226165917007677
+     "share304": 0.3086065573770492
     },
     "routes": {
-     "registers": 936,
-     "registersByType": {
-      "manual": 750,
-      "autospy": 186
-     },
-     "predicateCalls": 201771,
-     "predicateMatched": 907,
-     "predicateMs": 308,
-     "handlerCalls": 907,
-     "ops": {
-      "route": {
-       "n": 936,
-       "totalMs": 1879,
-       "maxMs": 25
-      },
-      "clear": {
-       "n": 250,
-       "totalMs": 856,
-       "maxMs": 37
-      }
-     }
+     "registers": 0,
+     "registersByType": {},
+     "predicateCalls": 0,
+     "predicateMatched": 0,
+     "predicateMs": 0,
+     "handlerCalls": 0,
+     "ops": {}
     },
     "node": {
-     "seconds": 168,
-     "meanElu": 0.77,
-     "secondsAbove90PercentBusy": 8
+     "seconds": 22,
+     "meanElu": 0.808,
+     "secondsAbove90PercentBusy": 1
     }
    },
    "cpuProfile": {
-    "file": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vitest_mixed_isolate_true_pr11083-r1/cpu/CPU.20261015.072507.218188.0.001.cpuprofile",
-    "busySec": 105.478266,
+    "file": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vp_nomock_isolate_true-r1/cpu/CPU.20261201.173907.333582.0.001.cpuprofile",
+    "busySec": 15.010003,
     "byPackage": [
      {
       "name": "playwright-core",
-      "sec": 47.2,
-      "share": 0.44769440938666927
+      "sec": 5,
+      "share": 0.3316417724899855
      },
      {
       "name": "node: internals",
-      "sec": 15.9,
-      "share": 0.15092809735799032
+      "sec": 3.5,
+      "share": 0.23277010670817322
      },
      {
       "name": "(native)",
-      "sec": 14.4,
-      "share": 0.13669205559370876
+      "sec": 2,
+      "share": 0.13032529040800325
      },
      {
-      "name": "vite",
-      "sec": 13.2,
-      "share": 0.12560011178037378
+      "name": "@voidzero-dev/vite-plus-core",
+      "sec": 1.9,
+      "share": 0.12811083382195193
      },
      {
       "name": "(gc)",
-      "sec": 5.3,
-      "share": 0.050073472007967974
+      "sec": 0.8,
+      "share": 0.05232010946300277
      },
      {
       "name": "(program)",
-      "sec": 4.3,
-      "share": 0.0412096080532837
-     },
-     {
-      "name": "rolldown",
-      "sec": 2.1,
-      "share": 0.02012590916122948
+      "sec": 0.7,
+      "share": 0.045677139438279925
      },
      {
       "name": "@vitest/browser",
-      "sec": 1.4,
-      "share": 0.012859616027438297
+      "sec": 0.6,
+      "share": 0.04024003193070648
      },
      {
       "name": "vitest",
-      "sec": 0.6,
-      "share": 0.005214856300349117
-     },
-     {
-      "name": "@vitest/mocker",
       "sec": 0.3,
-      "share": 0.0030525909479778516
+      "share": 0.02294203405555615
      },
      {
       "name": "ws",
-      "sec": 0.2,
-      "share": 0.0018181186254995886
-     },
-     {
-      "name": "@vitest/browser-playwright",
       "sec": 0.1,
-      "share": 0.0013031215359569903
+      "share": 0.006300198607555241
      },
      {
-      "name": "magic-string",
-      "sec": 0.1,
-      "share": 0.0013586400823085204
-     },
-     {
-      "name": "estree-walker",
-      "sec": 0.1,
-      "share": 0.0010821471031766867
-     },
-     {
-      "name": "fdir",
+      "name": "std-env",
       "sec": 0,
-      "share": 0.00005901689737675437
-     },
-     {
-      "name": "es-module-lexer",
-      "sec": 0,
-      "share": 0.000018496701491092015
-     },
-     {
-      "name": "obug",
-      "sec": 0,
-      "share": 0.00002063932298621595
+      "share": 0.00007081943954308337
      },
      {
       "name": "tinyrainbow",
       "sec": 0,
-      "share": 0.000010210634293134853
-     },
-     {
-      "name": "picomatch",
-      "sec": 0,
-      "share": 0.00030018506371729697
-     },
-     {
-      "name": "(project)",
-      "sec": 0,
-      "share": 0.00045655851035700565
+      "share": 0.00007095268402011645
      },
      {
       "name": ".vite-temp",
       "sec": 0,
-      "share": 0.00011173865903332161
+      "share": 0.0005742836960125858
+     },
+     {
+      "name": "vite-plus",
+      "sec": 0,
+      "share": 0.00007081943954308337
+     },
+     {
+      "name": "tinyglobby",
+      "sec": 0,
+      "share": 0.00017428377595927197
+     },
+     {
+      "name": "picomatch",
+      "sec": 0,
+      "share": 0.0005203196828141873
+     },
+     {
+      "name": "fdir",
+      "sec": 0,
+      "share": 0.00016422381794327422
+     },
+     {
+      "name": "@vitest/browser-playwright",
+      "sec": 0,
+      "share": 0.0000721518843134142
+     },
+     {
+      "name": "estree-walker",
+      "sec": 0,
+      "share": 0.0007365088468003637
+     },
+     {
+      "name": "magic-string",
+      "sec": 0,
+      "share": 0.0020970682017851694
+     },
+     {
+      "name": "@vitest/mocker",
+      "sec": 0,
+      "share": 0.0031075943156040676
+     },
+     {
+      "name": "(project)",
+      "sec": 0,
+      "share": 0.001938240785161735
      },
      {
       "name": "@vitest/utils",
       "sec": 0,
-      "share": 0.000010400246814827237
+      "share": 0.0000752165072851751
+     }
+    ]
+   }
+  },
+  {
+   "case": "browser/vp/mock/isolate=true",
+   "round": 1,
+   "wallSec": 26.22,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser",
+    "NODE_OPTIONS": "--cpu-prof --cpu-prof-dir=/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vp_mock_isolate_true-r1/cpu",
+    "REPRO_PROF_DIR": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vp_mock_isolate_true-r1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 85,
+    "browser": 63
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ],
+   "profile": {
+    "mocking": {
+     "importMaps": 1883,
+     "providerRoutes": 0,
+     "serverRegistry": 0
+    },
+    "files": 500,
+    "importMsP50": 78.3999999994412,
+    "importMsP90": 99,
+    "requestsPerFile": 213.704,
+    "memoryCacheShare": 0.9618912140156478,
+    "networkBusyMsP50": 23.700000000186265,
+    "requestsPerFileByClass": {
+     "test-file": 1,
+     "virtual": 3,
+     "src:features": 4.4,
+     "src:ui": 195.4,
+     "src:other": 9.3,
+     "automock": 0.6
+    },
+    "http": {
+     "requests": 6153,
+     "conditional": 2851,
+     "status": {
+      "200": 3302,
+      "304": 2851
+     },
+     "share304": 0.46335121079148384
+    },
+    "routes": {
+     "registers": 0,
+     "registersByType": {},
+     "predicateCalls": 0,
+     "predicateMatched": 0,
+     "predicateMs": 0,
+     "handlerCalls": 0,
+     "ops": {
+      "clear": {
+       "n": 500,
+       "totalMs": 0,
+       "maxMs": 0
+      }
+     }
+    },
+    "node": {
+     "seconds": 25,
+     "meanElu": 0.836,
+     "secondsAbove90PercentBusy": 2
+    }
+   },
+   "cpuProfile": {
+    "file": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci-profile/profile/browser_vp_mock_isolate_true-r1/cpu/CPU.20261201.173930.333788.0.001.cpuprofile",
+    "busySec": 18.271081,
+    "byPackage": [
+     {
+      "name": "playwright-core",
+      "sec": 5.1,
+      "share": 0.28019469674509134
+     },
+     {
+      "name": "@voidzero-dev/vite-plus-core",
+      "sec": 3.7,
+      "share": 0.20329754982751158
+     },
+     {
+      "name": "node: internals",
+      "sec": 3.4,
+      "share": 0.185061956651607
+     },
+     {
+      "name": "(native)",
+      "sec": 2.1,
+      "share": 0.11454117027886855
+     },
+     {
+      "name": "(gc)",
+      "sec": 0.9,
+      "share": 0.051909189171675175
+     },
+     {
+      "name": "(program)",
+      "sec": 0.9,
+      "share": 0.04923917747395461
+     },
+     {
+      "name": "@vitest/browser",
+      "sec": 0.8,
+      "share": 0.04628253796258689
+     },
+     {
+      "name": "vitest",
+      "sec": 0.4,
+      "share": 0.01943201937531775
+     },
+     {
+      "name": "@vitest/mocker",
+      "sec": 0.4,
+      "share": 0.02037005911144502
+     },
+     {
+      "name": "magic-string",
+      "sec": 0.2,
+      "share": 0.010688530142250477
+     },
+     {
+      "name": "estree-walker",
+      "sec": 0.1,
+      "share": 0.007980589654219146
+     },
+     {
+      "name": "ws",
+      "sec": 0.1,
+      "share": 0.005377295410162103
+     },
+     {
+      "name": "(project)",
+      "sec": 0.1,
+      "share": 0.003725395339224866
+     },
+     {
+      "name": "std-env",
+      "sec": 0,
+      "share": 0.000058124639697016286
+     },
+     {
+      "name": "@vitest/utils",
+      "sec": 0,
+      "share": 0.00005927399697916067
+     },
+     {
+      "name": "picomatch",
+      "sec": 0,
+      "share": 0.00042351079282063276
+     },
+     {
+      "name": "tinyglobby",
+      "sec": 0,
+      "share": 0.00020524237181149819
+     },
+     {
+      "name": "fdir",
+      "sec": 0,
+      "share": 0.00026550153217535404
+     },
+     {
+      "name": "@vitest/browser-playwright",
+      "sec": 0,
+      "share": 0.00035482301238771806
+     },
+     {
+      "name": ".vite-temp",
+      "sec": 0,
+      "share": 0.0005333565102141466
      }
     ]
    }

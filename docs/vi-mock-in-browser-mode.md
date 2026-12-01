@@ -1,131 +1,127 @@
-# Why `vi.mock` is slow in browser mode
+# Module mocks in Vitest browser mode
 
-In Vitest's browser mode, the same 500 test files take **1.8× as long** once they use `vi.mock`
-(105 s → 188 s on a 4-core CI machine). Rstest runs the same files with the same mocks at no extra
-cost (75 s → 76 s). Without a browser, mocks cost every runner 1–3%, except uf (+20%).
+Vitest 5.1 introduced [import-map mocks](https://main.vitest.dev/config/browser/importmapmocks).
+On a supported browser with isolation enabled, Vitest serves mocked modules through import-map
+rules in each test document. Playwright does not need to intercept those module requests.
+With isolation disabled, Vitest normally uses request interception because files share a document
+and an import-map rule cannot be removed.
 
-Here is where the time goes. Everything below was found with the [profiling patches](patches.md)
-and V8 CPU profiles, on Vitest 5.0.3.
+This changes the mechanism behind the original [5.0.3 measurements](vi-mock-in-browser-mode-5.0.3.md).
+The current [comparison tables](../README.md#results) use released versions and runner defaults.
+The older results remain dated historical observations; hardware, runtimes and dependencies have
+also changed, so the two dates do not isolate the effect of a Vitest release.
 
-## 1. Every request goes through Node
+## Current observations
 
-Each `vi.mock` call registers a Playwright route for the whole browser context.
+The [2026-12-01 Actions run](https://github.com/ubugeeei-reproductions/js-test-runner-competition/actions/runs/46678402105)
+measured 50 conditions for three rounds on one 4-vCPU Linux VM, with three workers per runner.
+All 150 timed runs completed their 5,000 tests: 750,000 passing tests, no failures and no detected
+mock misses. All 11 separate browser diagnostic runs passed too.
 
-Once a context has a route, Playwright intercepts **every** request in it, not only the mocked
-module. Chromium pauses the request, Node checks it against every registered route, and tells
-Chromium to go on. Every module of a mocked test file makes that round trip.
+With isolation enabled, standalone Vitest 5.1.2 took a median 22.1 s without mocks and 25.1 s
+with mocks (a paired mock/no-mock ratio of 1.13). On the same release, explicitly disabling
+import-map mocks took 87.3 s for the mock suite. The profile observed 1,883 import-map mock
+registrations and no provider routes with defaults; forced interception observed 1,883 provider
+routes and no import-map registrations. Both profiles covered all 500 test files.
 
-In numbers: 1,883 routes lead to about 400,000 route checks. Playwright's share of the Node main
-thread's CPU time goes from 32% to 50%.
+Keeping HTTP caching enabled during interception took 86.5 s, compared with 87.3 s for ordinary
+interception. The observed round ranges overlap; this small difference does not establish a
+benefit from the diagnostic cache patch. It does not reproduce the large cache effect in the
+historical 5.0.3 run.
 
-## 2. The HTTP cache is thrown away, once per file
+In happy-dom with isolation enabled, explicit Node compile caching reduced paired times by
+10.5–12.9% across the Vitest and Vite+ cases on this workload. An empty directory per run and a
+prewarmed persistent directory gave similar times. This does not establish an advantage from
+persisting the cache between invocations, or measure the before/after effect of #12135.
 
-Playwright turns interception on when the first route is added, and off when the last one is
-removed. With `vi.mock`, that happens around every mocked test file.
+The [main raw records](../results/ci/runs.json) retain commands, warm-ups, cache variables and
+all samples. The [profile records](../results/ci-profile/runs.json) retain the transport and
+request counters. These observations describe this workload and machine, not a general ranking.
 
-Each time it turns interception on, Playwright sends `Network.setCacheDisabled({ cacheDisabled: true })`.
-The effect, measured:
+## What is measured
 
-- without mocks, 97% of the module requests come back as `304 Not Modified`
-- with mocks, only 8% do: nearly every module is sent again in full
+The same generated 500-file frontend workload runs as `nomock`, `mock`, and `mixed` suites.
+The last assertion in a mocked file checks that the module really came from its factory.
+Times, failed tests and mock misses are all recorded. The [methodology](fairness.md)
+describes paired rounds, cache warm-up, isolation differences, and the limits of this workload.
 
-It is the switching that hurts, not interception as such. Patching Playwright to leave the cache
-setting alone brings the `304`s back (97%), makes the mocked suite **18% faster**, and takes
-Chromium's CPU time from 500 s back down to 392 s (296 s without mocks).
+The extra browser comparisons keep the same Vitest release and select:
 
-## 3. Imports load one after another
+- the default transport, which uses import maps when supported with isolation on;
+- request interception, selected with `browser.importMapMocks: false`;
+- request interception with the diagnostic Playwright HTTP-cache patch enabled.
 
-To run the mocks before the imports, Vitest rewrites every `import` of the test file into its own
-`await import(…)`. They run in sequence, so the module graph of a mocked file loads as a waterfall
-instead of in parallel.
+The request-interception cases also include `mixed`, where every other file mocks a module.
+The cache patch is compared with the request-interception case of the same suite. Other mode
+changes are compared with the default case. Small percentage differences need more evidence
+than three rounds before attributing a general performance advantage.
 
-This one turned out not to matter much here: starting the imports in parallel saves nothing
-measurable, because the time goes into points 1 and 2.
+## Reading the profile
 
-## 4. All of it lands on one thread
+Mock registration counts distinguish import maps from provider routes. Zero route registrations
+is expected for an import-map run; the corresponding import-map count establishes that the
+profiler observed the mocks. Forced request interception is qualified separately and must record
+provider routes. Every supported runner, both Vitest/provider versions, both mock transports,
+and profiling are smoke-tested in Actions before collecting the long benchmark.
 
-The Vite dev server, Vitest's RPC, and Playwright's client and server all share the Node main
-thread. It is already busy during a browser run, so the extra work per request turns straight into
-wall-clock time. On a busy machine it gets worse.
+With request interception, Playwright checks requests in Node and changes Chromium's HTTP-cache
+behavior. The browser/server profile records requests, conditional responses, route checks and
+Node event-loop utilization. V8 CPU profiles provide a separate diagnostic view of the Node
+process. Their timings stay separate from the repeated, unprofiled comparison.
 
-## 5. Sometimes the mock doesn't apply at all
+## Node compile caches
 
-Not about speed, but the benchmark catches it every time.
+The happy-dom experiments independently measure `NODE_COMPILE_CACHE` with an empty directory
+per run and with a persistent directory warmed before timing, for both Vitest and Vite+.
+These cache compiled Node modules; the Playwright experiment controls browser HTTP caching.
+The directories, warm-ups and variables are retained in the raw records.
 
-The last test of every mocked file checks that it got the mocked app context. In Vitest 5.0.3's
-browser mode, a few files per run get the real module instead, at random: 0 to 2 of the 500
-mocked files on a 4-core machine, 2 to 8 on a 2-core one. That is [vitest-dev/vitest#8339](https://github.com/vitest-dev/vitest/issues/8339):
-when interception is switched back on for a file (point 2), its first module request can slip
-through unmocked.
-
-Rstest, with the same mocks, never misses. Neither does Vitest with #11083 (below).
-
-## Why Rstest doesn't pay for it
-
-Rstest bundles the test files and implements `rs.mock` inside the bundle. No request interception,
-no cache switching, no import waterfall.
-
-Without a browser, points 1 and 2 don't exist for any runner, and 3 is cheap: an import is a
-function call, not a request.
-
-## What about vitest-dev/vitest#11083?
-
-[#11083](https://github.com/vitest-dev/vitest/pull/11083) was merged after 5.0.3, so it isn't
-released yet. It fixes a flaky bug where a mock sometimes didn't apply.
-
-The fix keeps interception on for the rest of the run, from the first `vi.mock` of a browser
-context. That stops the switching from point 2: the misses of point 5 are gone, and about half of
-the `304`s come back. But from then on, every request of that context goes through interception
-(point 1), in mocked files and others.
-
-Measured with a backport to 5.0.3:
-
-- `mock` suite (every file mocks): **11% faster**
-- `mixed` suite (every other file mocks): **11% slower**, because files without mocks now pay
-  for interception too
+The [#12135 discussion](https://github.com/vitest-dev/vitest/pull/12135#issuecomment-7312348348)
+motivated this comparison. Its automatic temporary cache for Linux forks is newer than Vitest
+5.1.2. The experiments use the released environment-variable opt-in and do not backport that PR.
 
 ## Profile
 
-Browser mode, one round, with the profiling patches on and a CPU profile of the runner's Node processes.
+One diagnostic round of browser runs, with profiling patches and a V8 CPU profile enabled.
 
 <!-- profile:start -->
 
 Per test file, unless noted:
 
-| Run | test file import, p50 | requests per file | answered with 304 | `context.route()` registrations | route predicate calls | Node event loop busy |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Vitest, browser, nomock | 542 ms | 222 | 97% | 0 | 0 | 67% |
-| Vitest, browser, mock | 1149 ms | 214 | 8% | 1,883 | 401,575 | 83% |
-| Vite+ (`vp test`), browser, nomock | 552 ms | 222 | 97% | 0 | 0 | 68% |
-| Vite+ (`vp test`), browser, mock | 1195 ms | 214 | 9% | 1,883 | 401,580 | 86% |
-| Vitest, browser, mock, parallel hoisted imports | 1098 ms | 214 | 8% | 1,883 | 401,480 | 86% |
-| Vitest, browser, mock, HTTP cache kept while routed | 923 ms | 214 | 97% | 1,883 | 401,594 | 87% |
-| Vitest, browser, mock, both | 859 ms | 214 | 97% | 1,883 | 401,435 | 88% |
-| Vitest, browser, mock, with #11083 (unreleased) | 918 ms | 214 | 52% | 1,883 | 401,584 | 86% |
-| Vitest, browser, mixed | 601 ms | 218 | 54% | 936 | 201,798 | 78% |
-| Vitest, browser, mixed, with #11083 (unreleased) | 870 ms | 218 | 52% | 936 | 201,771 | 77% |
+| Run | test file import, p50 | requests per file | answered with 304 | mock registrations, import maps / provider routes | `context.route()` registrations | route predicate calls | Node event loop busy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Vitest, browser, mock, request interception, HTTP cache kept | 492 ms | 214 | 97% | 0 / 1,883 | 1,883 | 401,605 | 87% |
+| Vitest, browser, mock, request interception (import maps disabled) | 477 ms | 214 | 83% | 0 / 1,883 | 1,883 | 401,596 | 88% |
+| Vitest, browser, mixed, request interception (import maps disabled) | 402 ms | 218 | 82% | 0 / 936 | 936 | 201,779 | 80% |
+| Vitest, browser, nomock | 58 ms | 222 | 31% | 0 / 0 | 0 | 0 | 80% |
+| Vitest, browser, mock | 77 ms | 214 | 47% | 1,883 / 0 | 0 | 0 | 84% |
+| Vitest, browser, mixed | 68 ms | 218 | 38% | 936 / 0 | 0 | 0 | 83% |
+| Vite+ (`vp test`), browser, nomock | 57 ms | 222 | 31% | 0 / 0 | 0 | 0 | 81% |
+| Vite+ (`vp test`), browser, mock | 78 ms | 214 | 46% | 1,883 / 0 | 0 | 0 | 84% |
 
 Where the runner's busiest Node process spends its CPU time (self time, by package):
 
-- Vitest, browser, nomock (51.9 s busy): playwright-core 32%, node: internals 24%, (native) 14%, vite 9%, (program) 9%, (gc) 4%, rolldown 3%, @vitest/browser 2%
-- Vitest, browser, mock (141.1 s busy): playwright-core 50%, vite 13%, node: internals 12%, (native) 11%, (gc) 5%, (program) 3%, rolldown 2%, @vitest/browser 1%
-- Vite+ (`vp test`), browser, nomock (54.2 s busy): playwright-core 32%, node: internals 25%, (native) 14%, @voidzero-dev/vite-plus-core 12%, (program) 8%, (gc) 4%, @vitest/browser 2%, vitest 1%
-- Vite+ (`vp test`), browser, mock (159.0 s busy): playwright-core 44%, @voidzero-dev/vite-plus-core 22%, node: internals 11%, (native) 11%, (gc) 6%, (program) 3%, @vitest/browser 1%, vitest 0%
-- Rstest, browser, nomock (37.3 s busy): playwright-core 51%, node: internals 20%, (native) 15%, (gc) 4%, (program) 3%, @rsbuild/core 3%, @rstest/core 2%, @rstest/browser 1%
-- Rstest, browser, mock (37.5 s busy): playwright-core 51%, node: internals 19%, (native) 15%, (gc) 5%, (program) 3%, @rsbuild/core 3%, @rstest/core 3%, @rstest/browser 1%
-- Vitest, browser, mock, parallel hoisted imports (148.7 s busy): playwright-core 49%, vite 14%, node: internals 12%, (native) 12%, (gc) 6%, (program) 3%, rolldown 2%, @vitest/browser 1%
-- Vitest, browser, mock, HTTP cache kept while routed (125.3 s busy): playwright-core 52%, node: internals 12%, vite 12%, (native) 11%, (gc) 5%, (program) 3%, rolldown 2%, @vitest/browser 1%
-- Vitest, browser, mock, both (128.6 s busy): playwright-core 52%, node: internals 12%, vite 12%, (native) 11%, (gc) 6%, (program) 3%, rolldown 2%, @vitest/browser 1%
-- Vitest, browser, mock, with #11083 (unreleased) (134.2 s busy): playwright-core 50%, vite 14%, node: internals 12%, (native) 12%, (gc) 5%, (program) 3%, rolldown 2%, @vitest/browser 1%
-- Vitest, browser, mixed (97.9 s busy): playwright-core 45%, node: internals 15%, vite 12%, (native) 12%, (gc) 5%, (program) 4%, rolldown 2%, @vitest/browser 1%
-- Vitest, browser, mixed, with #11083 (unreleased) (105.5 s busy): playwright-core 45%, node: internals 15%, (native) 14%, vite 13%, (gc) 5%, (program) 4%, rolldown 2%, @vitest/browser 1%
+- Vitest, browser, mock, request interception, HTTP cache kept (68.1 s busy): playwright-core 49%, node: internals 12%, (native) 11%, vite 11%, (gc) 8%, (program) 3%, rolldown 2%, @vitest/browser 2%
+- Vitest, browser, mock, request interception (import maps disabled) (70.5 s busy): playwright-core 48%, node: internals 12%, (native) 11%, vite 11%, (gc) 8%, (program) 3%, rolldown 2%, @vitest/browser 2%
+- Vitest, browser, mixed, request interception (import maps disabled) (55.7 s busy): playwright-core 42%, node: internals 16%, (native) 13%, vite 10%, (gc) 8%, (program) 4%, rolldown 3%, @vitest/browser 2%
+- Rstest, browser, nomock (25.6 s busy): playwright-core 41%, node: internals 23%, (native) 20%, (gc) 5%, (program) 3%, @rstest/core 3%, @rsbuild/core 3%, @rstest/browser 1%
+- Rstest, browser, mock (26.3 s busy): playwright-core 40%, node: internals 23%, (native) 20%, (gc) 5%, (program) 4%, @rstest/core 3%, @rsbuild/core 3%, @rstest/browser 1%
+- Vitest, browser, nomock (14.7 s busy): playwright-core 33%, node: internals 23%, (native) 13%, vite 7%, rolldown 7%, (gc) 5%, (program) 4%, @vitest/browser 4%
+- Vitest, browser, mock (17.7 s busy): playwright-core 28%, node: internals 19%, (native) 12%, vite 11%, rolldown 9%, (program) 5%, (gc) 5%, @vitest/browser 4%
+- Vitest, browser, mixed (16.9 s busy): playwright-core 29%, node: internals 20%, (native) 13%, vite 10%, rolldown 8%, (gc) 5%, (program) 5%, @vitest/browser 4%
+- Vite+ (`vp test`), browser, nomock (15.0 s busy): playwright-core 33%, node: internals 23%, (native) 13%, @voidzero-dev/vite-plus-core 13%, (gc) 5%, (program) 5%, @vitest/browser 4%, vitest 2%
+- Vite+ (`vp test`), browser, mock (18.3 s busy): playwright-core 28%, @voidzero-dev/vite-plus-core 20%, node: internals 19%, (native) 11%, (gc) 5%, (program) 5%, @vitest/browser 5%, vitest 2%
 
 <details>
 <summary>Machine and versions</summary>
 
-- AMD EPYC 7763 64-Core Processor, 4 logical CPUs, 16 GiB RAM, Linux 6.17.0-1022-azure (x64), toolchain from flake.nix, 2026-10-15
-- every browser run launched the same Chromium (`chromium_headless_shell-1243`)
-- Node v26.10.0, vitest 5.0.3, vite 8.3.4, vite-plus 1.1.0, vite-plus's vitest 5.0.3, vite-plus's core 1.1.0 (Vite 8.3.3), @rstest/core 0.12.3, jest 30.5.2, bun 1.4.2, deno 2.9.7, uf 0.36.0, playwright 1.63.0, chromium (headless shell) 153.0.8010.12, happy-dom 20.14.6
+- Intel(R) Xeon(R) 6975P-C, 4 logical CPUs, 15 GiB RAM, Linux 7.0.0-1018-aws (x64), toolchain from flake.nix, 2026-12-01
+- every browser run launched the same Chromium (`chromium_headless_shell-1255`)
+- [Actions run](https://github.com/ubugeeei-reproductions/js-test-runner-competition/actions/runs/46678402105), source commit `efaf8c1e0326ed66e254b0e877006e3ef47fc888`
+- Fixture SHA-256: `fd2624c860d8843f21de0cbc701f771002ecd57bdbd7066dda88b1b10963902e`
+- Schedule seed: 42; matched suites run adjacently, suite order alternates, and runner groups rotate across rounds
+- Baseline Node compile cache: NODE_COMPILE_CACHE=unset, NODE_DISABLE_COMPILE_CACHE=unset
+- Node v26.14.0, vitest 5.1.2, @vitest/browser-playwright 5.1.2, vite 8.4.0, vite-plus 1.8.0, vite-plus's vitest 5.1.1, vite-plus's browser provider 5.1.1, vite-plus's core 8.3.8001 (Vite 8.3.8), @rstest/core 0.12.6, jest 30.5.2, bun 1.4.5, deno 2.9.8, uf 0.51.1, playwright 1.65.1, chromium (headless shell) 159.0.8154.6, happy-dom 20.14.6
 
 </details>
 
