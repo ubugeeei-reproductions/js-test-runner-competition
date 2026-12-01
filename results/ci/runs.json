@@ -1,24 +1,33 @@
 {
  "environment": {
-  "date": "2026-10-15T03:33:30.057Z",
-  "machine": "AMD EPYC 7763 64-Core Processor, 4 logical CPUs, 16 GiB RAM",
-  "os": "Linux 6.17.0-1022-azure (x64)",
+  "date": "2026-12-01T15:25:57.069Z",
+  "machine": "Intel(R) Xeon(R) 6975P-C, 4 logical CPUs, 15 GiB RAM",
+  "os": "Linux 7.0.0-1018-aws (x64)",
   "pinned": true,
-  "node": "v26.10.0",
+  "node": "v26.14.0",
   "workers": 3,
+  "rounds": 3,
+  "seed": 42,
+  "sourceCommit": "efaf8c1e0326ed66e254b0e877006e3ef47fc888",
+  "workflowRun": "https://github.com/ubugeeei-reproductions/js-test-runner-competition/actions/runs/46678402105",
+  "fixtureSha256": "fd2624c860d8843f21de0cbc701f771002ecd57bdbd7066dda88b1b10963902e",
+  "nodeCompileCache": null,
+  "nodeDisableCompileCache": null,
   "versions": {
-   "vitest": "5.0.3",
-   "vite": "8.3.4",
-   "vite-plus": "1.1.0",
-   "vite-plus's vitest": "5.0.3",
-   "vite-plus's core": "1.1.0 (Vite 8.3.3)",
-   "@rstest/core": "0.12.3",
+   "vitest": "5.1.2",
+   "@vitest/browser-playwright": "5.1.2",
+   "vite": "8.4.0",
+   "vite-plus": "1.8.0",
+   "vite-plus's vitest": "5.1.1",
+   "vite-plus's browser provider": "5.1.1",
+   "vite-plus's core": "8.3.8001 (Vite 8.3.8)",
+   "@rstest/core": "0.12.6",
    "jest": "30.5.2",
-   "bun": "1.4.2",
-   "deno": "2.9.7",
-   "uf": "0.36.0",
-   "playwright": "1.63.0",
-   "chromium (headless shell)": "153.0.8010.12",
+   "bun": "1.4.5",
+   "deno": "2.9.8",
+   "uf": "0.51.1",
+   "playwright": "1.65.1",
+   "chromium (headless shell)": "159.0.8154.6",
    "happy-dom": "20.14.6"
   },
   "fixture": {
@@ -34,16 +43,16 @@
    }
   },
   "loadAvgAtStart": [
-   1.48,
-   0.4,
-   0.14
+   0.56,
+   0.46,
+   0.2
   ]
  },
  "complete": true,
  "loadAvgAtEnd": [
-  7.68,
-  7.2,
-  6.8
+  5.86,
+  6.28,
+  6.72
  ],
  "cases": [
   {
@@ -255,6 +264,14 @@
    "vars": {}
   },
   {
+   "runner": "deno",
+   "env": "happy-dom",
+   "suite": "mock",
+   "isolate": true,
+   "id": "happy-dom/deno/mock/isolate=true",
+   "vars": {}
+  },
+  {
    "runner": "uf",
    "env": "happy-dom",
    "suite": "nomock",
@@ -347,10 +364,10 @@
    "env": "browser",
    "suite": "mock",
    "isolate": true,
-   "experiment": "parallel-imports",
-   "id": "browser/vitest/mock/isolate=true/parallel-imports",
+   "experiment": "route-mocks",
+   "id": "browser/vitest/mock/isolate=true/route-mocks",
    "vars": {
-    "REPRO_EXP_PARALLEL_IMPORTS": "1"
+    "REPRO_IMPORT_MAP_MOCKS": "false"
    }
   },
   {
@@ -361,30 +378,8 @@
    "experiment": "keep-cache",
    "id": "browser/vitest/mock/isolate=true/keep-cache",
    "vars": {
+    "REPRO_IMPORT_MAP_MOCKS": "false",
     "REPRO_EXP_KEEP_CACHE": "1"
-   }
-  },
-  {
-   "runner": "vitest",
-   "env": "browser",
-   "suite": "mock",
-   "isolate": true,
-   "experiment": "parallel-imports+keep-cache",
-   "id": "browser/vitest/mock/isolate=true/parallel-imports+keep-cache",
-   "vars": {
-    "REPRO_EXP_PARALLEL_IMPORTS": "1",
-    "REPRO_EXP_KEEP_CACHE": "1"
-   }
-  },
-  {
-   "runner": "vitest",
-   "env": "browser",
-   "suite": "mock",
-   "isolate": true,
-   "experiment": "pr11083",
-   "id": "browser/vitest/mock/isolate=true/pr11083",
-   "vars": {
-    "REPRO_EXP_PR11083": "1"
    }
   },
   {
@@ -400,1505 +395,456 @@
    "env": "browser",
    "suite": "mixed",
    "isolate": true,
-   "experiment": "pr11083",
-   "id": "browser/vitest/mixed/isolate=true/pr11083",
+   "experiment": "route-mocks",
+   "id": "browser/vitest/mixed/isolate=true/route-mocks",
    "vars": {
-    "REPRO_EXP_PR11083": "1"
+    "REPRO_IMPORT_MAP_MOCKS": "false"
+   }
+  },
+  {
+   "runner": "vitest",
+   "env": "happy-dom",
+   "suite": "nomock",
+   "isolate": true,
+   "experiment": "compile-cache",
+   "id": "happy-dom/vitest/nomock/isolate=true/compile-cache",
+   "vars": {
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache/vitest"
+   }
+  },
+  {
+   "runner": "vitest",
+   "env": "happy-dom",
+   "suite": "mock",
+   "isolate": true,
+   "experiment": "compile-cache",
+   "id": "happy-dom/vitest/mock/isolate=true/compile-cache",
+   "vars": {
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache/vitest"
+   }
+  },
+  {
+   "runner": "vitest",
+   "env": "happy-dom",
+   "suite": "nomock",
+   "isolate": true,
+   "experiment": "compile-cache-cold",
+   "id": "happy-dom/vitest/nomock/isolate=true/compile-cache-cold",
+   "vars": {
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache-cold/vitest"
+   }
+  },
+  {
+   "runner": "vitest",
+   "env": "happy-dom",
+   "suite": "mock",
+   "isolate": true,
+   "experiment": "compile-cache-cold",
+   "id": "happy-dom/vitest/mock/isolate=true/compile-cache-cold",
+   "vars": {
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache-cold/vitest"
+   }
+  },
+  {
+   "runner": "vp",
+   "env": "happy-dom",
+   "suite": "nomock",
+   "isolate": true,
+   "experiment": "compile-cache",
+   "id": "happy-dom/vp/nomock/isolate=true/compile-cache",
+   "vars": {
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache/vp"
+   }
+  },
+  {
+   "runner": "vp",
+   "env": "happy-dom",
+   "suite": "mock",
+   "isolate": true,
+   "experiment": "compile-cache",
+   "id": "happy-dom/vp/mock/isolate=true/compile-cache",
+   "vars": {
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache/vp"
+   }
+  },
+  {
+   "runner": "vp",
+   "env": "happy-dom",
+   "suite": "nomock",
+   "isolate": true,
+   "experiment": "compile-cache-cold",
+   "id": "happy-dom/vp/nomock/isolate=true/compile-cache-cold",
+   "vars": {
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache-cold/vp"
+   }
+  },
+  {
+   "runner": "vp",
+   "env": "happy-dom",
+   "suite": "mock",
+   "isolate": true,
+   "experiment": "compile-cache-cold",
+   "id": "happy-dom/vp/mock/isolate=true/compile-cache-cold",
+   "vars": {
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache-cold/vp"
    }
   }
  ],
- "runs": [
+ "warmups": [
   {
-   "case": "browser/vitest/nomock/isolate=true",
-   "round": 1,
-   "wallSec": 106.64,
+   "case": "browser/vitest/mock/warm-up",
+   "round": 0,
+   "wallSec": 5.12,
    "exitCode": 0,
-   "passed": 5000,
+   "timedOut": false,
+   "expectedTests": 100,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/feature-00/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 100,
    "failed": 0,
    "cpuSec": {
-    "total": 351,
-    "browser": 291
+    "total": 7,
+    "browser": 0
    },
    "mockMisses": 0,
    "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
    ]
   },
   {
-   "case": "browser/vitest/mock/isolate=true",
-   "round": 1,
-   "wallSec": 188.23,
-   "exitCode": 1,
-   "passed": 4998,
-   "failed": 2,
-   "cpuSec": {
-    "total": 644,
-    "browser": 500
-   },
-   "mockMisses": 2,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vp/nomock/isolate=true",
-   "round": 1,
-   "wallSec": 106.53,
+   "case": "browser/vp/mock/warm-up",
+   "round": 0,
+   "wallSec": 3.55,
    "exitCode": 0,
-   "passed": 5000,
+   "timedOut": false,
+   "expectedTests": 100,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/feature-00/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 100,
    "failed": 0,
    "cpuSec": {
-    "total": 357,
-    "browser": 297
+    "total": 7,
+    "browser": 0
    },
    "mockMisses": 0,
    "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
    ]
   },
   {
-   "case": "browser/vp/mock/isolate=true",
-   "round": 1,
-   "wallSec": 195.84,
-   "exitCode": 1,
-   "passed": 4999,
-   "failed": 1,
-   "cpuSec": {
-    "total": 663,
-    "browser": 506
-   },
-   "mockMisses": 1,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/rstest/nomock/isolate=true",
-   "round": 1,
-   "wallSec": 74.16,
+   "case": "browser/rstest/mock/warm-up",
+   "round": 0,
+   "wallSec": 1.99,
    "exitCode": 0,
-   "passed": 5000,
+   "timedOut": false,
+   "expectedTests": 100,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/mock/feature-00/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 100,
    "failed": 0,
    "cpuSec": {
-    "total": 87,
-    "browser": 45
+    "total": 2.6,
+    "browser": 0
    },
    "mockMisses": 0,
    "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
    ]
   },
   {
-   "case": "browser/rstest/mock/isolate=true",
-   "round": 1,
-   "wallSec": 75.18,
+   "case": "browser/uf/nomock/warm-up",
+   "round": 0,
+   "wallSec": 2.61,
    "exitCode": 0,
-   "passed": 5000,
+   "timedOut": false,
+   "expectedTests": 100,
+   "command": [
+    "/nix/store/wlvz2sfxhhrfp6gh916jxsk0b27jgj65-nodejs-26.14.0/bin/node",
+    "scripts/uf.ts",
+    "test",
+    "--browser",
+    "--color",
+    "never",
+    "-j",
+    "3",
+    "fixture/js/tests/nomock/feature-00/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "UF_BROWSER": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/host/uf/chromium.sh",
+    "REPRO_CHROMIUM": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 100,
    "failed": 0,
    "cpuSec": {
-    "total": 87,
-    "browser": 45
+    "total": 1.6,
+    "browser": 0
    },
    "mockMisses": 0,
    "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
    ]
   },
   {
-   "case": "browser/uf/nomock/isolate=true",
-   "round": 1,
-   "wallSec": 97.22,
+   "case": "happy-dom/vitest/nomock/warm-up",
+   "round": 0,
+   "wallSec": 80.29,
    "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 362,
-    "browser": 329
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
    },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vitest/nomock/isolate=false",
-   "round": 1,
-   "wallSec": 11.67,
-   "exitCode": 0,
+   "unsetVariables": [],
    "passed": 5000,
    "failed": 0,
    "cpuSec": {
-    "total": 32,
-    "browser": 18
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vitest/mock/isolate=false",
-   "round": 1,
-   "wallSec": 16.27,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 44,
-    "browser": 27
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vp/nomock/isolate=false",
-   "round": 1,
-   "wallSec": 12.09,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 31,
-    "browser": 17
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vp/mock/isolate=false",
-   "round": 1,
-   "wallSec": 16.87,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 45,
-    "browser": 27
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/rstest/nomock/isolate=false",
-   "round": 1,
-   "wallSec": 14.2,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 34,
-    "browser": 18
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/rstest/mock/isolate=false",
-   "round": 1,
-   "wallSec": 14.65,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 35,
-    "browser": 18
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "happy-dom/vitest/nomock/isolate=true",
-   "round": 1,
-   "wallSec": 136.13,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 453.6,
+    "total": 271.6,
     "browser": 0
    },
    "mockMisses": 0
   },
   {
-   "case": "happy-dom/vitest/mock/isolate=true",
-   "round": 1,
-   "wallSec": 137.56,
+   "case": "happy-dom/vitest/mock/warm-up",
+   "round": 0,
+   "wallSec": 79.37,
    "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
    "passed": 5000,
    "failed": 0,
    "cpuSec": {
-    "total": 456.7,
+    "total": 269.8,
     "browser": 0
    },
    "mockMisses": 0
   },
   {
-   "case": "happy-dom/vp/nomock/isolate=true",
-   "round": 1,
-   "wallSec": 136.58,
+   "case": "happy-dom/vp/nomock/warm-up",
+   "round": 0,
+   "wallSec": 79.27,
    "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
    "passed": 5000,
    "failed": 0,
    "cpuSec": {
-    "total": 454.7,
+    "total": 268.1,
     "browser": 0
    },
    "mockMisses": 0
   },
   {
-   "case": "happy-dom/vp/mock/isolate=true",
-   "round": 1,
-   "wallSec": 137.86,
+   "case": "happy-dom/vp/mock/warm-up",
+   "round": 0,
+   "wallSec": 79.88,
    "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
    "passed": 5000,
    "failed": 0,
    "cpuSec": {
-    "total": 457.8,
+    "total": 271.5,
     "browser": 0
    },
    "mockMisses": 0
   },
   {
-   "case": "happy-dom/rstest/nomock/isolate=true",
-   "round": 1,
-   "wallSec": 97.21,
+   "case": "happy-dom/rstest/nomock/warm-up",
+   "round": 0,
+   "wallSec": 62.68,
    "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
    "passed": 5000,
    "failed": 0,
    "cpuSec": {
-    "total": 288.3,
+    "total": 183.1,
     "browser": 0
    },
    "mockMisses": 0
   },
   {
-   "case": "happy-dom/rstest/mock/isolate=true",
-   "round": 1,
-   "wallSec": 99.19,
+   "case": "happy-dom/rstest/mock/warm-up",
+   "round": 0,
+   "wallSec": 64.76,
    "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
    "passed": 5000,
    "failed": 0,
    "cpuSec": {
-    "total": 294.5,
+    "total": 188.6,
     "browser": 0
    },
    "mockMisses": 0
   },
   {
-   "case": "happy-dom/jest/nomock/isolate=true",
-   "round": 1,
-   "wallSec": 17.06,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 56.6,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/jest/mock/isolate=true",
-   "round": 1,
-   "wallSec": 17.64,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 58,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/bun/nomock/isolate=true",
-   "round": 1,
-   "wallSec": 24.28,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 86.3,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/bun/mock/isolate=true",
-   "round": 1,
-   "wallSec": 24.56,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 86.9,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/node/nomock/isolate=true",
-   "round": 1,
-   "wallSec": 188.43,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 613.3,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/node/mock/isolate=true",
-   "round": 1,
-   "wallSec": 190.62,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 622.3,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/deno/nomock/isolate=true",
-   "round": 1,
-   "wallSec": 85.95,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 261.1,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/uf/nomock/isolate=true",
-   "round": 1,
-   "wallSec": 22.71,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 72.2,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/uf/mock/isolate=true",
-   "round": 1,
-   "wallSec": 27.59,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 89.3,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/vitest/nomock/isolate=false",
-   "round": 1,
-   "wallSec": 10.07,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 28.9,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/vitest/mock/isolate=false",
-   "round": 1,
-   "wallSec": 11.15,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 31,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/vp/nomock/isolate=false",
-   "round": 1,
-   "wallSec": 10.3,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 29,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/vp/mock/isolate=false",
-   "round": 1,
-   "wallSec": 11.19,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 31.1,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/rstest/nomock/isolate=false",
-   "round": 1,
-   "wallSec": 12.67,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 40.3,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/rstest/mock/isolate=false",
-   "round": 1,
-   "wallSec": 13.48,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 43.4,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/bun/nomock/isolate=false",
-   "round": 1,
-   "wallSec": 2.82,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 9.8,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/bun/mock/isolate=false",
-   "round": 1,
-   "wallSec": 3.3,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 11.8,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/node/nomock/isolate=false",
-   "round": 1,
-   "wallSec": 53.94,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 63.7,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "browser/vitest/mock/isolate=true/parallel-imports",
-   "round": 1,
-   "wallSec": 187.95,
-   "exitCode": 1,
-   "passed": 4997,
-   "failed": 3,
-   "cpuSec": {
-    "total": 647,
-    "browser": 500
-   },
-   "mockMisses": 3,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vitest/mock/isolate=true/keep-cache",
-   "round": 1,
-   "wallSec": 153.54,
-   "exitCode": 1,
-   "passed": 4998,
-   "failed": 2,
-   "cpuSec": {
-    "total": 517,
-    "browser": 388
-   },
-   "mockMisses": 2,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vitest/mock/isolate=true/parallel-imports+keep-cache",
-   "round": 1,
-   "wallSec": 152.76,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 524,
-    "browser": 394
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vitest/mock/isolate=true/pr11083",
-   "round": 1,
-   "wallSec": 165.43,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 554,
-    "browser": 417
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vitest/mixed/isolate=true",
-   "round": 1,
-   "wallSec": 143.58,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 489,
-    "browser": 389
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vitest/mixed/isolate=true/pr11083",
-   "round": 1,
-   "wallSec": 160.64,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 540,
-    "browser": 429
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vitest/mock/isolate=true",
-   "round": 2,
-   "wallSec": 186.39,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 637,
-    "browser": 496
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vp/nomock/isolate=true",
-   "round": 2,
-   "wallSec": 106.05,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 356,
-    "browser": 296
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vp/mock/isolate=true",
-   "round": 2,
-   "wallSec": 196.42,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 663,
-    "browser": 507
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/rstest/nomock/isolate=true",
-   "round": 2,
-   "wallSec": 74.77,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 87,
-    "browser": 45
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/rstest/mock/isolate=true",
-   "round": 2,
-   "wallSec": 75.7,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 88,
-    "browser": 45
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/uf/nomock/isolate=true",
-   "round": 2,
-   "wallSec": 96.34,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 357,
-    "browser": 327
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vitest/nomock/isolate=false",
-   "round": 2,
-   "wallSec": 11.67,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 31,
-    "browser": 18
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vitest/mock/isolate=false",
-   "round": 2,
-   "wallSec": 16.13,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 42,
-    "browser": 25
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vp/nomock/isolate=false",
-   "round": 2,
-   "wallSec": 12.07,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 31,
-    "browser": 17
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vp/mock/isolate=false",
-   "round": 2,
-   "wallSec": 17.15,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 46,
-    "browser": 27
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/rstest/nomock/isolate=false",
-   "round": 2,
-   "wallSec": 14.12,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 32,
-    "browser": 16
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/rstest/mock/isolate=false",
-   "round": 2,
-   "wallSec": 14.28,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 34,
-    "browser": 18
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "happy-dom/vitest/nomock/isolate=true",
-   "round": 2,
-   "wallSec": 135.47,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 451.3,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/vitest/mock/isolate=true",
-   "round": 2,
-   "wallSec": 137.17,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 455.5,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/vp/nomock/isolate=true",
-   "round": 2,
-   "wallSec": 135.6,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 450.4,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/vp/mock/isolate=true",
-   "round": 2,
-   "wallSec": 137.19,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 454.9,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/rstest/nomock/isolate=true",
-   "round": 2,
-   "wallSec": 97.14,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 288.4,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/rstest/mock/isolate=true",
-   "round": 2,
-   "wallSec": 97.97,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 291.6,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/jest/nomock/isolate=true",
-   "round": 2,
-   "wallSec": 16.52,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 54.7,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/jest/mock/isolate=true",
-   "round": 2,
-   "wallSec": 17.33,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 57.2,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/bun/nomock/isolate=true",
-   "round": 2,
-   "wallSec": 24.07,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 85,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/bun/mock/isolate=true",
-   "round": 2,
-   "wallSec": 24.36,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 86.3,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/node/nomock/isolate=true",
-   "round": 2,
-   "wallSec": 186.63,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 606.9,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/node/mock/isolate=true",
-   "round": 2,
-   "wallSec": 189.97,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 619.9,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/deno/nomock/isolate=true",
-   "round": 2,
-   "wallSec": 85.97,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 260.3,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/uf/nomock/isolate=true",
-   "round": 2,
-   "wallSec": 22.44,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 71.1,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/uf/mock/isolate=true",
-   "round": 2,
-   "wallSec": 27.27,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 88.4,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/vitest/nomock/isolate=false",
-   "round": 2,
-   "wallSec": 9.99,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 28.1,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/vitest/mock/isolate=false",
-   "round": 2,
-   "wallSec": 11.04,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 30.7,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/vp/nomock/isolate=false",
-   "round": 2,
-   "wallSec": 10.1,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 28.4,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/vp/mock/isolate=false",
-   "round": 2,
-   "wallSec": 11.22,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 30.9,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/rstest/nomock/isolate=false",
-   "round": 2,
-   "wallSec": 11.94,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 37.6,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/rstest/mock/isolate=false",
-   "round": 2,
-   "wallSec": 13.39,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 43.3,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/bun/nomock/isolate=false",
-   "round": 2,
-   "wallSec": 2.88,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 9.9,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/bun/mock/isolate=false",
-   "round": 2,
-   "wallSec": 3.33,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 11.9,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/node/nomock/isolate=false",
-   "round": 2,
-   "wallSec": 54.75,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 64.5,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "browser/vitest/mock/isolate=true/parallel-imports",
-   "round": 2,
-   "wallSec": 193.37,
-   "exitCode": 1,
-   "passed": 4999,
-   "failed": 1,
-   "cpuSec": {
-    "total": 665,
-    "browser": 514
-   },
-   "mockMisses": 1,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vitest/mock/isolate=true/keep-cache",
-   "round": 2,
-   "wallSec": 155.59,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 526,
-    "browser": 396
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vitest/mock/isolate=true/parallel-imports+keep-cache",
-   "round": 2,
-   "wallSec": 155.67,
-   "exitCode": 1,
-   "passed": 4999,
-   "failed": 1,
-   "cpuSec": {
-    "total": 532,
-    "browser": 399
-   },
-   "mockMisses": 1,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vitest/mock/isolate=true/pr11083",
-   "round": 2,
-   "wallSec": 171.82,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 576,
-    "browser": 435
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vitest/mixed/isolate=true",
-   "round": 2,
-   "wallSec": 146.65,
-   "exitCode": 1,
-   "passed": 4999,
-   "failed": 1,
-   "cpuSec": {
-    "total": 501,
-    "browser": 399
-   },
-   "mockMisses": 1,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vitest/mixed/isolate=true/pr11083",
-   "round": 2,
-   "wallSec": 162.92,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 549,
-    "browser": 436
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vitest/nomock/isolate=true",
-   "round": 2,
-   "wallSec": 103.84,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 352,
-    "browser": 296
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vp/nomock/isolate=true",
-   "round": 3,
-   "wallSec": 111.63,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 375,
-    "browser": 311
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vp/mock/isolate=true",
-   "round": 3,
-   "wallSec": 199.85,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 674,
-    "browser": 515
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/rstest/nomock/isolate=true",
-   "round": 3,
-   "wallSec": 75.33,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 88,
-    "browser": 45
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/rstest/mock/isolate=true",
-   "round": 3,
-   "wallSec": 76.01,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 88,
-    "browser": 45
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/uf/nomock/isolate=true",
-   "round": 3,
-   "wallSec": 98,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 366,
-    "browser": 333
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vitest/nomock/isolate=false",
-   "round": 3,
-   "wallSec": 11.81,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 32,
-    "browser": 18
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vitest/mock/isolate=false",
-   "round": 3,
-   "wallSec": 16.34,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 44,
-    "browser": 27
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vp/nomock/isolate=false",
-   "round": 3,
-   "wallSec": 12.13,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 30,
-    "browser": 16
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vp/mock/isolate=false",
-   "round": 3,
-   "wallSec": 16.77,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 45,
-    "browser": 27
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/rstest/nomock/isolate=false",
-   "round": 3,
-   "wallSec": 14.2,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 34,
-    "browser": 18
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/rstest/mock/isolate=false",
-   "round": 3,
-   "wallSec": 14.32,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 34,
-    "browser": 18
-   },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "happy-dom/vitest/nomock/isolate=true",
-   "round": 3,
-   "wallSec": 135.4,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 450.8,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/vitest/mock/isolate=true",
-   "round": 3,
-   "wallSec": 135.84,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 450.9,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/vp/nomock/isolate=true",
-   "round": 3,
-   "wallSec": 135.38,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 450,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/vp/mock/isolate=true",
-   "round": 3,
-   "wallSec": 136.83,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 454.6,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/rstest/nomock/isolate=true",
-   "round": 3,
-   "wallSec": 96.13,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 285.2,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/rstest/mock/isolate=true",
-   "round": 3,
-   "wallSec": 99.51,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 295.3,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/jest/nomock/isolate=true",
-   "round": 3,
-   "wallSec": 17.14,
-   "exitCode": 0,
+   "case": "happy-dom/jest/nomock/warm-up",
+   "round": 0,
+   "wallSec": 16.54,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/jest",
+    "--config",
+    "jest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
    "passed": 5000,
    "failed": 0,
    "cpuSec": {
@@ -1908,179 +854,26 @@
    "mockMisses": 0
   },
   {
-   "case": "happy-dom/jest/mock/isolate=true",
-   "round": 3,
-   "wallSec": 17.68,
+   "case": "happy-dom/jest/mock/warm-up",
+   "round": 0,
+   "wallSec": 12.84,
    "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 58.8,
-    "browser": 0
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/jest",
+    "--config",
+    "jest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
    },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/bun/nomock/isolate=true",
-   "round": 3,
-   "wallSec": 24.59,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 87,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/bun/mock/isolate=true",
-   "round": 3,
-   "wallSec": 24.72,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 88,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/node/nomock/isolate=true",
-   "round": 3,
-   "wallSec": 189.52,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 616.1,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/node/mock/isolate=true",
-   "round": 3,
-   "wallSec": 192.4,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 629.3,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/deno/nomock/isolate=true",
-   "round": 3,
-   "wallSec": 85.42,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 261.1,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/uf/nomock/isolate=true",
-   "round": 3,
-   "wallSec": 23.68,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 76.4,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/uf/mock/isolate=true",
-   "round": 3,
-   "wallSec": 26.77,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 85.6,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/vitest/nomock/isolate=false",
-   "round": 3,
-   "wallSec": 9.96,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 28.2,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/vitest/mock/isolate=false",
-   "round": 3,
-   "wallSec": 10.93,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 30.4,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/vp/nomock/isolate=false",
-   "round": 3,
-   "wallSec": 10.19,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 28.6,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/vp/mock/isolate=false",
-   "round": 3,
-   "wallSec": 11.17,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 30.9,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/rstest/nomock/isolate=false",
-   "round": 3,
-   "wallSec": 12.49,
-   "exitCode": 0,
-   "passed": 5000,
-   "failed": 0,
-   "cpuSec": {
-    "total": 39.9,
-    "browser": 0
-   },
-   "mockMisses": 0
-  },
-  {
-   "case": "happy-dom/rstest/mock/isolate=false",
-   "round": 3,
-   "wallSec": 13.43,
-   "exitCode": 0,
+   "unsetVariables": [],
    "passed": 5000,
    "failed": 0,
    "cpuSec": {
@@ -2090,14 +883,4518 @@
    "mockMisses": 0
   },
   {
-   "case": "happy-dom/bun/nomock/isolate=false",
-   "round": 3,
-   "wallSec": 2.82,
+   "case": "happy-dom/bun/nomock/warm-up",
+   "round": 0,
+   "wallSec": 18.96,
    "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/7qzj83d2d2k50zdr8wy70a7b3vyx416n-bun-1.4.5/bin/bun",
+    "test",
+    "--parallel=3",
+    "./fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
    "passed": 5000,
    "failed": 0,
    "cpuSec": {
-    "total": 9.8,
+    "total": 65,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/bun/mock/warm-up",
+   "round": 0,
+   "wallSec": 18.38,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/7qzj83d2d2k50zdr8wy70a7b3vyx416n-bun-1.4.5/bin/bun",
+    "test",
+    "--parallel=3",
+    "./fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 64.8,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/node/nomock/warm-up",
+   "round": 0,
+   "wallSec": 112.13,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/wlvz2sfxhhrfp6gh916jxsk0b27jgj65-nodejs-26.14.0/bin/node",
+    "--test",
+    "--experimental-test-module-mocks",
+    "--conditions=repro-node",
+    "--import=./host/node/setup.ts",
+    "--test-isolation=process",
+    "--test-concurrency=3",
+    "--test-reporter=spec",
+    "fixture/tests/nomock/**/*.test.ts"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 360.2,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/node/mock/warm-up",
+   "round": 0,
+   "wallSec": 114.42,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/wlvz2sfxhhrfp6gh916jxsk0b27jgj65-nodejs-26.14.0/bin/node",
+    "--test",
+    "--experimental-test-module-mocks",
+    "--conditions=repro-node",
+    "--import=./host/node/setup.ts",
+    "--test-isolation=process",
+    "--test-concurrency=3",
+    "--test-reporter=spec",
+    "fixture/tests/mock/**/*.test.ts"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 368.4,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/deno/nomock/warm-up",
+   "round": 0,
+   "wallSec": 67.85,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/f95isac9qiqrkixflaysaqkghxsh9rwz-deno-2.9.8/bin/deno",
+    "test",
+    "-A",
+    "--no-check",
+    "--parallel",
+    "--preload=./host/deno/setup.ts",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "DENO_JOBS": "3",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 204.5,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/deno/mock/warm-up",
+   "round": 0,
+   "wallSec": 80.63,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/f95isac9qiqrkixflaysaqkghxsh9rwz-deno-2.9.8/bin/deno",
+    "test",
+    "-A",
+    "--no-check",
+    "--parallel",
+    "--preload=./host/deno/setup.ts",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "DENO_JOBS": "3",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 240,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/uf/nomock/warm-up",
+   "round": 0,
+   "wallSec": 17.35,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/wlvz2sfxhhrfp6gh916jxsk0b27jgj65-nodejs-26.14.0/bin/node",
+    "scripts/uf.ts",
+    "test",
+    "--color",
+    "never",
+    "-j",
+    "3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 56,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/uf/mock/warm-up",
+   "round": 0,
+   "wallSec": 18.92,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/wlvz2sfxhhrfp6gh916jxsk0b27jgj65-nodejs-26.14.0/bin/node",
+    "scripts/uf.ts",
+    "test",
+    "--color",
+    "never",
+    "-j",
+    "3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 61.5,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vitest/nomock/isolate=true/compile-cache",
+   "round": 0,
+   "wallSec": 67.64,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache/vitest",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 233.4,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vitest/mock/isolate=true/compile-cache",
+   "round": 0,
+   "wallSec": 69.13,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache/vitest",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 238.9,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vp/nomock/isolate=true/compile-cache",
+   "round": 0,
+   "wallSec": 68.12,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache/vp",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 235.3,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vp/mock/isolate=true/compile-cache",
+   "round": 0,
+   "wallSec": 68.34,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache/vp",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 235.4,
+    "browser": 0
+   },
+   "mockMisses": 0
+  }
+ ],
+ "runs": [
+  {
+   "case": "happy-dom/vitest/nomock/isolate=true/compile-cache",
+   "round": 1,
+   "wallSec": 67.79,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache/vitest",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 234.2,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vitest/mock/isolate=true/compile-cache",
+   "round": 1,
+   "wallSec": 68.65,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache/vitest",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 236.6,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/rstest/nomock/isolate=true",
+   "round": 1,
+   "wallSec": 61.42,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 179,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/rstest/mock/isolate=true",
+   "round": 1,
+   "wallSec": 62.24,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 180.9,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "browser/vitest/nomock/isolate=false",
+   "round": 1,
+   "wallSec": 6.35,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 14,
+    "browser": 8
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/vitest/mock/isolate=false",
+   "round": 1,
+   "wallSec": 10,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 24,
+    "browser": 14
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "happy-dom/bun/nomock/isolate=false",
+   "round": 1,
+   "wallSec": 1.85,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/7qzj83d2d2k50zdr8wy70a7b3vyx416n-bun-1.4.5/bin/bun",
+    "test",
+    "--parallel=3",
+    "--no-isolate",
+    "./fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 6.1,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/bun/mock/isolate=false",
+   "round": 1,
+   "wallSec": 2.31,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/7qzj83d2d2k50zdr8wy70a7b3vyx416n-bun-1.4.5/bin/bun",
+    "test",
+    "--parallel=3",
+    "--no-isolate",
+    "./fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 8,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/jest/nomock/isolate=true",
+   "round": 1,
+   "wallSec": 11.05,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/jest",
+    "--config",
+    "jest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 37.3,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/jest/mock/isolate=true",
+   "round": 1,
+   "wallSec": 10.65,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/jest",
+    "--config",
+    "jest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 35.7,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "browser/uf/nomock/isolate=true",
+   "round": 1,
+   "wallSec": 53.98,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/wlvz2sfxhhrfp6gh916jxsk0b27jgj65-nodejs-26.14.0/bin/node",
+    "scripts/uf.ts",
+    "test",
+    "--browser",
+    "--color",
+    "never",
+    "-j",
+    "3",
+    "fixture/js/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "UF_BROWSER": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/host/uf/chromium.sh",
+    "REPRO_CHROMIUM": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 199,
+    "browser": 181
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "happy-dom/vp/nomock/isolate=true/compile-cache-cold",
+   "round": 1,
+   "wallSec": 67.81,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache-cold/vp",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 234.4,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vp/mock/isolate=true/compile-cache-cold",
+   "round": 1,
+   "wallSec": 68.5,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache-cold/vp",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 235.9,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/node/nomock/isolate=true",
+   "round": 1,
+   "wallSec": 112.45,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/wlvz2sfxhhrfp6gh916jxsk0b27jgj65-nodejs-26.14.0/bin/node",
+    "--test",
+    "--experimental-test-module-mocks",
+    "--conditions=repro-node",
+    "--import=./host/node/setup.ts",
+    "--test-isolation=process",
+    "--test-concurrency=3",
+    "--test-reporter=spec",
+    "fixture/tests/nomock/**/*.test.ts"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 361.2,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/node/mock/isolate=true",
+   "round": 1,
+   "wallSec": 114.6,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/wlvz2sfxhhrfp6gh916jxsk0b27jgj65-nodejs-26.14.0/bin/node",
+    "--test",
+    "--experimental-test-module-mocks",
+    "--conditions=repro-node",
+    "--import=./host/node/setup.ts",
+    "--test-isolation=process",
+    "--test-concurrency=3",
+    "--test-reporter=spec",
+    "fixture/tests/mock/**/*.test.ts"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 369.3,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/rstest/nomock/isolate=false",
+   "round": 1,
+   "wallSec": 10.91,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 35.1,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/rstest/mock/isolate=false",
+   "round": 1,
+   "wallSec": 11.65,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 38.4,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "browser/vp/nomock/isolate=true",
+   "round": 1,
+   "wallSec": 23.61,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 75,
+    "browser": 58
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/vp/mock/isolate=true",
+   "round": 1,
+   "wallSec": 24.57,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 82,
+    "browser": 61
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/vitest/mock/isolate=true/route-mocks",
+   "round": 1,
+   "wallSec": 86.57,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "REPRO_IMPORT_MAP_MOCKS": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 286,
+    "browser": 206
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/vitest/mixed/isolate=true/route-mocks",
+   "round": 1,
+   "wallSec": 82.07,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mixed/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "REPRO_IMPORT_MAP_MOCKS": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 271,
+    "browser": 208
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "happy-dom/uf/nomock/isolate=true",
+   "round": 1,
+   "wallSec": 16.84,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/wlvz2sfxhhrfp6gh916jxsk0b27jgj65-nodejs-26.14.0/bin/node",
+    "scripts/uf.ts",
+    "test",
+    "--color",
+    "never",
+    "-j",
+    "3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 54.9,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/uf/mock/isolate=true",
+   "round": 1,
+   "wallSec": 18.88,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/wlvz2sfxhhrfp6gh916jxsk0b27jgj65-nodejs-26.14.0/bin/node",
+    "scripts/uf.ts",
+    "test",
+    "--color",
+    "never",
+    "-j",
+    "3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 60.9,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/bun/nomock/isolate=true",
+   "round": 1,
+   "wallSec": 17.38,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/7qzj83d2d2k50zdr8wy70a7b3vyx416n-bun-1.4.5/bin/bun",
+    "test",
+    "--parallel=3",
+    "./fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 61.7,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/bun/mock/isolate=true",
+   "round": 1,
+   "wallSec": 17.65,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/7qzj83d2d2k50zdr8wy70a7b3vyx416n-bun-1.4.5/bin/bun",
+    "test",
+    "--parallel=3",
+    "./fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 62.7,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/node/nomock/isolate=false",
+   "round": 1,
+   "wallSec": 14.45,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/wlvz2sfxhhrfp6gh916jxsk0b27jgj65-nodejs-26.14.0/bin/node",
+    "--test",
+    "--experimental-test-module-mocks",
+    "--conditions=repro-node",
+    "--import=./host/node/setup.ts",
+    "--test-isolation=none",
+    "--test-concurrency=3",
+    "--test-reporter=spec",
+    "fixture/tests/nomock/**/*.test.ts"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 21.8,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vitest/nomock/isolate=true",
+   "round": 1,
+   "wallSec": 77.35,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 263.7,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vitest/mock/isolate=true",
+   "round": 1,
+   "wallSec": 77.21,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 262.5,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vitest/nomock/isolate=true/compile-cache-cold",
+   "round": 1,
+   "wallSec": 67.56,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache-cold/vitest",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 233.6,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vitest/mock/isolate=true/compile-cache-cold",
+   "round": 1,
+   "wallSec": 67.83,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache-cold/vitest",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 233.8,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vp/nomock/isolate=false",
+   "round": 1,
+   "wallSec": 5.28,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 16.9,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vp/mock/isolate=false",
+   "round": 1,
+   "wallSec": 5.5,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 17.3,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vitest/nomock/isolate=false",
+   "round": 1,
+   "wallSec": 5.14,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 16.4,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vitest/mock/isolate=false",
+   "round": 1,
+   "wallSec": 5.43,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 17.3,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vp/nomock/isolate=true/compile-cache",
+   "round": 1,
+   "wallSec": 67.46,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache/vp",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 232.7,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vp/mock/isolate=true/compile-cache",
+   "round": 1,
+   "wallSec": 67.86,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache/vp",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 233.9,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "browser/vitest/mock/isolate=true/keep-cache",
+   "round": 1,
+   "wallSec": 85.81,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "REPRO_IMPORT_MAP_MOCKS": "false",
+    "REPRO_EXP_KEEP_CACHE": "1",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 280,
+    "browser": 203
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/vitest/nomock/isolate=true",
+   "round": 1,
+   "wallSec": 21.93,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 74,
+    "browser": 58
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/vitest/mock/isolate=true",
+   "round": 1,
+   "wallSec": 25.09,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 82,
+    "browser": 62
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/vitest/mixed/isolate=true",
+   "round": 1,
+   "wallSec": 23.51,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mixed/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 77,
+    "browser": 59
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "happy-dom/vp/nomock/isolate=true",
+   "round": 1,
+   "wallSec": 75.8,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 258.3,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vp/mock/isolate=true",
+   "round": 1,
+   "wallSec": 77.24,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 262.6,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "browser/vp/nomock/isolate=false",
+   "round": 1,
+   "wallSec": 6.12,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 14,
+    "browser": 8
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/vp/mock/isolate=false",
+   "round": 1,
+   "wallSec": 10.27,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 25,
+    "browser": 14
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "happy-dom/deno/nomock/isolate=true",
+   "round": 1,
+   "wallSec": 63.18,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/f95isac9qiqrkixflaysaqkghxsh9rwz-deno-2.9.8/bin/deno",
+    "test",
+    "-A",
+    "--no-check",
+    "--parallel",
+    "--preload=./host/deno/setup.ts",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "DENO_JOBS": "3",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 193,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/deno/mock/isolate=true",
+   "round": 1,
+   "wallSec": 78.38,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/f95isac9qiqrkixflaysaqkghxsh9rwz-deno-2.9.8/bin/deno",
+    "test",
+    "-A",
+    "--no-check",
+    "--parallel",
+    "--preload=./host/deno/setup.ts",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "DENO_JOBS": "3",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 233.5,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "browser/rstest/nomock/isolate=true",
+   "round": 1,
+   "wallSec": 52.39,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 59,
+    "browser": 28
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/rstest/mock/isolate=true",
+   "round": 1,
+   "wallSec": 52.98,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 59.3,
+    "browser": 28
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/rstest/nomock/isolate=false",
+   "round": 1,
+   "wallSec": 9.97,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 21,
+    "browser": 9
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/rstest/mock/isolate=false",
+   "round": 1,
+   "wallSec": 10.15,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 25,
+    "browser": 13
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "happy-dom/rstest/mock/isolate=false",
+   "round": 2,
+   "wallSec": 11.68,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 38.3,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/rstest/nomock/isolate=false",
+   "round": 2,
+   "wallSec": 11.09,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 35.6,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "browser/vp/mock/isolate=true",
+   "round": 2,
+   "wallSec": 25.72,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 83,
+    "browser": 62
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/vp/nomock/isolate=true",
+   "round": 2,
+   "wallSec": 22.92,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 75,
+    "browser": 58
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/vitest/mixed/isolate=true/route-mocks",
+   "round": 2,
+   "wallSec": 83.45,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mixed/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "REPRO_IMPORT_MAP_MOCKS": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 274,
+    "browser": 210
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/vitest/mock/isolate=true/route-mocks",
+   "round": 2,
+   "wallSec": 88.38,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "REPRO_IMPORT_MAP_MOCKS": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 289,
+    "browser": 209
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "happy-dom/uf/mock/isolate=true",
+   "round": 2,
+   "wallSec": 19.01,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/wlvz2sfxhhrfp6gh916jxsk0b27jgj65-nodejs-26.14.0/bin/node",
+    "scripts/uf.ts",
+    "test",
+    "--color",
+    "never",
+    "-j",
+    "3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 61.8,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/uf/nomock/isolate=true",
+   "round": 2,
+   "wallSec": 16.91,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/wlvz2sfxhhrfp6gh916jxsk0b27jgj65-nodejs-26.14.0/bin/node",
+    "scripts/uf.ts",
+    "test",
+    "--color",
+    "never",
+    "-j",
+    "3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 55.2,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/bun/mock/isolate=true",
+   "round": 2,
+   "wallSec": 18.02,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/7qzj83d2d2k50zdr8wy70a7b3vyx416n-bun-1.4.5/bin/bun",
+    "test",
+    "--parallel=3",
+    "./fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 63.9,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/bun/nomock/isolate=true",
+   "round": 2,
+   "wallSec": 17.87,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/7qzj83d2d2k50zdr8wy70a7b3vyx416n-bun-1.4.5/bin/bun",
+    "test",
+    "--parallel=3",
+    "./fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 63.4,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/node/nomock/isolate=false",
+   "round": 2,
+   "wallSec": 14.79,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/wlvz2sfxhhrfp6gh916jxsk0b27jgj65-nodejs-26.14.0/bin/node",
+    "--test",
+    "--experimental-test-module-mocks",
+    "--conditions=repro-node",
+    "--import=./host/node/setup.ts",
+    "--test-isolation=none",
+    "--test-concurrency=3",
+    "--test-reporter=spec",
+    "fixture/tests/nomock/**/*.test.ts"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 22,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vitest/mock/isolate=true",
+   "round": 2,
+   "wallSec": 78.51,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 267.6,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vitest/nomock/isolate=true",
+   "round": 2,
+   "wallSec": 78.68,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 268.6,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vitest/mock/isolate=true/compile-cache-cold",
+   "round": 2,
+   "wallSec": 70.38,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache-cold/vitest",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 243.2,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vitest/nomock/isolate=true/compile-cache-cold",
+   "round": 2,
+   "wallSec": 69.28,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache-cold/vitest",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 239.5,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vp/mock/isolate=false",
+   "round": 2,
+   "wallSec": 5.8,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 18.3,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vp/nomock/isolate=false",
+   "round": 2,
+   "wallSec": 5.46,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 17.4,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vitest/mock/isolate=false",
+   "round": 2,
+   "wallSec": 5.7,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 18,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vitest/nomock/isolate=false",
+   "round": 2,
+   "wallSec": 5.36,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 17.1,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vp/mock/isolate=true/compile-cache",
+   "round": 2,
+   "wallSec": 69.82,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache/vp",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 240.9,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vp/nomock/isolate=true/compile-cache",
+   "round": 2,
+   "wallSec": 68.69,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache/vp",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 237.7,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "browser/vitest/mock/isolate=true/keep-cache",
+   "round": 2,
+   "wallSec": 88.46,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "REPRO_IMPORT_MAP_MOCKS": "false",
+    "REPRO_EXP_KEEP_CACHE": "1",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 290,
+    "browser": 209
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/vitest/mixed/isolate=true",
+   "round": 2,
+   "wallSec": 24.09,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mixed/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 81,
+    "browser": 62
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/vitest/mock/isolate=true",
+   "round": 2,
+   "wallSec": 25.47,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 83,
+    "browser": 62
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/vitest/nomock/isolate=true",
+   "round": 2,
+   "wallSec": 22.63,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 75,
+    "browser": 58
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "happy-dom/vp/mock/isolate=true",
+   "round": 2,
+   "wallSec": 77.81,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 264.7,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vp/nomock/isolate=true",
+   "round": 2,
+   "wallSec": 77.39,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 263,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "browser/vp/mock/isolate=false",
+   "round": 2,
+   "wallSec": 10.61,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 25,
+    "browser": 14
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/vp/nomock/isolate=false",
+   "round": 2,
+   "wallSec": 6.34,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 14,
+    "browser": 8
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "happy-dom/deno/mock/isolate=true",
+   "round": 2,
+   "wallSec": 78.94,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/f95isac9qiqrkixflaysaqkghxsh9rwz-deno-2.9.8/bin/deno",
+    "test",
+    "-A",
+    "--no-check",
+    "--parallel",
+    "--preload=./host/deno/setup.ts",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "DENO_JOBS": "3",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 236.6,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/deno/nomock/isolate=true",
+   "round": 2,
+   "wallSec": 67.28,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/f95isac9qiqrkixflaysaqkghxsh9rwz-deno-2.9.8/bin/deno",
+    "test",
+    "-A",
+    "--no-check",
+    "--parallel",
+    "--preload=./host/deno/setup.ts",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "DENO_JOBS": "3",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 203.9,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "browser/rstest/mock/isolate=true",
+   "round": 2,
+   "wallSec": 53.73,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 61,
+    "browser": 29
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/rstest/nomock/isolate=true",
+   "round": 2,
+   "wallSec": 52.27,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 58,
+    "browser": 28
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/rstest/mock/isolate=false",
+   "round": 2,
+   "wallSec": 10.19,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 25,
+    "browser": 13
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/rstest/nomock/isolate=false",
+   "round": 2,
+   "wallSec": 10.14,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 22,
+    "browser": 10
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "happy-dom/vitest/mock/isolate=true/compile-cache",
+   "round": 2,
+   "wallSec": 69.49,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache/vitest",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 240.1,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vitest/nomock/isolate=true/compile-cache",
+   "round": 2,
+   "wallSec": 68.52,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache/vitest",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 237.1,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/rstest/mock/isolate=true",
+   "round": 2,
+   "wallSec": 64.6,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 187.7,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/rstest/nomock/isolate=true",
+   "round": 2,
+   "wallSec": 63.88,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 186,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "browser/vitest/mock/isolate=false",
+   "round": 2,
+   "wallSec": 9.88,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 24,
+    "browser": 14
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/vitest/nomock/isolate=false",
+   "round": 2,
+   "wallSec": 6.2,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 14,
+    "browser": 8
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "happy-dom/bun/mock/isolate=false",
+   "round": 2,
+   "wallSec": 2.2,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/7qzj83d2d2k50zdr8wy70a7b3vyx416n-bun-1.4.5/bin/bun",
+    "test",
+    "--parallel=3",
+    "--no-isolate",
+    "./fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 7.6,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/bun/nomock/isolate=false",
+   "round": 2,
+   "wallSec": 1.9,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/7qzj83d2d2k50zdr8wy70a7b3vyx416n-bun-1.4.5/bin/bun",
+    "test",
+    "--parallel=3",
+    "--no-isolate",
+    "./fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 6.3,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/jest/mock/isolate=true",
+   "round": 2,
+   "wallSec": 11.14,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/jest",
+    "--config",
+    "jest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 37.5,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/jest/nomock/isolate=true",
+   "round": 2,
+   "wallSec": 11.13,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/jest",
+    "--config",
+    "jest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 37.6,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "browser/uf/nomock/isolate=true",
+   "round": 2,
+   "wallSec": 54.1,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/wlvz2sfxhhrfp6gh916jxsk0b27jgj65-nodejs-26.14.0/bin/node",
+    "scripts/uf.ts",
+    "test",
+    "--browser",
+    "--color",
+    "never",
+    "-j",
+    "3",
+    "fixture/js/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "UF_BROWSER": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/host/uf/chromium.sh",
+    "REPRO_CHROMIUM": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 200,
+    "browser": 182
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "happy-dom/vp/mock/isolate=true/compile-cache-cold",
+   "round": 2,
+   "wallSec": 68.64,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache-cold/vp",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 236.3,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vp/nomock/isolate=true/compile-cache-cold",
+   "round": 2,
+   "wallSec": 67.84,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache-cold/vp",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 234.5,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/node/mock/isolate=true",
+   "round": 2,
+   "wallSec": 112.35,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/wlvz2sfxhhrfp6gh916jxsk0b27jgj65-nodejs-26.14.0/bin/node",
+    "--test",
+    "--experimental-test-module-mocks",
+    "--conditions=repro-node",
+    "--import=./host/node/setup.ts",
+    "--test-isolation=process",
+    "--test-concurrency=3",
+    "--test-reporter=spec",
+    "fixture/tests/mock/**/*.test.ts"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 361.9,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/node/nomock/isolate=true",
+   "round": 2,
+   "wallSec": 109.16,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/wlvz2sfxhhrfp6gh916jxsk0b27jgj65-nodejs-26.14.0/bin/node",
+    "--test",
+    "--experimental-test-module-mocks",
+    "--conditions=repro-node",
+    "--import=./host/node/setup.ts",
+    "--test-isolation=process",
+    "--test-concurrency=3",
+    "--test-reporter=spec",
+    "fixture/tests/nomock/**/*.test.ts"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 350.6,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vitest/nomock/isolate=false",
+   "round": 3,
+   "wallSec": 4.94,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 15.8,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vitest/mock/isolate=false",
+   "round": 3,
+   "wallSec": 5.32,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 16.8,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vp/nomock/isolate=true/compile-cache",
+   "round": 3,
+   "wallSec": 66.28,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache/vp",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 228.6,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vp/mock/isolate=true/compile-cache",
+   "round": 3,
+   "wallSec": 67.94,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache/vp",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 233.5,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "browser/vitest/mock/isolate=true/keep-cache",
+   "round": 3,
+   "wallSec": 86.47,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "REPRO_IMPORT_MAP_MOCKS": "false",
+    "REPRO_EXP_KEEP_CACHE": "1",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 279,
+    "browser": 201
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/vitest/nomock/isolate=true",
+   "round": 3,
+   "wallSec": 22.14,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 74,
+    "browser": 58
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/vitest/mock/isolate=true",
+   "round": 3,
+   "wallSec": 24.53,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 80,
+    "browser": 60
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/vitest/mixed/isolate=true",
+   "round": 3,
+   "wallSec": 23.72,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mixed/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 81,
+    "browser": 62
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "happy-dom/vp/nomock/isolate=true",
+   "round": 3,
+   "wallSec": 76.39,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 260.3,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vp/mock/isolate=true",
+   "round": 3,
+   "wallSec": 75.92,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 258.1,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "browser/vp/nomock/isolate=false",
+   "round": 3,
+   "wallSec": 5.97,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 13,
+    "browser": 8
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/vp/mock/isolate=false",
+   "round": 3,
+   "wallSec": 10.01,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 24,
+    "browser": 13
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "happy-dom/deno/nomock/isolate=true",
+   "round": 3,
+   "wallSec": 62.64,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/f95isac9qiqrkixflaysaqkghxsh9rwz-deno-2.9.8/bin/deno",
+    "test",
+    "-A",
+    "--no-check",
+    "--parallel",
+    "--preload=./host/deno/setup.ts",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "DENO_JOBS": "3",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 191,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/deno/mock/isolate=true",
+   "round": 3,
+   "wallSec": 75.61,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/f95isac9qiqrkixflaysaqkghxsh9rwz-deno-2.9.8/bin/deno",
+    "test",
+    "-A",
+    "--no-check",
+    "--parallel",
+    "--preload=./host/deno/setup.ts",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "DENO_JOBS": "3",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 227.8,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "browser/rstest/nomock/isolate=true",
+   "round": 3,
+   "wallSec": 51.83,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 58.2,
+    "browser": 27
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/rstest/mock/isolate=true",
+   "round": 3,
+   "wallSec": 51.46,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 57.3,
+    "browser": 27
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/rstest/nomock/isolate=false",
+   "round": 3,
+   "wallSec": 9.51,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 19,
+    "browser": 8
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/rstest/mock/isolate=false",
+   "round": 3,
+   "wallSec": 9.61,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 21,
+    "browser": 9
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "happy-dom/vitest/nomock/isolate=true/compile-cache",
+   "round": 3,
+   "wallSec": 65.79,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache/vitest",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 226.8,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vitest/mock/isolate=true/compile-cache",
+   "round": 3,
+   "wallSec": 67.36,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache/vitest",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 232,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/rstest/nomock/isolate=true",
+   "round": 3,
+   "wallSec": 62.13,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 180.3,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/rstest/mock/isolate=true",
+   "round": 3,
+   "wallSec": 62.07,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 180.1,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "browser/vitest/nomock/isolate=false",
+   "round": 3,
+   "wallSec": 5.93,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 13,
+    "browser": 8
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/vitest/mock/isolate=false",
+   "round": 3,
+   "wallSec": 9.57,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 24,
+    "browser": 14
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "happy-dom/bun/nomock/isolate=false",
+   "round": 3,
+   "wallSec": 1.82,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/7qzj83d2d2k50zdr8wy70a7b3vyx416n-bun-1.4.5/bin/bun",
+    "test",
+    "--parallel=3",
+    "--no-isolate",
+    "./fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 6.1,
     "browser": 0
    },
    "mockMisses": 0
@@ -2105,21 +5402,525 @@
   {
    "case": "happy-dom/bun/mock/isolate=false",
    "round": 3,
-   "wallSec": 3.26,
+   "wallSec": 2.18,
    "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/7qzj83d2d2k50zdr8wy70a7b3vyx416n-bun-1.4.5/bin/bun",
+    "test",
+    "--parallel=3",
+    "--no-isolate",
+    "./fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
    "passed": 5000,
    "failed": 0,
    "cpuSec": {
-    "total": 11.7,
+    "total": 7.6,
     "browser": 0
    },
    "mockMisses": 0
   },
   {
-   "case": "happy-dom/node/nomock/isolate=false",
+   "case": "happy-dom/jest/nomock/isolate=true",
    "round": 3,
-   "wallSec": 51.75,
+   "wallSec": 10.98,
    "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/jest",
+    "--config",
+    "jest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 37,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/jest/mock/isolate=true",
+   "round": 3,
+   "wallSec": 10.17,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/jest",
+    "--config",
+    "jest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 33.8,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "browser/uf/nomock/isolate=true",
+   "round": 3,
+   "wallSec": 53.31,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/wlvz2sfxhhrfp6gh916jxsk0b27jgj65-nodejs-26.14.0/bin/node",
+    "scripts/uf.ts",
+    "test",
+    "--browser",
+    "--color",
+    "never",
+    "-j",
+    "3",
+    "fixture/js/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "UF_BROWSER": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/host/uf/chromium.sh",
+    "REPRO_CHROMIUM": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 198,
+    "browser": 180
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "happy-dom/vp/nomock/isolate=true/compile-cache-cold",
+   "round": 3,
+   "wallSec": 67.14,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache-cold/vp",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 231.7,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vp/mock/isolate=true/compile-cache-cold",
+   "round": 3,
+   "wallSec": 67.34,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache-cold/vp",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 231.7,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/node/nomock/isolate=true",
+   "round": 3,
+   "wallSec": 111.24,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/wlvz2sfxhhrfp6gh916jxsk0b27jgj65-nodejs-26.14.0/bin/node",
+    "--test",
+    "--experimental-test-module-mocks",
+    "--conditions=repro-node",
+    "--import=./host/node/setup.ts",
+    "--test-isolation=process",
+    "--test-concurrency=3",
+    "--test-reporter=spec",
+    "fixture/tests/nomock/**/*.test.ts"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 356.3,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/node/mock/isolate=true",
+   "round": 3,
+   "wallSec": 112.93,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/wlvz2sfxhhrfp6gh916jxsk0b27jgj65-nodejs-26.14.0/bin/node",
+    "--test",
+    "--experimental-test-module-mocks",
+    "--conditions=repro-node",
+    "--import=./host/node/setup.ts",
+    "--test-isolation=process",
+    "--test-concurrency=3",
+    "--test-reporter=spec",
+    "fixture/tests/mock/**/*.test.ts"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 363.6,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/rstest/nomock/isolate=false",
+   "round": 3,
+   "wallSec": 10.87,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 35,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/rstest/mock/isolate=false",
+   "round": 3,
+   "wallSec": 11.7,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/rstest",
+    "run",
+    "--config",
+    "rstest.config.ts",
+    "--reporter",
+    "default",
+    "--pool.maxWorkers",
+    "3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 38.3,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "browser/vp/nomock/isolate=true",
+   "round": 3,
+   "wallSec": 22.35,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 75,
+    "browser": 58
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/vp/mock/isolate=true",
+   "round": 3,
+   "wallSec": 25.37,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 83,
+    "browser": 62
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/vitest/mock/isolate=true/route-mocks",
+   "round": 3,
+   "wallSec": 87.3,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "REPRO_IMPORT_MAP_MOCKS": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 287,
+    "browser": 206
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "browser/vitest/mixed/isolate=true/route-mocks",
+   "round": 3,
+   "wallSec": 82.81,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mixed/"
+   ],
+   "variables": {
+    "REPRO_ENV": "browser",
+    "REPRO_ISOLATE": "true",
+    "REPRO_IMPORT_MAP_MOCKS": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1",
+    "DEBUG": "pw:browser"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 276,
+    "browser": 211
+   },
+   "mockMisses": 0,
+   "browserExecutables": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   ]
+  },
+  {
+   "case": "happy-dom/uf/nomock/isolate=true",
+   "round": 3,
+   "wallSec": 16.82,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/wlvz2sfxhhrfp6gh916jxsk0b27jgj65-nodejs-26.14.0/bin/node",
+    "scripts/uf.ts",
+    "test",
+    "--color",
+    "never",
+    "-j",
+    "3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 55,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/uf/mock/isolate=true",
+   "round": 3,
+   "wallSec": 18.92,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/wlvz2sfxhhrfp6gh916jxsk0b27jgj65-nodejs-26.14.0/bin/node",
+    "scripts/uf.ts",
+    "test",
+    "--color",
+    "never",
+    "-j",
+    "3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
    "passed": 5000,
    "failed": 0,
    "cpuSec": {
@@ -2129,132 +5930,281 @@
    "mockMisses": 0
   },
   {
-   "case": "browser/vitest/mock/isolate=true/parallel-imports",
+   "case": "happy-dom/bun/nomock/isolate=true",
    "round": 3,
-   "wallSec": 187.95,
-   "exitCode": 1,
-   "passed": 4999,
-   "failed": 1,
-   "cpuSec": {
-    "total": 647,
-    "browser": 500
-   },
-   "mockMisses": 1,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vitest/mock/isolate=true/keep-cache",
-   "round": 3,
-   "wallSec": 155.03,
-   "exitCode": 1,
-   "passed": 4999,
-   "failed": 1,
-   "cpuSec": {
-    "total": 521,
-    "browser": 392
-   },
-   "mockMisses": 1,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vitest/mock/isolate=true/parallel-imports+keep-cache",
-   "round": 3,
-   "wallSec": 154.42,
-   "exitCode": 1,
-   "passed": 4999,
-   "failed": 1,
-   "cpuSec": {
-    "total": 532,
-    "browser": 400
-   },
-   "mockMisses": 1,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vitest/mock/isolate=true/pr11083",
-   "round": 3,
-   "wallSec": 167.51,
+   "wallSec": 18.57,
    "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/7qzj83d2d2k50zdr8wy70a7b3vyx416n-bun-1.4.5/bin/bun",
+    "test",
+    "--parallel=3",
+    "./fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
    "passed": 5000,
    "failed": 0,
    "cpuSec": {
-    "total": 562,
-    "browser": 424
+    "total": 65.8,
+    "browser": 0
    },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
+   "mockMisses": 0
   },
   {
-   "case": "browser/vitest/mixed/isolate=true",
+   "case": "happy-dom/bun/mock/isolate=true",
    "round": 3,
-   "wallSec": 151.34,
-   "exitCode": 1,
-   "passed": 4999,
-   "failed": 1,
-   "cpuSec": {
-    "total": 516,
-    "browser": 411
-   },
-   "mockMisses": 1,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
-  },
-  {
-   "case": "browser/vitest/mixed/isolate=true/pr11083",
-   "round": 3,
-   "wallSec": 166.67,
+   "wallSec": 18.46,
    "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/7qzj83d2d2k50zdr8wy70a7b3vyx416n-bun-1.4.5/bin/bun",
+    "test",
+    "--parallel=3",
+    "./fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
    "passed": 5000,
    "failed": 0,
    "cpuSec": {
-    "total": 561,
-    "browser": 446
+    "total": 65.5,
+    "browser": 0
    },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
+   "mockMisses": 0
   },
   {
-   "case": "browser/vitest/nomock/isolate=true",
+   "case": "happy-dom/node/nomock/isolate=false",
    "round": 3,
-   "wallSec": 105.27,
+   "wallSec": 15.29,
    "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/nix/store/wlvz2sfxhhrfp6gh916jxsk0b27jgj65-nodejs-26.14.0/bin/node",
+    "--test",
+    "--experimental-test-module-mocks",
+    "--conditions=repro-node",
+    "--import=./host/node/setup.ts",
+    "--test-isolation=none",
+    "--test-concurrency=3",
+    "--test-reporter=spec",
+    "fixture/tests/nomock/**/*.test.ts"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
    "passed": 5000,
    "failed": 0,
    "cpuSec": {
-    "total": 354,
-    "browser": 297
+    "total": 22.8,
+    "browser": 0
    },
-   "mockMisses": 0,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
+   "mockMisses": 0
   },
   {
-   "case": "browser/vitest/mock/isolate=true",
+   "case": "happy-dom/vitest/nomock/isolate=true",
    "round": 3,
-   "wallSec": 192.18,
-   "exitCode": 1,
-   "passed": 4998,
-   "failed": 2,
-   "cpuSec": {
-    "total": 658,
-    "browser": 512
+   "wallSec": 77.3,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
    },
-   "mockMisses": 2,
-   "browserExecutables": [
-    "/nix/store/2r6jknbva6pv5jhsay64arihz9y06mw2-playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-   ]
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 264.1,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vitest/mock/isolate=true",
+   "round": 3,
+   "wallSec": 77.51,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 264.1,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vitest/nomock/isolate=true/compile-cache-cold",
+   "round": 3,
+   "wallSec": 67.98,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache-cold/vitest",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 234.7,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vitest/mock/isolate=true/compile-cache-cold",
+   "round": 3,
+   "wallSec": 68.07,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "true",
+    "NODE_COMPILE_CACHE": "/home/runner/work/js-test-runner-competition/js-test-runner-competition/results/ci/compile-cache/compile-cache-cold/vitest",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [
+    "NODE_DISABLE_COMPILE_CACHE"
+   ],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 234.8,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vp/nomock/isolate=false",
+   "round": 3,
+   "wallSec": 5.24,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/nomock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 16.6,
+    "browser": 0
+   },
+   "mockMisses": 0
+  },
+  {
+   "case": "happy-dom/vp/mock/isolate=false",
+   "round": 3,
+   "wallSec": 5.62,
+   "exitCode": 0,
+   "timedOut": false,
+   "expectedTests": 5000,
+   "command": [
+    "/home/runner/work/js-test-runner-competition/js-test-runner-competition/node_modules/.bin/vp",
+    "test",
+    "run",
+    "--config",
+    "vite.config.ts",
+    "--maxWorkers=3",
+    "fixture/tests/mock/"
+   ],
+   "variables": {
+    "REPRO_ENV": "happy-dom",
+    "REPRO_ISOLATE": "false",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "unsetVariables": [],
+   "passed": 5000,
+   "failed": 0,
+   "cpuSec": {
+    "total": 17.7,
+    "browser": 0
+   },
+   "mockMisses": 0
   }
  ]
 }
