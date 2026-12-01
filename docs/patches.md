@@ -1,39 +1,42 @@
-# Profiling patches
+# Profiling patches and controlled comparisons
 
-[`patches/`](../patches) holds `pnpm patch` patches. They're always installed, but do nothing
-until you set their environment variable.
+[`patches/`](../patches) holds the `pnpm patch` patches for Vitest 5.1.2 and Vite+'s bundled
+Vitest 5.1.1. Profiling is enabled with `REPRO_PROF_DIR`; it records observations while preserving
+the runner's mocking decisions.
 
 ## Measuring
 
-| Package                      | Variable         | What it records                                                                     |
-| ---------------------------- | ---------------- | ----------------------------------------------------------------------------------- |
-| `@vitest/browser`            | `REPRO_PROF_DIR` | per test file: requests and load time; server side: `200` vs `304`, event loop load |
-| `@vitest/browser-playwright` | `REPRO_PROF_DIR` | routes added, route checks, time spent adding and removing routes                   |
+| Package                      | Variable         | What it records                                                                                                |
+| ---------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------- |
+| `@vitest/browser`            | `REPRO_PROF_DIR` | per-file imports and requests; HTTP 200/304; event-loop load; import-map and provider-route mock registrations |
+| `@vitest/browser-playwright` | `REPRO_PROF_DIR` | route registrations, predicate calls, and route setup/cleanup time                                             |
 
-`vp run bench --profile` turns them on and prints a summary.
-[`scripts/profile.ts`](../scripts/profile.ts) reads what they write.
+`vp run bench --profile` enables the patches. [`scripts/profile.ts`](../scripts/profile.ts)
+reads their output. Import-map runs legitimately record zero provider routes; the separate mock
+transport counters and the forced-route smoke tests qualify both paths.
 
-## Experiments
+## Comparisons
 
-| Package           | Variable                       | What it changes                                        |
-| ----------------- | ------------------------------ | ------------------------------------------------------ |
-| `@vitest/mocker`  | `REPRO_EXP_PARALLEL_IMPORTS=1` | starts all of a file's imports at once, not one by one |
-| `playwright-core` | `REPRO_EXP_KEEP_CACHE=1`       | leaves the HTTP cache alone while intercepting         |
+`vp run bench --experiments` adds Vitest browser cases with request interception, selected by the
+released `browser.importMapMocks: false` option (`REPRO_IMPORT_MAP_MOCKS=false` in these configs),
+and a `mixed` suite with and without that setting. Defaults use import maps on supported browsers
+when isolation is enabled; the main tables retain those defaults.
 
-`vp run bench --experiments` runs each of them on Vitest's `mock` suite, plus the unpatched
-`mixed` suite. Vitest 5.1.2 includes [#11083](https://github.com/vitest-dev/vitest/pull/11083),
-so the old backport is no longer an experiment. Vite+ uses matching 5.1.1 profiling patches.
+The `playwright-core` patch is enabled only by `REPRO_EXP_KEEP_CACHE=1`. It leaves Chromium's HTTP
+cache enabled while routing requests. That diagnostic case also disables import-map mocks and
+is compared with the otherwise matching request-interception case. Correctness results remain
+visible for every variant. The old parallel-import and #11083 backport experiments belong to
+[the 5.0.3 analysis](vi-mock-in-browser-mode-5.0.3.md); they are not applied to current runs.
 
-The same option also measures Vitest and Vite+ in happy-dom with `NODE_COMPILE_CACHE`, using both
-an empty cache per run and a cache warmed before timing. Directories are separate per runner and
-mode; isolation is on. The main tables keep runner defaults. This follows the conditions discussed in
-[#12135](https://github.com/vitest-dev/vitest/pull/12135#issuecomment-7312348348), but uses the
-released opt-in. The automatic Linux forks cache from that PR is not part of 5.1.2.
+The same command measures Vitest and Vite+ in happy-dom with explicit `NODE_COMPILE_CACHE`, both
+empty per run and warmed before timing. Each runner/mode has its own directory. The reset is
+outside the timer. These are released opt-ins motivated by
+[#12135](https://github.com/vitest-dev/vitest/pull/12135#issuecomment-7312348348); its automatic
+Linux forks cache is not included in 5.1.2.
 
-## Notes
+## Versions
 
-- `vp test` uses Vite+'s own Vitest, Vite and matching Playwright provider (5.1.1).
-  [`pnpm-workspace.yaml`](../pnpm-workspace.yaml) keeps its provider separate from standalone
-  Vitest and its 5.1.2 provider.
-- The lockfile pins Playwright and its Chromium revision. Every browser runner, including uf,
-  launches that same downloaded headless shell, and the results record the observed executables.
+- Vite+ 1.8.0 uses its bundled Vitest 5.1.1, Vite and matching Playwright provider.
+  [`pnpm-workspace.yaml`](../pnpm-workspace.yaml) keeps this pair separate from standalone 5.1.2.
+- Playwright 1.65.1 and its exact Chromium revision come from the lockfile. All browser runners,
+  including uf, launch that same downloaded headless shell. Observed executables are recorded.

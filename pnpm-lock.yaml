@@ -189,12 +189,10 @@ overrides:
 packageExtensionsChecksum: sha256-LfO7uaU2w1R/lxwa8qCsQ1jQ6oaDV/6dAmwxvdJswMs=
 
 patchedDependencies:
-  '@vitest/browser-playwright@5.1.1': 0658dd2534f6945fa4ae5e8bb1fff2057d6f81b1ad57a26cb840a0dda8a717d0
-  '@vitest/browser-playwright@5.1.2': 0658dd2534f6945fa4ae5e8bb1fff2057d6f81b1ad57a26cb840a0dda8a717d0
-  '@vitest/browser@5.1.1': 476c63da9a0e60c60c4e04fa6cd3e900da26f7e70c76a68c47549582f6d7f42c
-  '@vitest/browser@5.1.2': 1279848c4084166a5982df2ed214d25da192b6a128c28d25834baf67e6a57d33
-  '@vitest/mocker@5.1.1': d52ee8ff19717e7501dbfa0cf8db2e2bde939862334837509aa35f7a19a72867
-  '@vitest/mocker@5.1.2': d52ee8ff19717e7501dbfa0cf8db2e2bde939862334837509aa35f7a19a72867
+  '@vitest/browser-playwright@5.1.1': acfdeaf562c9a8e4e8c4ee61a261c783acf03ccf8739e517f5fff2061e631ec6
+  '@vitest/browser-playwright@5.1.2': acfdeaf562c9a8e4e8c4ee61a261c783acf03ccf8739e517f5fff2061e631ec6
+  '@vitest/browser@5.1.1': bbf3eda170729dd92e479c21e26f46e742d2f938cecefbaccffe3971324239a8
+  '@vitest/browser@5.1.2': d0de82b6fe2390a26c0c1baa37a5e824618e314d137992589574aaecfa655353
   playwright-core@1.65.1: be332009143310f1e571163fc654733aab263e3ee694439ec84fc6e4a3e667c9
 
 importers:
@@ -245,7 +243,7 @@ importers:
         version: 0.51.1
       '@vitest/browser-playwright':
         specifier: 5.1.2
-        version: 5.1.2(patch_hash=0658dd2534f6945fa4ae5e8bb1fff2057d6f81b1ad57a26cb840a0dda8a717d0)(playwright@1.65.1)(vite@8.4.0(@types/node@26.6.11))(vitest@5.1.2)
+        version: 5.1.2(patch_hash=acfdeaf562c9a8e4e8c4ee61a261c783acf03ccf8739e517f5fff2061e631ec6)(playwright@1.65.1)(vite@8.4.0(@types/node@26.6.11))(vitest@5.1.2)
       '@vitest/browser-preview':
         specifier: 5.1.2
         version: 5.1.2(vite@8.4.0(@types/node@26.6.11))(vitest@5.1.2)
@@ -5481,10 +5479,10 @@ snapshots:
   '@unrs/resolver-binding-win32-x64-msvc@1.12.2':
     optional: true
 
-  '@vitest/browser-playwright@5.1.1(patch_hash=0658dd2534f6945fa4ae5e8bb1fff2057d6f81b1ad57a26cb840a0dda8a717d0)(@types/node@26.6.11)(@vitest/browser-preview@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(typescript@7.0.2))(happy-dom@20.14.6)(playwright@1.65.1)':
+  '@vitest/browser-playwright@5.1.1(patch_hash=acfdeaf562c9a8e4e8c4ee61a261c783acf03ccf8739e517f5fff2061e631ec6)(@types/node@26.6.11)(@vitest/browser-preview@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(typescript@7.0.2))(happy-dom@20.14.6)(playwright@1.65.1)':
     dependencies:
-      '@vitest/browser': 5.1.1(patch_hash=476c63da9a0e60c60c4e04fa6cd3e900da26f7e70c76a68c47549582f6d7f42c)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(typescript@7.0.2))(vitest@5.1.1)
-      '@vitest/mocker': 5.1.1(patch_hash=d52ee8ff19717e7501dbfa0cf8db2e2bde939862334837509aa35f7a19a72867)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(typescript@7.0.2))
+      '@vitest/browser': 5.1.1(patch_hash=bbf3eda170729dd92e479c21e26f46e742d2f938cecefbaccffe3971324239a8)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(typescript@7.0.2))(vitest@5.1.1)
+      '@vitest/mocker': 5.1.1(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(typescript@7.0.2))
       playwright: 1.65.1
       tinyrainbow: 3.2.0
       vitest: 5.1.1(@types/node@26.6.11)(@vitest/browser-preview@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(typescript@7.0.2))(happy-dom@20.14.6)
@@ -5504,10 +5502,10 @@ snapshots:
       - utf-8-validate
       - vite
 
-  '@vitest/browser-playwright@5.1.2(patch_hash=0658dd2534f6945fa4ae5e8bb1fff2057d6f81b1ad57a26cb840a0dda8a717d0)(playwright@1.65.1)(vite@8.4.0(@types/node@26.6.11))(vitest@5.1.2)':
+  '@vitest/browser-playwright@5.1.2(patch_hash=acfdeaf562c9a8e4e8c4ee61a261c783acf03ccf8739e517f5fff2061e631ec6)(playwright@1.65.1)(vite@8.4.0(@types/node@26.6.11))(vitest@5.1.2)':
     dependencies:
-      '@vitest/browser': 5.1.2(patch_hash=1279848c4084166a5982df2ed214d25da192b6a128c28d25834baf67e6a57d33)(vite@8.4.0(@types/node@26.6.11))(vitest@5.1.2)
-      '@vitest/mocker': 5.1.2(patch_hash=d52ee8ff19717e7501dbfa0cf8db2e2bde939862334837509aa35f7a19a72867)(vite@8.4.0(@types/node@26.6.11))
+      '@vitest/browser': 5.1.2(patch_hash=d0de82b6fe2390a26c0c1baa37a5e824618e314d137992589574aaecfa655353)(vite@8.4.0(@types/node@26.6.11))(vitest@5.1.2)
+      '@vitest/mocker': 5.1.2(vite@8.4.0(@types/node@26.6.11))
       playwright: 1.65.1
       tinyrainbow: 3.2.0
       vitest: 5.1.2(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(happy-dom@20.14.6)(vite@8.4.0(@types/node@26.6.11))
@@ -5521,7 +5519,7 @@ snapshots:
     dependencies:
       '@testing-library/dom': 10.4.2
       '@testing-library/user-event': 14.6.13(@testing-library/dom@10.4.2)
-      '@vitest/browser': 5.1.1(patch_hash=476c63da9a0e60c60c4e04fa6cd3e900da26f7e70c76a68c47549582f6d7f42c)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(typescript@7.0.2))(vitest@5.1.1)
+      '@vitest/browser': 5.1.1(patch_hash=bbf3eda170729dd92e479c21e26f46e742d2f938cecefbaccffe3971324239a8)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(typescript@7.0.2))(vitest@5.1.1)
       vitest: 5.1.1(@types/node@26.6.11)(@vitest/browser-preview@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(typescript@7.0.2))(happy-dom@20.14.6)
     transitivePeerDependencies:
       - bufferutil
@@ -5533,7 +5531,7 @@ snapshots:
     dependencies:
       '@testing-library/dom': 10.4.2
       '@testing-library/user-event': 14.6.13(@testing-library/dom@10.4.2)
-      '@vitest/browser': 5.1.2(patch_hash=1279848c4084166a5982df2ed214d25da192b6a128c28d25834baf67e6a57d33)(vite@8.4.0(@types/node@26.6.11))(vitest@5.1.2)
+      '@vitest/browser': 5.1.2(patch_hash=d0de82b6fe2390a26c0c1baa37a5e824618e314d137992589574aaecfa655353)(vite@8.4.0(@types/node@26.6.11))(vitest@5.1.2)
       vitest: 5.1.2(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(happy-dom@20.14.6)(vite@8.4.0(@types/node@26.6.11))
     transitivePeerDependencies:
       - bufferutil
@@ -5541,10 +5539,10 @@ snapshots:
       - utf-8-validate
       - vite
 
-  '@vitest/browser@5.1.1(patch_hash=476c63da9a0e60c60c4e04fa6cd3e900da26f7e70c76a68c47549582f6d7f42c)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(typescript@7.0.2))(vitest@5.1.1)':
+  '@vitest/browser@5.1.1(patch_hash=bbf3eda170729dd92e479c21e26f46e742d2f938cecefbaccffe3971324239a8)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(typescript@7.0.2))(vitest@5.1.1)':
     dependencies:
       '@blazediff/core': 1.10.0
-      '@vitest/mocker': 5.1.1(patch_hash=d52ee8ff19717e7501dbfa0cf8db2e2bde939862334837509aa35f7a19a72867)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(typescript@7.0.2))
+      '@vitest/mocker': 5.1.1(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(typescript@7.0.2))
       '@vitest/ui': 5.1.1(vitest@5.1.1)
       '@vitest/utils': 5.1.1
       magic-string: 1.4.5
@@ -5559,10 +5557,10 @@ snapshots:
       - utf-8-validate
       - vite
 
-  '@vitest/browser@5.1.2(patch_hash=1279848c4084166a5982df2ed214d25da192b6a128c28d25834baf67e6a57d33)(vite@8.4.0(@types/node@26.6.11))(vitest@5.1.2)':
+  '@vitest/browser@5.1.2(patch_hash=d0de82b6fe2390a26c0c1baa37a5e824618e314d137992589574aaecfa655353)(vite@8.4.0(@types/node@26.6.11))(vitest@5.1.2)':
     dependencies:
       '@blazediff/core': 1.10.0
-      '@vitest/mocker': 5.1.2(patch_hash=d52ee8ff19717e7501dbfa0cf8db2e2bde939862334837509aa35f7a19a72867)(vite@8.4.0(@types/node@26.6.11))
+      '@vitest/mocker': 5.1.2(vite@8.4.0(@types/node@26.6.11))
       '@vitest/ui': 5.1.2(vitest@5.1.2)
       '@vitest/utils': 5.1.2
       magic-string: 1.4.5
@@ -5577,7 +5575,7 @@ snapshots:
       - utf-8-validate
       - vite
 
-  '@vitest/mocker@5.1.1(patch_hash=d52ee8ff19717e7501dbfa0cf8db2e2bde939862334837509aa35f7a19a72867)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(typescript@7.0.2))':
+  '@vitest/mocker@5.1.1(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(typescript@7.0.2))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.1
@@ -5586,7 +5584,7 @@ snapshots:
     optionalDependencies:
       vite: '@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(typescript@7.0.2)'
 
-  '@vitest/mocker@5.1.2(patch_hash=d52ee8ff19717e7501dbfa0cf8db2e2bde939862334837509aa35f7a19a72867)(vite@8.4.0(@types/node@26.6.11))':
+  '@vitest/mocker@5.1.2(vite@8.4.0(@types/node@26.6.11))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
@@ -7080,10 +7078,10 @@ snapshots:
       '@oxc-project/runtime': 0.159.0
       '@oxc-project/types': 0.159.0
       '@oxlint/plugins': 1.94.0
-      '@vitest/browser': 5.1.1(patch_hash=476c63da9a0e60c60c4e04fa6cd3e900da26f7e70c76a68c47549582f6d7f42c)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(typescript@7.0.2))(vitest@5.1.1)
-      '@vitest/browser-playwright': 5.1.1(patch_hash=0658dd2534f6945fa4ae5e8bb1fff2057d6f81b1ad57a26cb840a0dda8a717d0)(@types/node@26.6.11)(@vitest/browser-preview@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(typescript@7.0.2))(happy-dom@20.14.6)(playwright@1.65.1)
+      '@vitest/browser': 5.1.1(patch_hash=bbf3eda170729dd92e479c21e26f46e742d2f938cecefbaccffe3971324239a8)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(typescript@7.0.2))(vitest@5.1.1)
+      '@vitest/browser-playwright': 5.1.1(patch_hash=acfdeaf562c9a8e4e8c4ee61a261c783acf03ccf8739e517f5fff2061e631ec6)(@types/node@26.6.11)(@vitest/browser-preview@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(typescript@7.0.2))(happy-dom@20.14.6)(playwright@1.65.1)
       '@vitest/browser-preview': 5.1.1(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(typescript@7.0.2))(vitest@5.1.1)
-      '@vitest/mocker': 5.1.1(patch_hash=d52ee8ff19717e7501dbfa0cf8db2e2bde939862334837509aa35f7a19a72867)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(typescript@7.0.2))
+      '@vitest/mocker': 5.1.1(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(typescript@7.0.2))
       '@vitest/pretty-format': 5.1.1
       '@vitest/snapshot': 5.1.1
       '@vitest/spy': 5.1.1
@@ -7154,7 +7152,7 @@ snapshots:
   vitest@5.1.1(@types/node@26.6.11)(@vitest/browser-preview@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(typescript@7.0.2))(happy-dom@20.14.6):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.1(patch_hash=d52ee8ff19717e7501dbfa0cf8db2e2bde939862334837509aa35f7a19a72867)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(typescript@7.0.2))
+      '@vitest/mocker': 5.1.1(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(typescript@7.0.2))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -7177,7 +7175,7 @@ snapshots:
   vitest@5.1.2(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(happy-dom@20.14.6)(vite@8.4.0(@types/node@26.6.11)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(patch_hash=d52ee8ff19717e7501dbfa0cf8db2e2bde939862334837509aa35f7a19a72867)(vite@8.4.0(@types/node@26.6.11))
+      '@vitest/mocker': 5.1.2(vite@8.4.0(@types/node@26.6.11))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -7192,7 +7190,7 @@ snapshots:
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@types/node': 26.6.11
-      '@vitest/browser-playwright': 5.1.2(patch_hash=0658dd2534f6945fa4ae5e8bb1fff2057d6f81b1ad57a26cb840a0dda8a717d0)(playwright@1.65.1)(vite@8.4.0(@types/node@26.6.11))(vitest@5.1.2)
+      '@vitest/browser-playwright': 5.1.2(patch_hash=acfdeaf562c9a8e4e8c4ee61a261c783acf03ccf8739e517f5fff2061e631ec6)(playwright@1.65.1)(vite@8.4.0(@types/node@26.6.11))(vitest@5.1.2)
       '@vitest/browser-preview': 5.1.2(vite@8.4.0(@types/node@26.6.11))(vitest@5.1.2)
       happy-dom: 20.14.6
     transitivePeerDependencies:

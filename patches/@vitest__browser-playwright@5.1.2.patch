@@ -76,7 +76,7 @@ diff --git a/dist/index.js b/dist/index.js
  				const key = predicateKey(sessionId, moduleUrl);
  				const existingPredicate = idPredicates.get(key);
  				if (existingPredicate) {
-+					const t = performance.now();
++					const t = prof ? performance.now() : 0;
  					await page.context().unroute(existingPredicate);
 +					prof?.op("unroute", performance.now() - t);
  				}
@@ -85,7 +85,7 @@ diff --git a/dist/index.js b/dist/index.js
  				sessionIds.set(sessionId, ids);
  				idPredicates.set(key, predicate);
 +				prof?.register(module.type);
-+				const __reproT = performance.now();
++				const __reproT = prof ? performance.now() : 0;
  				await page.context().route(predicate, async (route) => {
 +					prof?.handler();
  					if (module.type === "manual") {
@@ -103,7 +103,7 @@ diff --git a/dist/index.js b/dist/index.js
  				}
  			},
  			clear: async (sessionId) => {
-+				const __reproT = performance.now();
++				const __reproT = prof ? performance.now() : 0;
  				const page = this.getPage(sessionId);
  				const ids = sessionIds.get(sessionId) ?? new Set();
  				const promises = Array.from(ids, (id) => {

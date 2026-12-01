@@ -138,7 +138,14 @@ const EXPERIMENTS: Record<string, { label: string; vars: Record<string, string> 
     label: "parallel hoisted imports",
     vars: { REPRO_EXP_PARALLEL_IMPORTS: "1" },
   },
-  "keep-cache": { label: "HTTP cache kept while routed", vars: { REPRO_EXP_KEEP_CACHE: "1" } },
+  "keep-cache": {
+    label: "request interception, HTTP cache kept",
+    vars: { REPRO_IMPORT_MAP_MOCKS: "false", REPRO_EXP_KEEP_CACHE: "1" },
+  },
+  "route-mocks": {
+    label: "request interception (import maps disabled)",
+    vars: { REPRO_IMPORT_MAP_MOCKS: "false" },
+  },
   "parallel-imports+keep-cache": {
     label: "both",
     vars: { REPRO_EXP_PARALLEL_IMPORTS: "1", REPRO_EXP_KEEP_CACHE: "1" },
@@ -150,10 +157,10 @@ const EXPERIMENTS: Record<string, { label: string; vars: Record<string, string> 
 };
 if (args.experiments) {
   const extra: Array<[Suite, string | undefined]> = [
-    ["mock", "parallel-imports"],
+    ["mock", "route-mocks"],
     ["mock", "keep-cache"],
-    ["mock", "parallel-imports+keep-cache"],
     ["mixed", undefined],
+    ["mixed", "route-mocks"],
   ];
   if (
     list(args.runners).includes("vitest") &&
@@ -799,10 +806,12 @@ function renderSummary(result: {
     lines.push(
       "",
       "<details>",
-      "<summary>Vitest in a browser: the mixed suite, and the experimental patches</summary>",
+      "<summary>Vitest in a browser: default mocks and request interception</summary>",
       "",
-      "| Suite | Variant | time | vs. unpatched | CPU (of which Chromium) |",
-      "| --- | --- | ---: | ---: | ---: |",
+      "Defaults use import maps in supported browsers with isolation on. Request interception is selected explicitly with `browser.importMapMocks: false` on the same Vitest release.",
+      "",
+      "| Suite | Variant | time | Reference | Change | CPU (of which Chromium) |",
+      "| --- | --- | ---: | --- | ---: | ---: |",
     );
     const rows: Array<[Suite, string | undefined]> = [
       ["nomock", undefined],
@@ -817,14 +826,15 @@ function renderSummary(result: {
     ];
     for (const [suite, experiment] of rows) {
       const id = vitest(suite, experiment);
-      const delta = wall(id) / wall(vitest(suite)) - 1;
+      const reference = experiment === "keep-cache" ? "route-mocks" : undefined;
+      const delta = ratioOf(vitest(suite, reference), id) - 1;
       const vs =
         !experiment || !Number.isFinite(delta)
           ? "–"
           : `${delta > 0 ? "+" : ""}${(delta * 100).toFixed(0)}%`;
-      const label = experiment ? EXPERIMENTS[experiment].label : "unpatched";
+      const label = experiment ? EXPERIMENTS[experiment].label : "default";
       lines.push(
-        `| ${suite} | ${label} | ${cell(id)} | ${vs} | ${fmt(total(id))} s (${fmt(cpu(id, "browser"))} s) |`,
+        `| ${suite} | ${label} | ${cell(id)} | ${experiment ? (reference ? "request interception" : "default") : "–"} | ${vs} | ${fmt(total(id))} s (${fmt(cpu(id, "browser"))} s) |`,
       );
     }
   }
@@ -884,13 +894,13 @@ function renderSummary(result: {
       "",
       "Per test file, unless noted:",
       "",
-      "| Run | test file import, p50 | requests per file | answered with 304 | `context.route()` registrations | route predicate calls | Node event loop busy |",
-      "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+      "| Run | test file import, p50 | requests per file | answered with 304 | mock registrations, import maps / provider routes | `context.route()` registrations | route predicate calls | Node event loop busy |",
+      "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     );
     for (const r of profiled) {
       const p = r.profile!;
       lines.push(
-        `| ${caseName(r.case, result.cases)} | ${fmt(p.importMsP50, 0)} ms | ${fmt(p.requestsPerFile, 0)} | ${fmt(p.http.share304 * 100, 0)}% | ` +
+        `| ${caseName(r.case, result.cases)} | ${fmt(p.importMsP50, 0)} ms | ${fmt(p.requestsPerFile, 0)} | ${fmt(p.http.share304 * 100, 0)}% | ${p.mocking ? `${p.mocking.importMaps.toLocaleString("en-US")} / ${p.mocking.providerRoutes.toLocaleString("en-US")}` : "–"} | ` +
           `${p.routes.registers.toLocaleString("en-US")} | ${p.routes.predicateCalls.toLocaleString("en-US")} | ${fmt(p.node.meanElu * 100, 0)}% |`,
       );
     }

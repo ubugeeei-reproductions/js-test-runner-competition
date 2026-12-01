@@ -5,10 +5,8 @@ allowBuilds:
 patchedDependencies:
   "@vitest/browser-playwright@5.1.2": patches/@vitest__browser-playwright@5.1.2.patch
   "@vitest/browser@5.1.2": patches/@vitest__browser@5.1.2.patch
-  "@vitest/mocker@5.1.2": patches/@vitest__mocker@5.1.2.patch
   "@vitest/browser-playwright@5.1.1": patches/@vitest__browser-playwright@5.1.1.patch
   "@vitest/browser@5.1.1": patches/@vitest__browser@5.1.1.patch
-  "@vitest/mocker@5.1.1": patches/@vitest__mocker@5.1.1.patch
   playwright-core@1.65.1: patches/playwright-core@1.65.1.patch
 overrides:
   # Replace optional peers with private dependencies to keep each Vitest/provider pair aligned.

@@ -1,6 +1,94 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import os from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 import { parseTestCounts, roundOrder, type OrderedCase } from "./protocol.ts";
+
+function reportingFixture() {
+  const cases = ["vitest", "rstest"].flatMap((runner) =>
+    ["nomock", "mock"].map((suite) => ({
+      id: `happy-dom/${runner}/${suite}/isolate=true`,
+      runner,
+      suite,
+      env: "happy-dom",
+      isolate: true,
+      vars: {},
+    })),
+  );
+  return {
+    complete: true,
+    environment: {
+      date: "2026-12-01",
+      machine: "fixture",
+      os: "fixture",
+      pinned: false,
+      node: "fixture",
+      workers: 1,
+      rounds: 3,
+      versions: {},
+      fixture: { testCasesPerSuite: 10, testFilesPerSuite: 1, mockCallsInMockSuite: 3 },
+    },
+    cases,
+    runs: cases.flatMap((c) =>
+      [1, 2, 3].map((round) => {
+        const failed = c.runner === "rstest" && c.suite === "nomock" && round === 2 ? 1 : 0;
+        return {
+          case: c.id,
+          round,
+          wallSec:
+            c.runner === "rstest"
+              ? c.suite === "mock"
+                ? 3
+                : 1
+              : (c.suite === "nomock" ? [10, 20, 100] : [20, 100, 101])[round - 1],
+          exitCode: failed ? 1 : 0,
+          passed: 10 - failed,
+          failed,
+          mockMisses: 0,
+          cpuSec: { total: 1, browser: 0 },
+        };
+      }),
+    ),
+  };
+}
+
+function renderFixture(result: unknown): string {
+  const dir = mkdtempSync(join(os.tmpdir(), "runner-report-"));
+  try {
+    const file = join(dir, "runs.json");
+    writeFileSync(file, JSON.stringify(result));
+    return execFileSync(
+      process.execPath,
+      [new URL("./bench.ts", import.meta.url).pathname, "--render", file],
+      { encoding: "utf8" },
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test("the report uses paired ratios and never highlights a failing case as fastest", () => {
+  const output = renderFixture(reportingFixture());
+  assert.match(output, /Vitest \| \*\*20\.0 s\*\* \| 100\.0 s \(×2\.00\)/);
+  assert.match(output, /Rstest \| 1\.0 s ⚠/);
+  assert.doesNotMatch(output, /\*\*1\.0 s/);
+  assert.match(output, /Every sample, spread and correctness/);
+});
+
+test("timed-out runs keep their raw sample and are excluded from timing medians", () => {
+  const fixture = reportingFixture();
+  const output = renderFixture({
+    ...fixture,
+    runs: fixture.runs.map((r, i) =>
+      i === 0 ? { ...r, wallSec: 0.01, exitCode: null, timedOut: true } : r,
+    ),
+  });
+  assert.match(output, /Vitest \| 60\.0 s ⚠/);
+  assert.match(output, /0\.0 ⚠ \/ 20\.0 \/ 100\.0 \| 20\.0–100\.0/);
+  assert.match(output, /incomplete \/ 0 \/ 0/);
+});
 
 test("reporter summaries preserve failing assertion counts rather than counting files", () => {
   for (const [runner, output] of [

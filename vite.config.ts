@@ -25,6 +25,9 @@ export default defineConfig({
           browser: {
             enabled: true,
             headless: true,
+            ...(process.env.REPRO_IMPORT_MAP_MOCKS === undefined
+              ? {}
+              : { importMapMocks: process.env.REPRO_IMPORT_MAP_MOCKS === "true" }),
             provider: playwright(),
             instances: [{ browser: "chromium" }],
           },

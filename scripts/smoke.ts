@@ -15,7 +15,12 @@ const fixture = JSON.parse(readFileSync(join(ROOT, "fixture/summary.json"), "utf
 const expected = fixture.args.FILES_PER_FEATURE * fixture.args.TESTS_PER_FILE;
 const runs: object[] = [];
 
-function run(inv: Invocation, label: string, variables: Record<string, string> = {}) {
+function run(
+  inv: Invocation,
+  label: string,
+  variables: Record<string, string> = {},
+  expectedCount = expected,
+) {
   const { argv, env } = invocation(inv);
   const result = spawnSync(argv[0], argv.slice(1), {
     cwd: ROOT,
@@ -33,15 +38,42 @@ function run(inv: Invocation, label: string, variables: Record<string, string> =
     variables: { ...env, ...variables },
     exitCode: result.status,
     ...counts,
-    expected,
+    expected: expectedCount,
   });
   writeFileSync(join(OUT, "runs.json"), JSON.stringify(runs, null, 2) + "\n");
-  if (result.status !== 0 || counts.passed !== expected || counts.failed !== 0)
+  if (result.status !== 0 || counts.passed !== expectedCount || counts.failed !== 0)
     process.stderr.write(output);
   assert.ifError(result.error);
   assert.equal(result.status, 0, label);
-  assert.deepEqual(counts, { passed: expected, failed: 0 }, label);
-  console.log(`${label}: ${counts.passed}/${expected} passed`);
+  assert.deepEqual(counts, { passed: expectedCount, failed: 0 }, label);
+  console.log(`${label}: ${counts.passed}/${expectedCount} passed`);
+}
+
+// Verify the actual test worker's Node version, including native CLI launchers such as Vite+.
+const probeDir = join(ROOT, "fixture/tests/nomock/__runtime-probe__");
+mkdirSync(probeDir, { recursive: true });
+writeFileSync(
+  join(probeDir, "runtime.test.ts"),
+  `import { expect, it } from "#host";\nit("uses the shared Node runtime", () => expect(process.version).toBe(${JSON.stringify(process.version)}));\n`,
+);
+try {
+  for (const runner of ["vitest", "vp", "rstest", "jest", "node", "uf"] as const) {
+    run(
+      {
+        runner,
+        env: "happy-dom",
+        isolate: true,
+        suite: "nomock",
+        workers: 3,
+        subset: "__runtime-probe__/",
+      },
+      `${runner}-runtime`,
+      {},
+      1,
+    );
+  }
+} finally {
+  rmSync(probeDir, { recursive: true, force: true });
 }
 
 for (const runner of RUNNERS)
@@ -69,7 +101,22 @@ for (const runner of ["vitest", "vp"] as const) {
     fixture.args.FILES_PER_FEATURE,
     `${runner}: browser import profiling`,
   );
-  assert.ok(profile.routes.registers > 0, `${runner}: provider profiling`);
+  assert.ok(profile.mocking && profile.mocking.importMaps > 0, `${runner}: import-map profiling`);
+  assert.equal(
+    profile.routes.registers,
+    0,
+    `${runner}: default import maps should not register routes`,
+  );
+  const routeDir = join(OUT, `profile-routes-${runner}`);
+  run(
+    { runner, env: "browser", isolate: true, suite: "mock", workers: 3, subset: "feature-00/" },
+    `${runner}-profile-routes`,
+    { REPRO_PROF_DIR: routeDir, REPRO_IMPORT_MAP_MOCKS: "false" },
+  );
+  const routed = summarizeProfileDir(routeDir);
+  assert.ok(routed && routed.routes.registers > 0, `${runner}: provider profiling`);
+  assert.ok(routed.mocking && routed.mocking.providerRoutes > 0, `${runner}: transport profiling`);
+  assert.equal(routed.mocking.importMaps, 0, `${runner}: disabled import maps`);
   run(
     { runner, env: "happy-dom", isolate: true, suite: "mock", workers: 3, subset: "feature-00/" },
     `${runner}-compile-cache`,
@@ -77,9 +124,7 @@ for (const runner of ["vitest", "vp"] as const) {
   );
 }
 const experiments: Record<string, string>[] = [
-  { REPRO_EXP_PARALLEL_IMPORTS: "1" },
-  { REPRO_EXP_KEEP_CACHE: "1" },
-  { REPRO_EXP_PARALLEL_IMPORTS: "1", REPRO_EXP_KEEP_CACHE: "1" },
+  { REPRO_IMPORT_MAP_MOCKS: "false", REPRO_EXP_KEEP_CACHE: "1" },
 ];
 for (const variables of experiments) {
   run(
